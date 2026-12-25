@@ -1,0 +1,34 @@
+# 3. Provider lookup MCP server
+
+*Phase 1: foundations, by Jan 23, 2027* · [All projects](../README.md) · [FDE plan](../../docs/fde-plan.md)
+
+**The customer’s problem:** A referral coordinator checks each referred provider’s NPI, specialty and practice address by hand. They want to ask Claude “find the cardiologists named Patel in Austin and give me their NPIs” and get a sourced answer.
+
+**Reinforces:** MCP server design, tool descriptions, API clients and testing. **Closes the gap:** agents and MCP servers.
+
+**Spec**
+
+- A Python MCP server built with the official SDK, starting from the [Build an MCP server](https://modelcontextprotocol.io/docs/first-server/python) tutorial.
+- Data from the public [NPPES NPI Registry API](https://npiregistry.cms.hhs.gov/registry/help-api), version 2.1.
+- Tools: `search_providers` (name, city, state, specialty, limit), `get_provider` (NPI), and `validate_npi`, which runs the NPI check digit locally.
+- Typed inputs, tool descriptions written for the model, readable error messages, timeouts and a response cache.
+- Tests that use recorded API responses, so CI never calls the live registry.
+- An eval of 30 plain-English questions with known answers, run through Mython evals, that checks both the tool call and the final answer.
+
+**Milestones**
+
+- [ ] Get the tutorial server running in Claude Desktop
+- [ ] Ship the three tools with tests
+- [ ] Write the 30-question eval and record a baseline
+- [ ] Rewrite tool descriptions until the score stops rising
+- [ ] Write a README with a short demo recording
+
+**Done when**
+
+- It installs from a fresh clone with one config block in Claude Desktop.
+- At least 27 of the 30 eval questions pass.
+- The check-digit logic has unit tests, including known bad NPIs.
+
+**Stretch goals:** serve it over HTTP with auth, package it to run with `uvx`, and add specialty codes as an MCP resource.
+
+**Publish it:** the repo, a two-minute screen recording, and a post on what changed your tool-call score the most.
