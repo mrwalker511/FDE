@@ -1,0 +1,25 @@
+{
+  "_note": "Fictional payer criteria written for this practice take-home. Not any real payer's policy.",
+  "payer": "A",
+  "procedures": {
+    "72148": {
+      "name": "MRI lumbar spine without contrast",
+      "criteria": {
+        "L1": "Low back pain or radiating leg pain for at least 6 weeks before the order date.",
+        "L2": "At least 6 weeks of conservative therapy (physical therapy or prescribed medication) within the 6 months before the order date. Home exercises alone don't count.",
+        "L3": "A lumbar spine X-ray within the 12 months before the order date.",
+        "L4": "A red flag is documented: progressive neurological deficit, suspected cauda equina syndrome, history of cancer, or suspected spinal infection."
+      },
+      "ready_when": "L4, or all of L1, L2 and L3"
+    },
+    "73721": {
+      "name": "MRI knee without contrast",
+      "criteria": {
+        "K1": "A knee X-ray of the same knee within the 6 months before the order date.",
+        "K2": "At least 4 weeks of conservative therapy (physical therapy, bracing or prescribed medication) within the 6 months before the order date.",
+        "K3": "Acute injury with exam findings that suggest a ligament or meniscus tear, such as a positive Lachman or McMurray test, or a locked knee."
+      },
+      "ready_when": "K1, and either K2 or K3"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{"case_id": "dev-01", "criteria": {"L1": true, "L2": true, "L3": true, "L4": false}, "ready": true}
+{"case_id": "dev-02", "criteria": {"L1": true, "L2": false, "L3": true, "L4": false}, "ready": false}
+{"case_id": "dev-03", "criteria": {"L1": false, "L2": false, "L3": false, "L4": true}, "ready": true}
+{"case_id": "dev-04", "criteria": {"L1": true, "L2": false, "L3": false, "L4": false}, "ready": false}
+{"case_id": "dev-05", "criteria": {"L1": true, "L2": true, "L3": false, "L4": false}, "ready": false}
+{"case_id": "dev-06", "criteria": {"L1": true, "L2": false, "L3": true, "L4": false}, "ready": false}
+{"case_id": "dev-07", "criteria": {"L1": true, "L2": true, "L3": true, "L4": true}, "ready": true}
+{"case_id": "dev-08", "criteria": {"L1": true, "L2": true, "L3": true, "L4": false}, "ready": true}
+{"case_id": "dev-09", "criteria": {"K1": true, "K2": true, "K3": false}, "ready": true}
+{"case_id": "dev-10", "criteria": {"K1": true, "K2": false, "K3": true}, "ready": true}
+{"case_id": "dev-11", "criteria": {"K1": false, "K2": true, "K3": false}, "ready": false}
+{"case_id": "dev-12", "criteria": {"K1": false, "K2": true, "K3": false}, "ready": false}

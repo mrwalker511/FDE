@@ -8,6 +8,7 @@ A 12-week schedule, a 12-month plan to become a top forward deployed engineer, a
 - **[The FDE plan](docs/fde-plan.md):** what the best FDE teams expect right now, a five-area skills map, a self-assessment, a 30, 90 and 365 day plan, a scorecard, and a reading list.
 - **[The FDE toolkit](toolkit/README.md):** a tested starter kit to copy for every engagement: an eval harness with a CI gate, a Claude client, an MCP server skeleton, Docker and deploy scripts, and scoping, metrics and readout templates.
 - **[The discovery kit](discovery/README.md):** an interview guide for each stakeholder, a ten-day path from first call to signed scope, a metrics and eval-target worksheet, a risks and data access checklist with HIPAA and BAA concerns, and a fictional health system to practice on.
+- **[The interview prep kit](interview-prep/README.md):** how FDE interview loops at Anthropic, OpenAI and Palantir are reported to run, LLM system design drills with worked answers, customer role-plays, a Python coding set with tests, a sample take-home with a grader, a story bank, and a weekly prep schedule.
 - **[The practice projects](projects/README.md):** seven simulated customer engagements, from Mython v0.1 to a multi-agent capstone, each with its spec, milestones, done criteria and stretch goals.
 
 ## The projects
