@@ -61,7 +61,7 @@ The output for each case is JSON: a status and evidence citations for each crite
 - **Count:** 150 of each; 50 held out from each, never tuned against.
 - **Tags to slice by:** payer (A, B, C), modality (MRI, CT), body region, `has_gap`, `gap_missing_from_chart`, `scanned_outside_record`, `code_mismatch`, `restricted_note_present`.
 - **Who labels them:** Rosa and Kevin label criteria and gaps; Marcus labels summaries and settles disagreements.
-- **Judge check:** the summary judge must agree with Marcus's labels on at least 90% of 30 cases before its score counts.
+- **Judge check:** on 30 cases Marcus labels, at least 10 of them failures, the summary judge must catch at least 90% of his failures and pass at least 90% of his passes before its score counts.
 - **Failure categories seen in discovery:** evidence in a scanned record, evidence missing from the chart, code mismatch, out-of-date criteria, expired authorization.
 
 The held-out score on real historical packets is the one reported at the readout.

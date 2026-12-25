@@ -21,7 +21,7 @@ Use these only after you've asked. If you didn't ask, that's a scoping miss.
 | Does it need patient data? | Not for this part. Policies are public or payer-provided. Matching the criteria to a chart is a separate system. |
 | Where does it run? | Kestrel's cloud tenant. The model service there is approved. |
 | Latency? | A specialist looks up a policy while working an order. Under five seconds is fine. |
-| Do payers have an API for this? | Payer C (Medicare Advantage) is covered by the CMS prior authorization rule. Payers A and B are commercial and aren't. Nobody knows when any of them will offer one. |
+| Do payers have an API for this? | Payer C (Medicare Advantage) is covered by the CMS prior authorization rule (CMS-0057-F), which requires a Prior Authorization API by Jan 1, 2027. Nobody knows yet whether Payer C's will be live on time or cover imaging documentation rules. Payers A and B are commercial and aren't covered. |
 
 ## Worked answer
 

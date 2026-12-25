@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import json
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import Any
 
@@ -128,8 +128,8 @@ Reply with PASS or FAIL on the first line, then one sentence explaining why."""
 def llm_judge(client: LLMClient, criterion: str, *, name: str = "llm_judge") -> Scorer:
     """An LLM-as-judge scorer for one binary criterion.
 
-    Check the judge against your own labels on 30 or more cases before trusting it, and
-    report the agreement rate next to the score.
+    Check the judge against your own labels before trusting it, with `judge_alignment`, and
+    report its true positive and true negative rates next to the score.
     """
 
     def scorer(case: Case, output: Any) -> Score:
@@ -149,6 +149,31 @@ def llm_judge(client: LLMClient, criterion: str, *, name: str = "llm_judge") -> 
         return Score(name, False, f"unparseable judge reply: {reply[:80]!r}")
 
     return scorer
+
+
+@dataclass(frozen=True)
+class JudgeAlignment:
+    """How well a judge matches human labels, with failure as the positive class."""
+
+    tpr: float | None  # share of human-labeled failures the judge also failed
+    tnr: float | None  # share of human-labeled passes the judge also passed
+    failures: int
+    passes: int
+
+
+def judge_alignment(human: Sequence[bool], judge: Sequence[bool]) -> JudgeAlignment:
+    """Compare a judge's pass/fail verdicts with human labels on the same cases.
+
+    Overall agreement hides a judge that passes everything when most outputs are good, so
+    report the two rates separately. A rate is None when the labels hold no case of that kind.
+    """
+    if len(human) != len(judge):
+        raise ValueError("human and judge need one verdict per case")
+    on_failures = [j for h, j in zip(human, judge, strict=True) if not h]
+    on_passes = [j for h, j in zip(human, judge, strict=True) if h]
+    tpr = sum(not j for j in on_failures) / len(on_failures) if on_failures else None
+    tnr = sum(on_passes) / len(on_passes) if on_passes else None
+    return JudgeAlignment(tpr, tnr, len(on_failures), len(on_passes))
 
 
 _SIMPLE: dict[str, Scorer] = {

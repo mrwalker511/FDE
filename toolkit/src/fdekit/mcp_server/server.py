@@ -18,13 +18,14 @@ from __future__ import annotations
 import os
 from typing import Any
 
-from mcp.server.mcpserver import MCPServer
+from mcp.server import MCPServer
 
+from fdekit import __version__
 from fdekit.mcp_server.npi import validate_npi as _validate_npi
 
 SERVER_NAME = os.environ.get("FDEKIT_MCP_NAME", "fde-toolkit")
 
-mcp = MCPServer(SERVER_NAME)
+mcp = MCPServer(SERVER_NAME, version=__version__)
 
 
 @mcp.tool()
@@ -51,10 +52,14 @@ def main() -> None:
     if transport == "stdio":
         mcp.run()
     elif transport == "streamable-http":
+        # Stateless, so any instance behind a load balancer (Cloud Run scales out) can answer
+        # any request. Clients on the 2026-07-28 protocol are stateless already; this also
+        # keeps older clients from losing their session when a request lands elsewhere.
         mcp.run(
             "streamable-http",
             host=os.environ.get("HOST", "127.0.0.1"),
             port=int(os.environ.get("PORT", "8000")),
+            stateless_http=True,
         )
     else:
         raise SystemExit(

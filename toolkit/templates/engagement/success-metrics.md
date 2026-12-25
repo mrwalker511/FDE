@@ -19,7 +19,7 @@ to measure it that the customer trusts.
 
 - **Cases:** <count>, of which <count> held out and never tuned against
 - **Labels by:** <who labeled them, and how disagreements were settled>
-- **Judge check:** <agreement rate between the LLM judge and human labels>
+- **Judge check:** <the LLM judge's true positive and true negative rates against human labels, on labels not used to write its prompt>
 
 ## Decision rule
 

@@ -82,9 +82,21 @@ latency, cost and any error, so you can read raw outputs and diff runs. A target
 counts as a failed case, not a crashed run. The CLI exits 1 below `--threshold`, which is
 what makes it a CI gate.
 
-Keep scorers binary, write code checks before LLM judges, and check any judge against 30 or
-more of your own labels before trusting it. The
-[AI evals FAQ](https://hamel.dev/blog/posts/evals-faq/) explains why.
+Keep scorers binary, write code checks before LLM judges, and check any judge against your
+own labels before trusting it. Report its true positive rate (failures it catches) and true
+negative rate (passes it passes) separately, because overall agreement hides a judge that
+passes everything when most outputs are good. `judge_alignment` computes both:
+
+```python
+from fdekit.evals import judge_alignment
+
+a = judge_alignment(human=[True, False, True, False], judge=[True, False, True, True])
+print(a.tpr, a.tnr)   # 0.5 1.0  (failures caught, passes passed)
+```
+
+Use labels you didn't look at while writing the judge prompt. The
+[AI evals FAQ](https://hamel.dev/blog/posts/evals-faq/) explains why, and suggests growing
+toward 100 or more labels per failure mode.
 
 ## Calling Claude
 
@@ -103,10 +115,14 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 ```
 
 - Server-side refusal fallbacks are on by default, so a declined request is retried on a
-  fallback model in the same call. Pass `fallbacks=False` on Bedrock, Vertex or Foundry, which
-  don't support them.
+  fallback model in the same call. Pass `fallbacks=False` on Claude Platform on AWS, Bedrock,
+  Vertex or Foundry, which don't support them.
 - The default model, Claude Opus 5.6, needs 30-day data retention. Under zero data retention,
   set `FDEKIT_MODEL=claude-opus-5-5`.
+- For PHI, the customer needs a signed BAA and a HIPAA-enabled organization, and the BAA is the
+  source of truth for covered features. Fallbacks are a beta that Anthropic's
+  [eligibility table](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)
+  doesn't list, so confirm they're covered or pass `fallbacks=False`.
 - Use `FakeClient` in tests so CI never calls the API or needs a key.
 
 To run the denial example against Claude (this spends API credit):
@@ -122,6 +138,9 @@ uv run fdekit eval run --dataset examples/denials/cases.jsonl \
 make mcp                                                   # stdio, for Claude Desktop or Claude Code
 FDEKIT_MCP_TRANSPORT=streamable-http PORT=8000 make mcp    # HTTP at http://127.0.0.1:8000/mcp
 ```
+
+Over HTTP the server is stateless, so it scales out on Cloud Run, and it answers clients on
+both the 2025-11-25 and the current 2026-07-28 MCP protocol. It uses MCP Python SDK 2.4.
 
 To add it to Claude Desktop, put this in `claude_desktop_config.json`, with your own path:
 
@@ -159,7 +178,8 @@ The GitHub Actions workflow runs on any change under `toolkit/`:
 1. **Lint, types and tests:** `make check`.
 2. **Eval gate:** `make eval`, with the results table in the run summary and the trace kept
    as an artifact. A drop below the threshold fails the build.
-3. **Docker image:** builds the image and checks that the MCP endpoint answers.
+3. **Docker image:** builds the image, then calls `server/discover` and `validate_npi` over HTTP
+   and fails unless both return the expected result.
 
 ## How it maps to the 12-week plan
 

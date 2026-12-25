@@ -42,6 +42,7 @@ A business associate agreement (BAA) is the contract a covered entity needs befo
 - [ ] You've drawn the data flow and listed every vendor PHI passes through: your company, the cloud host, the model provider, logging and monitoring tools, any third-party API.
 - [ ] Each one has a BAA in place, or you know who is getting one and by when.
 - [ ] For the model provider, you know which products, endpoints and settings the BAA covers, such as zero data retention. A BAA for one product may not cover another.
+    - **Example, the Claude API:** PHI needs a signed BAA and a HIPAA-enabled organization, and the signed BAA is the source of truth for covered features. Per Anthropic's [data retention docs](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention), beta features are generally not covered unless listed, some features (Managed Agents, message threads, the MCP connector, code execution) aren't HIPAA eligible, and a request that succeeds is not proof of coverage. Some models, such as Claude Opus 5.6, require 30-day retention, so check it against a BAA that covers PHI only under zero data retention.
 - [ ] Data isn't used to train models, and that's in writing.
 - [ ] You know the data residency requirement, if any, and the region each service runs in.
 - [ ] If the customer already has a BAA with a cloud or AI service, you've checked whether building on it avoids a new vendor review.
@@ -69,8 +70,8 @@ A business associate agreement (BAA) is the contract a covered entity needs befo
 - [ ] A person reviews before anything reaches a patient, a payer or the chart, unless the customer has explicitly decided otherwise for a low-risk step.
 - [ ] The system shows its sources, so the reviewer can check a claim in seconds.
 - [ ] The system says when it doesn't know, rather than guessing.
-- [ ] You've asked compliance whether the use is administrative or clinical. Software that supports clinical decisions can fall under FDA's clinical decision support guidance; administrative tools generally don't, but confirm.
-- [ ] If the tool supports patient care decisions, compliance has considered HHS's Section 1557 nondiscrimination rule for patient care decision support tools.
+- [ ] You've asked compliance whether the use is administrative or clinical. Software that supports clinical decisions can fall under FDA's [clinical decision support guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-decision-support-software) (revised January 2026); administrative tools generally don't, but confirm.
+- [ ] If the tool supports patient care decisions, compliance has considered HHS's Section 1557 rule for patient care decision support tools (45 CFR 92.210). The 2025 court vacatur of parts of the 2024 rule didn't include this section.
 - [ ] You'll check outputs by subgroup (site, payer, language, age band) for uneven errors.
 
 ## 7. Adoption and change

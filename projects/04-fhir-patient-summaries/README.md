@@ -13,7 +13,7 @@
 - Retrieval that pulls each patient’s facts with SQL, plus search over resource text for anything SQL can’t reach.
 - A summary writer where every line carries the FHIR resource IDs it came from.
 - HIPAA-style controls: roles (clinician sees everything, front desk sees demographics only), minimum necessary fields per role, and an audit table that logs every read.
-- Evals graded against the data itself: SQL computes each patient’s true active medications and problems, so recall and precision are measured, not guessed. Add a check that every cited ID exists and supports its line, and an LLM judge for clinical usefulness that you validate on 30 hand-graded summaries.
+- Evals graded against the data itself: SQL computes each patient’s true active medications and problems, so recall and precision are measured, not guessed. Add a check that every cited ID exists and supports its line, and an LLM judge for clinical usefulness that you validate on 30 hand-graded summaries by its true positive and true negative rates.
 
 **Milestones**
 

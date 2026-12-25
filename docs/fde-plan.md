@@ -17,7 +17,7 @@ Top teams want a production-grade engineer who can run discovery, ship an LLM sy
 | Company | What they ask for | Bar to note |
 |---|---|---|
 | [Anthropic](https://www.anthropic.com/careers/jobs/4985877008) | Build production apps with Claude inside customer systems; ship MCP servers, sub-agents and agent skills; codify repeatable patterns for Product | 4+ yrs customer-facing technical work; production LLM experience incl. agents and eval frameworks; Python plus one more language; 25 to 50% travel |
-| [OpenAI](https://openai.com/careers/forward-deployed-engineer-(fde)-sf/) | Own delivery from first prototype to stable production; trade off scope, speed and quality; feed field learnings to Research | 5+ yrs; full-stack production code; has shipped LLM-powered systems; calm judgment under pressure |
+| [OpenAI](https://openai.com/careers/forward-deployed-engineer-(fde)-sf/) | Own delivery from first prototype to stable production; trade off scope, speed and quality; share field feedback with Research and Product | 5+ yrs; production code across frontend and backend; has built or deployed LLM-powered systems; calm judgment under pressure |
 | [Palantir](https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37) | Embed with customers, build custom apps on large datasets, drive projects from idea to deployment | 1+ yr; strong coding in Python, Java, C++ or TypeScript; up to 25% travel |
 | Ramp, via [Pragmatic Engineer](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers) | “Always Be Scoping”; generalize work instead of per-customer code; “we win when our customers win” | Drive and work ethic are its best predictor; 6 of about 15 FDEs were founders |
 | Ironclad, Palantir, Serval via [First Round](https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/) | Same coding bar as SWEs, plus business reasoning, grit and “compulsive” building | Interviews use open-ended scenarios and “walk me through a problem you solved with tech” |
@@ -27,8 +27,8 @@ What the role is converging on:
 - **Two flavors exist.** A former Palantir FDE separates the *product builder* (writes custom software) from the *platform operator* (configures and drives adoption, increasingly with prototypes, evals and MCPs) ([CIO](https://www.cio.com/article/4206312/there-are-two-completely-different-roles-called-fde.html)). The best FDEs can do both and know which one a deal needs.
 - **Evals are the definition of done.** OpenAI calls a project successful when it is in production and holding its eval scores; its phases are scoping, validation (build evals and hill-climb), then delivery ([Pragmatic Engineer](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers)).
 - **Reuse beats heroics.** Vinoo Ganesh, who trained about 250 Palantir engineers as FDEs, says repeated workarounds across customers are product signals, and temporary fixes should be thrown away on purpose ([Latent Space](https://latent.space/p/forward-deployed-engineer-best-practices/)).
-- **Discovery is observed, not asked.** Map the customer’s “nouns and verbs” by watching real workflows; one FDE watched a data engineer’s routine and the fix cut a pipeline from about 17 hours to about 2 (same source).
-- **Vertical depth is a plus.** Anthropic lists financial services or healthcare and life sciences as preferred backgrounds, which fits your health informatics and clinical systems history.
+- **Discovery is observed, not asked.** Map the customer’s “nouns and verbs” by watching real workflows; one FDE watched a data quality engineer work, and the tool that came out of it cut a pipeline from about 17 hours to 2 (same source).
+- **Vertical depth is a plus.** Anthropic’s post calls a background in financial services, healthcare and life sciences, or another enterprise vertical “a plus.” Your health informatics and clinical systems history fits, though it’s a bonus, not a requirement.
 
 ## Skills map
 
@@ -85,7 +85,7 @@ What I looked at: the resume in your Drive (last edited March 2025), your Fulfil
 - **Executive and stakeholder communication.** Years of daily work with C-level leaders and the CTO at Intermedia, plus vendor management for Microsoft’s Windows Devices Group.
 - **Scoping and negotiation.** Contract negotiation is the same muscle as scoping an engagement and saying no to scope creep.
 - **Data fluency.** SQL and Power BI dashboards used for real decisions.
-- **Healthcare domain.** Navy hospital corpsman, health informatics study, and Epic experience. Anthropic lists healthcare as a preferred FDE background.
+- **Healthcare domain.** Navy hospital corpsman, health informatics study, and Epic experience. Anthropic’s post names healthcare and life sciences among the vertical backgrounds that are a plus.
 - **Calm under pressure.** Military service is a real signal for “model calm and judgment when the stakes are high” (OpenAI’s wording).
 - **Systems thinking.** Mython’s design (uv, Pydantic settings, connectors, FastAPI, observability, an LLM module) is a sound FDE toolkit.
 
@@ -114,7 +114,7 @@ Goal by Jan 23, 2027: an honest baseline, Mython’s core shipped with an evals 
 Goal by Mar 24, 2027: one LLM system in production for a real Intermedia customer or internal team, with an eval score that went up and a write-up you can show.
 
 - [ ] Scope it in a one-page doc: the workflow, the users, what “done” means, the eval you’ll hold it to, and the risks, sequenced riskiest first.
-- [ ] Ship a working prototype within one week of scoping. Paraform reports startups expect proofs of concept in about a week ([Paraform](https://www.paraform.com/blog/forward-deployed-engineer-palantir-runway-greptile)).
+- [ ] Ship a working prototype within one week of scoping. Paraform notes that at a startup a proof of concept “might need to land in a week” ([Paraform](https://www.paraform.com/blog/forward-deployed-engineer-palantir-runway-greptile)).
 - [ ] Follow OpenAI’s arc: scope, then build evals and hill-climb, then deliver ([Pragmatic Engineer](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers)). Record the baseline and final score.
 - [ ] Deploy with logs, cost and latency tracking, and a rollback plan.
 - [ ] Send a short weekly status note: done, next, risks, decisions needed.

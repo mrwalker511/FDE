@@ -32,4 +32,4 @@
 
 **Stretch goals:** let the agent propose a new view that a human approves before it exists, cache common questions, or add a chat front end.
 
-**Publish it:** the repo and a write-up on where the agent beat one-shot SQL and where it still fails.
+**Publish it:** the repo and a write-up on where the agent beat one-shot SQL and where it still fails. Say in it that DE-SynPUF is synthetic and, as CMS warns, has very limited value for conclusions about real Medicare beneficiaries, so the findings show the agent works, not what drove real costs.

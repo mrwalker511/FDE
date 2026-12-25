@@ -48,7 +48,7 @@ What the system must score on held-out cases before users see it. Each one is a 
 - **Held out:** <count, never tuned against>
 - **Tags to slice by:** <payer, service line, site, difficulty, failure category>
 - **Who labels them, and how disagreements are settled:** <names or roles>
-- **Judge check:** <if an LLM judge is used, agreement with human labels on 30 or more cases>
+- **Judge check:** <if an LLM judge is used, its true positive and true negative rates against human labels on 30 or more cases, with failures among them>
 - **Failure categories seen in discovery:** <from the discovery map>
 
 ## 7. Value math

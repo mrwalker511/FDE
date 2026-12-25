@@ -8,7 +8,7 @@
 
 **Spec**
 
-- A Python MCP server built with the official SDK, starting from the [Build an MCP server](https://modelcontextprotocol.io/docs/first-server/python) tutorial.
+- A Python MCP server built with the official SDK (version 2.4 or later, which uses `MCPServer`), starting from the [Build an MCP server](https://modelcontextprotocol.io/docs/develop/build-server) tutorial and the toolkit's [server skeleton](../../toolkit/src/fdekit/mcp_server/server.py).
 - Data from the public [NPPES NPI Registry API](https://npiregistry.cms.hhs.gov/registry/help-api), version 2.1.
 - Tools: `search_providers` (name, city, state, specialty, limit), `get_provider` (NPI), and `validate_npi`, which runs the NPI check digit locally.
 - Typed inputs, tool descriptions written for the model, readable error messages, timeouts and a response cache.

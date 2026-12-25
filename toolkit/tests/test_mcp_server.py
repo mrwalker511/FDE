@@ -42,7 +42,13 @@ def test_main_picks_transport_from_env(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("HOST", "0.0.0.0")
     monkeypatch.setenv("PORT", "9000")
     server.main()
-    assert calls == [((), {}), (("streamable-http",), {"host": "0.0.0.0", "port": 9000})]
+    assert calls == [
+        ((), {}),
+        (
+            ("streamable-http",),
+            {"host": "0.0.0.0", "port": 9000, "stateless_http": True},
+        ),
+    ]
 
     monkeypatch.setenv("FDEKIT_MCP_TRANSPORT", "carrier-pigeon")
     with pytest.raises(SystemExit):
