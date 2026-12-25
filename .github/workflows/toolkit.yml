@@ -1,0 +1,78 @@
+name: toolkit
+
+on:
+  push:
+    paths:
+      - "toolkit/**"
+      - ".github/workflows/toolkit.yml"
+  pull_request:
+    paths:
+      - "toolkit/**"
+      - ".github/workflows/toolkit.yml"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: toolkit
+
+jobs:
+  check:
+    name: Lint, types and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: toolkit/uv.lock
+      - run: uv python install 3.13
+      - run: make install
+      - run: make check
+
+  eval-gate:
+    name: Eval gate
+    runs-on: ubuntu-latest
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: toolkit/uv.lock
+      - run: uv python install 3.13
+      - run: make install
+      # Fails the build when the pass rate drops below the threshold. For a target that
+      # calls Claude, add ANTHROPIC_API_KEY as a repository secret and pass it here as env.
+      - run: make eval
+      - name: Post the results table to the run summary
+        if: always()
+        run: cat eval-report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Keep the run trace
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-trace
+          path: toolkit/runs/
+          if-no-files-found: ignore
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+      - run: make docker-build IMAGE=fdekit:ci
+      - name: Smoke test the MCP server over HTTP
+        run: |
+          docker run -d --name fdekit -p 8000:8000 fdekit:ci
+          for i in $(seq 1 20); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8000/mcp \
+              -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+              -d '{"jsonrpc":"2.0","id":1,"method":"ping"}' || true)
+            [ "$code" != "000" ] && echo "MCP endpoint answered with HTTP $code" && exit 0
+            sleep 1
+          done
+          docker logs fdekit
+          exit 1

@@ -6,6 +6,7 @@ A 12-week schedule, a 12-month plan to become a top forward deployed engineer, a
 
 - **[FDE in 12 weeks](docs/3-month-plan.md):** start here. The plan and projects condensed into a week-by-week schedule from Dec 28, 2026 to Mar 21, 2027, at about 10 hours a week, with what was trimmed and why.
 - **[The FDE plan](docs/fde-plan.md):** what the best FDE teams expect right now, a five-area skills map, a self-assessment, a 30, 90 and 365 day plan, a scorecard, and a reading list.
+- **[The FDE toolkit](toolkit/README.md):** a tested starter kit to copy for every engagement: an eval harness with a CI gate, a Claude client, an MCP server skeleton, Docker and deploy scripts, and scoping, metrics and readout templates.
 - **[The practice projects](projects/README.md):** seven simulated customer engagements, from Mython v0.1 to a multi-agent capstone, each with its spec, milestones, done criteria and stretch goals.
 
 ## The projects
