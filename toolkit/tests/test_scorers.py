@@ -9,6 +9,7 @@ from fdekit.evals.scorers import (
     field_match,
     get_scorer,
     json_valid,
+    judge_alignment,
     llm_judge,
     regex,
 )
@@ -76,3 +77,18 @@ def test_get_scorer_builds_named_and_parameterized_scorers() -> None:
 def test_get_scorer_rejects_unknown_specs(spec: str) -> None:
     with pytest.raises(ValueError, match="unknown scorer"):
         get_scorer(spec)
+
+
+def test_judge_alignment_reports_failure_and_pass_rates_separately() -> None:
+    # Humans: two failures, three passes. The judge catches one failure and passes all passes.
+    human = [False, False, True, True, True]
+    judge = [False, True, True, True, True]
+    a = judge_alignment(human, judge)
+    assert (a.tpr, a.tnr, a.failures, a.passes) == (0.5, 1.0, 2, 3)
+
+
+def test_judge_alignment_handles_one_sided_labels_and_bad_input() -> None:
+    assert judge_alignment([True, True], [True, False]).tpr is None
+    assert judge_alignment([False], [False]).tnr is None
+    with pytest.raises(ValueError):
+        judge_alignment([True], [True, False])

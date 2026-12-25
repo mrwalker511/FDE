@@ -51,7 +51,7 @@ Split by what can be checked in code and what needs judgment.
 | Missing allergy | Compare to AllergyIntolerance | Code | 100% on the held-out set |
 | Unsupported claim | Every line carries a resource ID; check it resolves and the value matches | Code | 100% of citations resolve; 98% match |
 | Stale result shown as current | Results must carry a date; flag anything older than a set window without a date label | Code | 100% |
-| Usefulness and ordering | LLM judge with a rubric, checked against physician labels | Judge | Judge agrees with physicians on 90% of 40 labeled cases before it's trusted |
+| Usefulness and ordering | LLM judge with a rubric, checked against physician labels | Judge | On 40 physician-labeled cases, the judge catches 90% of the failures and passes 90% of the good ones before it's trusted |
 
 The structured record makes most of the safety checks deterministic, which is the main design choice: use the judge only for what code can't check.
 
@@ -85,7 +85,7 @@ flowchart LR
 
 ## Follow-ups the interviewer adds
 
-1. **"The judge agrees with physicians only 75% of the time."** Look at the disagreements first. Usually the rubric is vague or asks two things at once. Split it into binary questions ("Is the most urgent issue in the first three lines?") and re-measure. Don't use the judge to gate releases until it passes.
+1. **"The judge agrees with physicians only 75% of the time."** First split that into the failures it misses and the good summaries it fails, because overall agreement hides which one is the problem. Then read the disagreements. Usually the rubric is vague or asks two things at once. Split it into binary questions ("Is the most urgent issue in the first three lines?") and re-measure. Don't use the judge to gate releases until it passes.
 2. **"A new model is cheaper. Can we switch?"** Run the same held-out set on both, compare every bar, and read the cases where they differ. Switch only if every safety bar still holds, and report the cost per summary for each.
 3. **"The physicians stop labeling after month two."** Make labeling cheap: 10 cases, pre-sorted to the ones the judge was least sure about, in a two-minute form. Ask the medical director to make it part of their quality time.
 

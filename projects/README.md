@@ -11,7 +11,7 @@ Seven projects, each a simulated customer engagement, take you from a one-week P
 - **Use only public or synthetic data.** Every dataset named here is synthetic or public. Never put Intermedia or customer data, code or prompts in these repos.
 - **Grow Mython as you go.** Put each project in Mython or in a repo that imports it, and pull anything you reuse twice into Mython.
 - **Count a project done only when every Done when line is true**, with the numbers in its README.
-- **Healthcare is your edge.** Four of the seven use synthetic clinical or claims data, because that is the vertical Anthropic names as a preferred background.
+- **Healthcare is your edge.** Four of the seven use synthetic clinical or claims data, because that is your strongest vertical, and Anthropic's post names healthcare among the backgrounds that are a plus.
 
 ```mermaid
 flowchart LR
@@ -107,7 +107,7 @@ Each project ends as a public repo and a short write-up with numbers, which give
 
 - [Becoming a top forward deployed engineer](../docs/fde-plan.md), your plan, for phases, gaps and scorecard targets
 - [AI evals FAQ](https://hamel.dev/blog/posts/evals-faq/) by Hamel Husain and Shreya Shankar, for binary checks and error analysis first
-- [Build an MCP server](https://modelcontextprotocol.io/docs/first-server/python), the Python tutorial for project 3
+- [Build an MCP server](https://modelcontextprotocol.io/docs/develop/build-server), the official tutorial for project 3
 - [NPPES NPI Registry API](https://npiregistry.cms.hhs.gov/registry/help-api), public provider data for project 3
 - [Synthea](https://github.com/synthetichealth/synthea/wiki), synthetic patients with FHIR export for projects 4, 6 and 7
 - [CMS DE-SynPUF](https://cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf), synthetic Medicare claims for projects 5 and 7

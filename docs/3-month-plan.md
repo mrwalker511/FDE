@@ -9,7 +9,8 @@ Twelve weeks, about 10 hours a week outside work: six of the seven projects in t
 This plan condenses [the FDE plan](fde-plan.md) and the seven [practice projects](../projects/README.md) into one schedule you can finish alongside your job. The originals stay as the long-term reference for everything after week 12.
 
 - **Dates:** week 1 starts Monday, Dec 28, 2026 and week 12 ends Sunday, Mar 21, 2027. That lines up with the plan's 90-day goal of Mar 24.
-- **Time budget:** about 10 hours a week, as two weeknight sessions of 2 hours and one 6-hour weekend block. Every week is sized to fit that.
+- **Time budget:** about 10 hours a week, as two weeknight sessions of 2 hours and one 6-hour weekend block. Weeks 4, 8 and 11 are the fullest, so expect the slip rule to come into play there. The [interview prep](../interview-prep/schedule.md) adds about 90 minutes a week on top.
+- **Start from the toolkit:** the [toolkit](../toolkit/README.md) already has a tested Claude client and eval harness. Port them into Mython instead of writing them again, and spend the saved hours on labeling and reading outputs.
 - **Two tracks:** the side projects run on your own time. The deployment at Intermedia runs in work hours and is listed under each week as the at-work line.
 - **The eval step is never cut.** Every project still ends with a baseline, a final score and a README table, because evals are the plan's definition of done.
 - **Data stays synthetic or public.** No Intermedia or customer data, code or prompts in these repos.
@@ -108,22 +109,22 @@ gantt
 ### Week 2, Jan 4: ship Mython v0.1
 
 - [ ] Ship `fde.observability` (JSON logs with a correlation ID) with tests.
-- [ ] Ship `fde.llm` with timeouts, retries, cost logging and a fake client for tests.
+- [ ] Ship `fde.llm` with timeouts, retries, cost logging and a fake client for tests, ported from the toolkit's `llm.py`.
 - [ ] Write the quickstart and a 10-line example, then tag v0.1.0 once a fresh clone passes `make check` at 80% coverage.
-- [ ] At work: run observed session 1, write its nouns and verbs map, and draft a one-page scoping doc.
+- [ ] At work: run observed session 1, write its nouns and verbs map, and draft a one-page scoping doc. File the data access and security review requests now, because they usually take the longest.
 
 ### Week 3, Jan 11: denial letters and error analysis
 
 - [ ] Read the [AI evals FAQ](https://hamel.dev/blog/posts/evals-faq/).
 - [ ] Generate and label 100 synthetic denial letters, and hold out 30.
-- [ ] Read 30 raw outputs and write down failure categories before writing any checks.
-- [ ] Build the `fde.evals` dataset loader and trace store.
+- [ ] Read at least 30 raw outputs and write down failure categories before writing any checks. Keep reading until new outputs stop showing new kinds of failure.
+- [ ] Port the toolkit's eval harness (dataset loader, trace store, scorers) into `fde.evals`.
 - [ ] At work: get the scoping doc agreed and start the prototype.
 
 ### Week 4, Jan 18: the evals module, done
 
 - [ ] Add code checks and an LLM judge, and record the held-out baseline.
-- [ ] Hand-grade 30 explanations and confirm the judge agrees with you at least 90% of the time.
+- [ ] Hand-grade 30 explanations, at least 10 of them failures, and confirm the judge catches at least 90% of your failures and passes at least 90% of your passes (its true positive and true negative rates).
 - [ ] Improve the prompt until the score stops rising, make one command rebuild every number, and tag Mython v0.2.
 - [ ] Draft write-up 1: how you'd prove a classifier is ready for a billing team.
 - [ ] At work: get the prototype in front of users within a week of scoping, and start its eval set.
@@ -154,8 +155,9 @@ gantt
 
 - [ ] Keep improving until the score stops rising, aiming for 15 points over baseline.
 - [ ] Add clinician and front desk roles, minimum necessary fields and an audit log, with tests.
-- [ ] Check the usefulness judge against 20 summaries you grade yourself.
+- [ ] Check the usefulness judge against 20 summaries you grade yourself, and report its true positive and true negative rates.
 - [ ] Write the one-page exec readout and draft write-up 2: grading clinical summaries against the record.
+- [ ] At work: keep improving against the eval, and confirm the deploy path and its approvals for week 9.
 
 ### Week 9, Feb 22: claims agent, data and baseline
 

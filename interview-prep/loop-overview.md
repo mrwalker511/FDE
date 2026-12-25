@@ -39,7 +39,7 @@ A typical loop has a recruiter screen, one or two technical screens, then four t
 
 **AI use (Official):** Anthropic's [candidate AI guidance](https://www.anthropic.com/candidate-ai-guidance) says to write your application's first draft yourself, then use Claude to refine it; to complete take-homes without Claude "unless we indicate otherwise"; and that live interviews are "all you, no AI assistance unless we indicate otherwise." It encourages using Claude to research, practice answers and prepare questions. So use Claude freely with this kit, and practice every round without it too.
 
-**What the role asks for (Official):** the [FDE job post](https://www.anthropic.com/careers/jobs/4985877008) asks for production apps with Claude inside customer systems, MCP servers, sub-agents and agent skills, production LLM experience including agents and eval frameworks, and names healthcare and life sciences as a preferred background.
+**What the role asks for (Official):** the [FDE job post](https://www.anthropic.com/careers/jobs/4985877008) asks for production apps with Claude inside customer systems, MCP servers, sub-agents and agent skills, production LLM experience including agents and eval frameworks, and calls a background in financial services, healthcare and life sciences, or another enterprise vertical a plus.
 
 **Reported loop** ([Aced guide](https://www.aced.io/guides/anthropic-forward-deployed-engineer-interview), candidate-reported, no fixed order):
 
@@ -61,7 +61,7 @@ A typical loop has a recruiter screen, one or two technical screens, then four t
 1. **Recruiter screen:** why FDE, why now, what you've built with the OpenAI API.
 2. **Take-home case study, about a week (not in every loop):** working code, a running app and a recorded walkthrough, then a live review. Reported example: semantic search over product data that ChatGPT can query, and how you'd change it if the customer's needs shifted.
 3. **AI-enabled coding screen:** easy multi-step problems, sometimes in an environment with an AI coding tool, where you explain any code the AI writes.
-4. **Coding onsite:** multi-stage problems with added requirements, such as a credit system with expiration rules, refactoring nested code while keeping tests passing, or a grid simulation with tests per stage. Python internals (iterators, generators, async) come up.
+4. **Coding onsite:** multi-stage problems with added requirements, such as a credit system with expiration rules, refactoring nested code while keeping tests passing, or a grid simulation with tests per stage. Your main language's internals (iterators, generators, async, concurrency) come up.
 5. **System design:** retries, idempotency, failure recovery, retrieval versus fine-tuning versus prompting, agent design, eval design. Reported prompts: a retrieval layer over a customer's private knowledge base, batching LLM queries, diagnosing high latency, a 10x overnight traffic jump.
 6. **Project deep dive:** ownership, design justification, eval rigor.
 7. **Behavioral:** explaining a complex idea to a non-technical customer, disagreeing with a customer, the exact words you used when pushing back.
@@ -70,30 +70,31 @@ The guide reports that hiring managers ask: "Can I trust this person in front of
 
 ## Palantir
 
-Palantir publishes no FDE-specific loop. The reported structure is the most consistent of the three.
+Palantir publishes no FDE-specific loop. The two reports agree on the core rounds and differ on the take-home.
 
 **Reported loop** ([Aced guide](https://www.aced.io/guides/palantir-forward-deployed-engineer-interview); [techinterview.org](https://www.techinterview.org/post/3233476805/palantir-interview-process/), updated Jul 21, 2026, author not named):
 
 - **Recruiter call:** mission fit, favorite and least favorite projects.
 - **Technical screen:** coding, SQL and APIs, such as a join-and-aggregate query or fetching paginated data from a REST API.
-- **Onsite, drawn from a pool:** Decomposition is nearly universal; learning and coding are the most common pairings with it.
+- **Onsite, three rounds drawn from a pool** (Aced): Decomposition is nearly universal (both sources); the rest depend on the role and team.
   - **Decomposition:** a deliberately vague real-world prompt. Interviewers look for stated assumptions, starting from the data model, the smallest version that runs, and extending it when they add a requirement. Over-building the first version is the common trap.
   - **Learning:** build with an unfamiliar API using the interviewer as documentation. Silence reads as being stuck, so think out loud.
   - **Re-engineering:** debug real code, such as a double-counting bug in a tally.
   - **System design:** data-pipeline heavy, ending in something a non-technical user can act on.
 - **Hiring manager:** probes the weakest area from the onsite, and asks about pushing back on a customer and your biggest failure.
+- **Where the two sources differ:** techinterview.org says FDE loops typically add a Foundry-based "Build to Apply" take-home and lean harder on learning and decomposition than on algorithm rounds. Aced lists no take-home, and says AI use is not allowed in any round. Ask your recruiter which applies.
 
 ## What hiring managers say they look for
 
-From [First Round's interviews](https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/) with former Palantir and Ironclad leaders:
+From [First Round's article](https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/) (Feb 24, 2026), quoting former Palantir and Ironclad leaders:
 
-- Palantir FDEs "had to pass the same interview loops and facets as software engineers." Don't treat coding as optional.
+- First Round's Head of Talent, a former Palantir recruiter, says early Palantir FDEs "had to pass the same interview loops and facets as software engineers." Don't treat coding as optional.
 - Open-ended cases about real customer problems, such as designing a solution for insider trading: the data you'd need and the questions you'd ask.
 - Ironclad asked candidates to "present a problem from their career and teach us how they used technology to solve it."
-- Positive signals: no fixed playbook, grit ("willingness to eat pain"), compulsive building, curiosity about how a business works. Red flag: being dogmatic.
+- Positive signals: no fixed playbook, grit ("willingness to eat pain"), "compulsive builders," being "innately curious about businesses." Red flag: being dogmatic.
 - The closing test: "Would you want to be in the trenches with this person?"
 
-From [Pragmatic Engineer](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers): Ramp names drive and work ethic as "the single best predictor they've had for FDE success," alongside engineering fundamentals, customer empathy and communication. A Palantir FDE adds that "the ability to say 'no' is part of doing well in this position."
+From [Pragmatic Engineer](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers): Ramp names drive and work ethic as "the single best predictor they've had for FDE success," alongside engineering fundamentals, customer empathy and communication. Gergely Orosz, introducing a Palantir FDE's account, writes that "the ability to say 'no' is part of doing well in this position."
 
 ## Where you stand against the loop
 

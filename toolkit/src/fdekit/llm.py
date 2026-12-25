@@ -57,8 +57,9 @@ class ClaudeClient:
 
     The SDK already retries rate limits and transient errors (`max_retries`), so this class
     does not add its own retry loop. Server-side refusal fallbacks are on by default; turn
-    them off with `fallbacks=False` on platforms that don't support them (Bedrock, Vertex,
-    Foundry).
+    them off with `fallbacks=False` on platforms that don't support them (Claude Platform on
+    AWS, Bedrock, Vertex, Foundry). They are a beta, and Anthropic's HIPAA eligibility table
+    doesn't list them, so for PHI confirm your BAA covers them or turn them off.
     """
 
     def __init__(

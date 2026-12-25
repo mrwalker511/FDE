@@ -26,7 +26,7 @@ Built from the toolkit's [success metrics template](../../../toolkit/templates/e
 
 - **Cases:** 150 synthetic, then 150 historical packets inside Kestrel's tenant; 50 of each held out and never tuned against.
 - **Labels by:** Rosa Delgado and Kevin Park label criteria and gaps; Marcus Bell labels summaries and settles disagreements.
-- **Judge check:** the summary judge must agree with Marcus's labels on at least 90% of 30 cases.
+- **Judge check:** on 30 cases Marcus labels, at least 10 of them failures, the summary judge must catch at least 90% of his failures and pass at least 90% of his passes.
 
 ## Decision rule
 
