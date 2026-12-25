@@ -1,0 +1,8 @@
+{"case_id": "test-01", "criteria": {"L1": true, "L2": false, "L3": true, "L4": false}, "ready": false}
+{"case_id": "test-02", "criteria": {"L1": false, "L2": false, "L3": false, "L4": true}, "ready": true}
+{"case_id": "test-03", "criteria": {"L1": true, "L2": true, "L3": true, "L4": false}, "ready": true}
+{"case_id": "test-04", "criteria": {"L1": false, "L2": false, "L3": true, "L4": false}, "ready": false}
+{"case_id": "test-05", "criteria": {"L1": true, "L2": true, "L3": false, "L4": false}, "ready": false}
+{"case_id": "test-06", "criteria": {"K1": true, "K2": false, "K3": true}, "ready": true}
+{"case_id": "test-07", "criteria": {"K1": true, "K2": false, "K3": false}, "ready": false}
+{"case_id": "test-08", "criteria": {"K1": true, "K2": true, "K3": false}, "ready": true}
