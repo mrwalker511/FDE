@@ -2,17 +2,81 @@
 
 *[Course home](README.md) · Unit 1: Foundations · Mon, Jan 25 to Sun, Jan 31 · Previous: [Week 4](week-04.md) · Next: [Week 6](week-06.md)*
 
-## This week
+**Goal:** an MCP server that lets Claude look up providers by name, place or NPI, with 18 of 20 eval questions passing.
 
-You build your first MCP server: a provider lookup that lets a referral coordinator ask Claude for a provider's NPI, specialty and address and get a sourced answer. MCP servers are a core FDE deliverable in Anthropic's job post, and this one fits in a week because the toolkit already has a skeleton and a working `validate_npi` tool.
+**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
 
-By Sunday you'll have:
+## Steps
 
-- Three tools, `search_providers`, `get_provider` and `validate_npi`, tested against recorded API responses.
-- A 20-question eval, with at least 18 passing after you rewrite the tool descriptions.
-- A two-minute demo recording.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+
+### Weeknight 1 (2 hours)
+
+- [ ] **1. Read the lesson and Building effective agents** (75 min)  
+  Read the [lesson](#lesson-when-to-use-an-agent-and-how-to-give-it-good-tools) below (30 min), then [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) (45 min).  
+  **Done when:** you can say when to use a workflow instead of an agent.
+
+- [ ] **2. Run the tutorial server in Claude Desktop** (45 min)  
+  Follow the official [Build an MCP server](https://modelcontextprotocol.io/docs/develop/build-server) tutorial.  
+  **Done when:** Claude Desktop lists the tutorial's tools and calls one.
+
+### Weeknight 2 (2 hours)
+
+- [ ] **3. Create the project from the toolkit** (15 min)
+
+  ```bash
+  cd ~/code/FDE/toolkit && scripts/new-engagement.sh ~/code/provider-lookup "Referral clinic"
+  cd ~/code/provider-lookup && make install && make check
+  ```
+
+  **Done when:** `make check` passes. The copy already has the MCP server skeleton and a working `validate_npi`.
+
+- [ ] **4. Record real API responses for tests** (45 min)  
+  Save a few responses from the public NPPES API as test fixtures, so tests never call the live registry:
+
+  ```bash
+  mkdir -p tests/fixtures
+  curl -s "https://npiregistry.cms.hhs.gov/api/?version=2.1&last_name=patel&city=austin&state=TX&limit=10" > tests/fixtures/patel_austin.json
+  ```
+
+  **Done when:** you have at least four fixtures: a name search, a single NPI, an empty result and an error.
+
+- [ ] **5. Ship `get_provider`** (60 min)  
+  Look up one provider by NPI, with a timeout and a readable error. Test it against the fixtures.  
+  **Done when:** tests pass without network access.
+
+### Weekend (6 hours)
+
+- [ ] **6. Ship `search_providers`** (2 hours)  
+  Typed arguments (last name, first name, city, two-letter state, specialty, limit) and a description written for the model, as in [worked example 1](#worked-example-1-rewriting-a-tool-description).  
+  **Done when:** tests pass, and the tool works from Claude Desktop.
+
+- [ ] **7. Write 20 eval questions** (60 min)  
+  Each with the expected tool, its key arguments and the expected answer.  
+  **Done when:** 20 questions are saved, including a few with no match and one with a mistyped NPI.
+
+- [ ] **8. Baseline, then rewrite descriptions** (2 hours)  
+  Run the eval, then improve tool descriptions one change at a time.  
+  **Done when:** at least 18 of 20 pass on both the tool call and the answer.
+
+- [ ] **9. Record a two-minute demo** (60 min) and link it from the README.  
+  **Done when:** the README has the demo, the eval score and the one-block Claude Desktop config.
+
+### At work
+
+- [ ] **10. Record the deployment's eval baseline,** with the date and the eval set version next to the number.
+
+### Friday (15 minutes)
+
+- [ ] **11. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes.
+
+### Optional: interview rep (90 minutes)
+
+- [ ] **12.** [Coding problem 3: the HL7 timeline](../interview-prep/coding/03_hl7_timeline/README.md), as a learning round with a friend answering questions if you can. Story bank: your MCP server story.
 
 ## Lesson: when to use an agent, and how to give it good tools
+
+*Background for the steps above. Read it in step 1.*
 
 ### Workflows and agents
 
@@ -98,25 +162,6 @@ An NPI is 10 digits; the last is a check digit from the Luhn formula, with the p
 
 So 1234567893 passes the check, and 1234567890 fails with "Check digit should be 3, not 0." A check that runs locally like this is a perfect first tool: no network, fully testable, and it stops a typo before an API call.
 
-## Build
-
-Project page: [3. Provider lookup MCP server](../projects/03-provider-lookup-mcp-server/README.md)
-
-- [ ] Read [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) and get the tutorial server running in Claude Desktop.
-- [ ] Ship `search_providers`, `get_provider` and `validate_npi`, tested against recorded API responses.
-- [ ] Write 20 eval questions and rewrite tool descriptions until at least 18 pass.
-- [ ] Record a two-minute demo for the README.
-
-Start from the toolkit's [server skeleton](../toolkit/src/fdekit/mcp_server/server.py) and the official [Build an MCP server](https://modelcontextprotocol.io/docs/develop/build-server) tutorial. Mython also has an `fde.mcp` module; read it first and decide whether to build on it or on the toolkit's skeleton.
-
-## At work
-
-Record the deployment's eval baseline. Write down the date and the exact eval set version next to the number, because you'll compare against it in week 11.
-
-## Practice rep
-
-[Coding problem 3: the HL7 timeline](../interview-prep/coding/03_hl7_timeline/README.md), as a learning round with a friend answering questions if you can. Story bank: your MCP server story.
-
 ## Self-check
 
 1. A customer asks for "an agent" to route incoming faxes into one of four queues. Agent or workflow?
@@ -158,12 +203,5 @@ Record the deployment's eval baseline. Write down the date and the exact eval se
     Any two of: saying when to use it and when to use another tool instead; describing each argument with format and example; narrowing free-text arguments into specific typed fields; saying what an empty result means; making errors specific enough for the model to fix its call.
 
     </details>
-
-## Done when
-
-- The server installs from a fresh clone with one config block in Claude Desktop.
-- At least 18 of 20 eval questions pass, checking both the tool call and the answer.
-- The check-digit logic has unit tests, including known bad NPIs.
-- The demo is recorded and linked from the README.
 
 Next: [Week 6: clinical data and scoping](week-06.md)

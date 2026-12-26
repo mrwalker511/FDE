@@ -1,6 +1,6 @@
 # Glossary
 
-*[Course home](README.md) · [Before you start](00-before-you-start.md)*
+*[Course home](README.md) · [Setup details](00-before-you-start.md)*
 
 The terms this course uses, in plain words, with the week that teaches each one.
 
@@ -26,7 +26,7 @@ The terms this course uses, in plain words, with the week that teaches each one.
 | **Excessive agency** | Giving a model more functions, permissions or autonomy than it needs (OWASP LLM06). | [Week 10](week-10.md) |
 | **FDE** | Forward deployed engineer: an engineer who works inside a customer's environment to ship a system that solves their problem. | [Week 1](week-01.md) |
 | **FHIR** | HL7's standard for exchanging health data as typed records called resources. | [Week 6](week-06.md) |
-| **Field notes** | Your weekly three lines: what broke, what was really needed, what's reusable. | [Before you start](00-before-you-start.md) |
+| **Field notes** | Your weekly three lines: what broke, what was really needed, what's reusable. | [Week 1](week-01.md) |
 | **Gold question** | A test question paired with an answer you wrote and checked, such as gold SQL. | [Week 9](week-09.md) |
 | **Ground truth** | The correct answer for each case, defined before measuring, such as SQL-computed active medications. | [Week 6](week-06.md) |
 | **Held-out set** | Another name for the *test set*. | [Week 3](week-03.md) |

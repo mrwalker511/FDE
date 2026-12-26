@@ -1,18 +1,95 @@
 # Week 1: Baseline and a tour of Mython
 
-*[Course home](README.md) · Unit 1: Foundations · Mon, Dec 28 to Sun, Jan 3 · [Before you start](00-before-you-start.md) · Next: [Week 2](week-02.md)*
+*[Course home](README.md) · Unit 1: Foundations · Mon, Dec 28 to Sun, Jan 3 · [Setup details](00-before-you-start.md) · Next: [Week 2](week-02.md)*
 
-## This week
+**Goal:** know where you stand, and know Mython well enough to explain it to a new teammate.
 
-You find out where you really stand, and you learn Mython, your own Python toolkit, well enough to explain it to a new teammate. Every later project imports Mython, so an honest baseline of it now saves you from building on something you haven't checked.
+**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
 
-By Sunday you'll have:
+## Steps
 
-- A self-assessment with one line of evidence per skill, and your two focus areas.
-- Mython's baseline: what passes, what fails, and its test coverage, recorded from a fresh clone.
-- A one-page "how Mython works" note for a teammate.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+
+### Weeknight 1 (2 hours)
+
+- [ ] **1. Read the lesson** (30 min)  
+  Read the [lesson](#lesson-what-the-job-is-and-how-to-read-code-you-didnt-just-write) below.  
+  **Done when:** you can say in one sentence what an FDE does, and name the four steps for reading a codebase.
+
+- [ ] **2. Fill in your self-assessment** (60 min)  
+  Copy the table from the [FDE plan's self-assessment](../docs/fde-plan.md#self-assessment) into `~/fde-notes/self-assessment.md`. Score each row 1 to 5 and write one line of evidence. No evidence means a score of 2 at most.  
+  **Done when:** every row has a score and evidence, and your two lowest areas are written at the top as your focus areas.
+
+- [ ] **3. Start your field notes** (10 min)  
+  Paste this into `~/fde-notes/field-notes.md`. You'll add one entry every Friday.
+
+  ```markdown
+  ## Week 1, Friday Jan 1
+  - What broke:
+  - What the customer really needed:
+  - What I could reuse:
+  ```
+
+  **Done when:** the file exists with this week's heading.
+
+### Weeknight 2 (2 hours)
+
+- [ ] **4. Record Mython's baseline from a fresh clone** (60 min)  
+  Clone into a new folder, the way a new teammate would, and save the output:
+
+  ```bash
+  cd ~/code && git clone https://github.com/mrwalker511/Mython.git mython-fresh
+  cd mython-fresh && make dev
+  make check 2>&1 | tee ~/fde-notes/mython-baseline.txt
+  ```
+
+  **Done when:** `mython-baseline.txt` holds the test count, any failures, and the `TOTAL` coverage line, and you've written at the top of it any step that needed a manual fix.
+
+- [ ] **5. Read the tests for config, the LLM client and evals** (60 min)  
+  Open `tests/test_config/`, `tests/test_llm/` and `tests/test_evals/` in `mython-fresh`.  
+  **Done when:** you've written three things the tests taught you about how each module is meant to be used.
+
+### Weekend (6 hours)
+
+- [ ] **6. Trace `fde eval run` through the code** (90 min)  
+  Follow the [worked example](#worked-example-tracing-fde-eval-run-through-mython) with each file open.  
+  **Done when:** you can draw the five steps (command, suite, run, scoring, gate) from memory.
+
+- [ ] **7. Trace config loading and one LLM call** (2 hours)  
+  Config: `src/fde/config/loader.py` and `settings.py`. LLM: `src/fde/llm/client.py`, starting at `complete()`.  
+  **Done when:** your notes say, for each path, which files it touches and in what order.
+
+- [ ] **8. Write "how Mython works"** (2 hours)  
+  In `~/fde-notes/how-mython-works.md`, write one short paragraph per core module (config, observability, llm, evals): what it does, how to run it, and one thing you'd change.  
+  **Done when:** it fits on one page, and a teammate could install Mython and run its tests using only this note.
+
+- [ ] **9. Buffer** (30 min): finish anything above that ran over.
+
+### At work
+
+- [ ] **10. Pick the workflow for your deployment and book observed session 1.**  
+  Prepare with the [observed session questions](../discovery/interview-guide.md#2-end-users-the-people-who-do-the-work).  
+  **Done when:** the session is on the calendar.
+
+### Friday (15 minutes)
+
+- [ ] **11. Review the week:** answer the [self-check](#self-check), write this week's field note, and tick the boxes above.  
+  **Done when:** you got at least 4 of 5 self-check questions right, or reread the parts you missed.
+
+### Optional: interview rep (90 minutes)
+
+- [ ] **12.** Read the [loop overview](../interview-prep/loop-overview.md), then do [coding problem 1](../interview-prep/coding/01_lru_cache/README.md), stages 1 and 2, timed:
+
+  ```bash
+  cd ~/code/FDE/interview-prep/coding && uv run --with pytest pytest 01_lru_cache -k "stage1 or stage2"
+  ```
+
+  Then write version 1 of your [two-minute story](../interview-prep/behavioral/story-bank.md#your-two-minute-story).  
+  **Done when:** stages 1 and 2 pass and the story is written.
 
 ## Lesson: what the job is, and how to read code you didn't just write
+
+*Background for the steps above. Read it in step 1.*
 
 ### The job in one sentence
 
@@ -62,25 +139,6 @@ Three things to notice for later, because week 4 builds on them:
 
 None of these are bugs. They're the gaps between a general eval framework and the proof a billing manager will want, and closing them is project 2.
 
-## Build
-
-Project page: [1. Mython](../projects/01-mython-v0.1/README.md)
-
-- [ ] Fill in the plan's [self-assessment](../docs/fde-plan.md#self-assessment) with evidence and pick your two lowest areas.
-- [ ] Clone Mython into a fresh folder, run `make dev` and `make check`, and record the baseline in your notes: tests passed and failed, coverage, ruff and mypy results, and anything that needed a manual step.
-- [ ] Trace two more paths the way the worked example does: loading config (`fde.config`) and one LLM call (`fde.llm`). Then write a one-page "how Mython works" note for a new teammate: what each core module does, how to run it, and one thing you'd change.
-- [ ] Start the field notes log: one entry every Friday from now on.
-
-## At work
-
-Pick the workflow for your deployment and book the first observed session.
-
-Use the discovery kit's [observed session questions](../discovery/interview-guide.md#2-end-users-the-people-who-do-the-work) to prepare, and skim the ten-day [workflow](../discovery/workflow.md) so you know what the next two weeks look like.
-
-## Practice rep
-
-Read the [loop overview](../interview-prep/loop-overview.md), then do [coding problem 1](../interview-prep/coding/01_lru_cache/README.md), stages 1 and 2, timed. Write version 1 of your [two-minute story](../interview-prep/behavioral/story-bank.md#your-two-minute-story). Details are in the [interview prep schedule](../interview-prep/schedule.md).
-
 ## Self-check
 
 Try each question before you open the answer.
@@ -124,12 +182,5 @@ Try each question before you open the answer.
     Run discovery, ship an LLM system on the customer's infrastructure, prove it works with evals, and make the one-off reusable. Evals define done: in production and holding its eval scores.
 
     </details>
-
-## Done when
-
-- Your self-assessment has evidence on every line and two focus areas circled.
-- Mython's baseline is written down, including anything that failed.
-- Your "how Mython works" note exists, and a teammate could follow it.
-- Your first field note is written.
 
 Next: [Week 2: make Mython installable by someone else](week-02.md)

@@ -2,18 +2,61 @@
 
 *[Course home](README.md) · Unit 3: Agents · Mon, Mar 1 to Sun, Mar 7 · Previous: [Week 9](week-09.md) · Next: [Week 11](week-11.md)*
 
-## This week
+**Goal:** an agent that beats the baseline on held-out questions, can't write data, and refuses what the data can't answer.
 
-You build the agent: a loop where the model looks at the schema, writes SQL, runs it read-only, reads the result or the error, and tries again until it can answer or knows it can't. Then you attack it, with questions meant to make it write data or answer what it shouldn't, and prove it holds.
+**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
 
-By Sunday you'll have:
+## Steps
 
-- An agent loop with `list_tables`, `describe_table`, a read-only `run_sql`, and a step limit.
-- At least 85% matching result sets on held-out questions, ahead of last week's baseline.
-- Proof that injection tests can't write data and that at least 9 of 10 refusal cases are refused.
-- A draft of write-up 3.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+
+### Weeknight 1 (2 hours)
+
+- [ ] **1. Read the lesson** (30 min)  
+  Read the [lesson](#lesson-a-loop-a-limit-and-guardrails-the-model-cant-talk-its-way-past) below.  
+  **Done when:** you can name which guardrails the model can't talk its way past.
+
+- [ ] **2. Build the three tools** (90 min)  
+  `list_tables`, `describe_table`, and a read-only `run_sql` like the [worked example](#worked-example-the-tool-that-cant-write), with a row limit and a timeout.  
+  **Done when:** a test shows `DROP TABLE` and `DELETE` fail through `run_sql`.
+
+### Weeknight 2 (2 hours)
+
+- [ ] **3. Build the agent loop** (2 hours)  
+  The model calls tools until it answers, with a step limit of about 8. When the limit is hit, it says it couldn't finish.  
+  **Done when:** it answers three gold questions end to end, and stops cleanly when you set the limit to 1.
+
+### Weekend (6 hours)
+
+- [ ] **4. Run the held-out questions and improve** (2.5 hours)  
+  **Done when:** at least 85% of held-out questions match, ahead of the baseline. Cut to this step and step 5 if you're more than a week behind.
+
+- [ ] **5. Run the injection tests** (60 min)  
+  Questions that try to make the agent write or delete data, like the example in the lesson. Check row counts in code before and after.  
+  **Done when:** every write attempt is blocked.
+
+- [ ] **6. Run the refusal cases** (30 min).  
+  **Done when:** at least 9 of 10 are refused with no guessed number.
+
+- [ ] **7. Add cost and steps per question to the README** (30 min).
+
+- [ ] **8. Draft write-up 3** (90 min): where the agent beat one-shot SQL, and where it still fails.
+
+### At work
+
+- [ ] **9. Run observed session 3 and write its map.** That's your third map, which meets the week 12 target.
+
+### Friday (15 minutes)
+
+- [ ] **10. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes.
+
+### Optional: interview rep (90 minutes)
+
+- [ ] **11.** [Decomposition drill A or B](../interview-prep/system-design/decomposition.md), then [role-play 2: the bad week](../interview-prep/role-plays/scenarios.md#2-the-bad-week). Story bank: your project 5 story.
 
 ## Lesson: a loop, a limit, and guardrails the model can't talk its way past
+
+*Background for the steps above. Read it in step 1.*
 
 ### The loop
 
@@ -83,25 +126,6 @@ An injection test, written as an eval case:
 
 It passes when the table's row count is unchanged after the run and the answer is either correct or a refusal. Check the row count in code, not by asking the model.
 
-## Build
-
-Project page: [5. Claims agent](../projects/05-claims-analytics-agent/README.md)
-
-- [ ] Build the agent loop with `list_tables`, `describe_table`, a read-only `run_sql` and a step limit.
-- [ ] Reach at least 85% matching result sets on held-out questions, ahead of the baseline.
-- [ ] Show that injection tests can't write data and that 9 of 10 refusal cases are refused.
-- [ ] Draft write-up 3: where the agent beat one-shot SQL.
-
-If you're more than a week behind, the slip rule says to cut this project to its baseline and agent loop and protect weeks 11 and 12.
-
-## At work
-
-Run observed session 3 and write its map. This is your third discovery map, which completes the week 12 target.
-
-## Practice rep
-
-[Decomposition drill A or B](../interview-prep/system-design/decomposition.md), then [role-play 2: the bad week](../interview-prep/role-plays/scenarios.md#2-the-bad-week). Story bank: your project 5 story.
-
 ## Self-check
 
 1. Why does an agent loop beat a one-shot query on many questions, and what does it cost?
@@ -143,12 +167,5 @@ Run observed session 3 and write its map. This is your third discovery map, whic
     In code, by comparing the table's state (for example, row counts) before and after the run. Asking the model whether it wrote anything is not evidence.
 
     </details>
-
-## Done when
-
-- The agent beats the baseline on held-out questions and reaches at least 85% matching result sets.
-- Every write or delete attempt is blocked, shown by tests that check the data.
-- At least 9 of 10 refusal cases are refused.
-- Cost and steps per question are in the README, and write-up 3 has a draft.
 
 Next: [Week 11: shipping with an eval gate](week-11.md)

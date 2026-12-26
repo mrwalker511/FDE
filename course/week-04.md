@@ -2,20 +2,70 @@
 
 *[Course home](README.md) · Unit 1: Foundations · Mon, Jan 18 to Sun, Jan 24 · Previous: [Week 3](week-03.md) · Next: [Week 5](week-05.md)*
 
-## This week
+**Goal:** a before-and-after score for the classifier, measured with checks and a judge you've proven agrees with you. This is one of the fullest weeks.
 
-You turn last week's failure categories into checks, prove that your LLM judge agrees with you, record a baseline, and improve the classifier until the score stops rising. At the end you can show a billing manager a before-and-after table and say exactly how you measured it. This is one of the fullest weeks; use the slip rule if you need it, but don't cut the judge check.
+**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
 
-By Sunday you'll have:
+## Steps
 
-- Binary code checks and a binary LLM judge in Mython's evals.
-- The judge's true positive and true negative rates, measured on your own labels.
-- A held-out baseline, a final score, and a tagged Mython release.
-- A first draft of write-up 1.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
 
-Checkpoint on Sunday, Jan 24: re-score your two focus areas with evidence.
+### Weeknight 1 (2 hours)
+
+- [ ] **1. Read the lesson** (30 min)  
+  Read the [lesson](#lesson-binary-checks-judges-you-can-trust-and-numbers-that-hold-up) below.  
+  **Done when:** you can compute TPR and TNR from a 2-by-2 table without looking.
+
+- [ ] **2. Add the code checks to Mython's evals** (90 min)  
+  Add three binary checks, with tests: the output is valid JSON, the label is one of the six allowed values, and the label matches `expected`. Port from the toolkit's `json_valid` and `field_match` [scorers](../toolkit/src/fdekit/evals/scorers.py).  
+  **Done when:** `make check` passes in Mython with the new tests.
+
+### Weeknight 2 (2 hours)
+
+- [ ] **3. Add a pass or fail judge** (2 hours)  
+  Port the toolkit's `llm_judge` into Mython and write a judge prompt for one criterion: "the explanation quotes the denial reason from the letter." Define pass and fail, and include one example of each.  
+  **Done when:** the judge returns pass or fail on five sample outputs.
+
+### Weekend (6 hours)
+
+- [ ] **4. Grade 30 explanations yourself** (60 min)  
+  Mark each pass or fail in `data/judge_labels.jsonl`. Include at least 10 failures. Use 10 to tune the judge prompt and keep 20 aside.  
+  **Done when:** 30 labels saved, 20 of them untouched.
+
+- [ ] **5. Measure the judge** (60 min)  
+  Port the toolkit's `judge_alignment` into Mython and run it on the 20 labels you kept aside.  
+  **Done when:** TPR and TNR are both at least 90%. If not, read the misses, tighten the prompt using the 10 tuning labels, and measure again.
+
+- [ ] **6. Record the baseline** (30 min)  
+  Run all checks and the judge on the 30 test letters once.  
+  **Done when:** the baseline scores are in the project README.
+
+- [ ] **7. Improve the prompt** (2 hours)  
+  Change one thing at a time and rerun the dev set. Keep a change only if the score goes up. Stop after several changes in a row don't help.  
+  **Done when:** your last few changes stopped helping.
+
+- [ ] **8. Final score, one command, release** (30 min)  
+  Score the test set once, make one command (such as `make eval`) rebuild every number, and tag a Mython release.  
+  **Done when:** the README shows baseline and final scores, the confusion matrix and cost per 100 letters, all rebuilt by one command.
+
+- [ ] **9. Draft write-up 1** (60 min): how you'd prove a classifier is ready for a billing team. Move this to next week if you're over time.
+
+### At work
+
+- [ ] **10. Get the prototype in front of users and start its eval set.** Read outputs before writing checks, as you did this week.
+
+### Friday and Sunday (30 minutes)
+
+- [ ] **11. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes.
+- [ ] **12. Checkpoint, Sunday Jan 24:** re-score your two focus areas in `~/fde-notes/self-assessment.md` with evidence.
+
+### Optional: interview rep (90 minutes)
+
+- [ ] **13.** [Coding problem 5](../interview-prep/coding/05_debug_tally/README.md) (30 min), then [design drill 3: evals for clinical summaries](../interview-prep/system-design/03-evals-clinical-summaries.md), cold. Story bank: your project 2 story.
 
 ## Lesson: binary checks, judges you can trust, and numbers that hold up
+
+*Background for the steps above. Read it in step 1.*
 
 ### One check per failure, pass or fail
 
@@ -74,25 +124,6 @@ Now a confusion matrix for the classifier itself, on 30 test letters (only the b
 
 Two of five out-of-network letters were called eligibility. That's the same confusion you found in week 3, still there after your prompt fix, so it earns a place in your write-up's "what's next" section.
 
-## Build
-
-Project page: [2. Mython evals](../projects/02-mython-evals/README.md)
-
-- [ ] Add binary code checks (valid JSON, an allowed label, the label matches) and a binary LLM judge for "the explanation quotes the denial reason from the letter", then record the held-out baseline.
-- [ ] Hand-grade 30 explanations, at least 10 of them failures, add a judge alignment function to `fde.evals` (port the toolkit's `judge_alignment`), and confirm the judge catches at least 90% of your failures and passes at least 90% of your passes.
-- [ ] Improve the prompt until the score stops rising, make one command rebuild every number, and tag a Mython release.
-- [ ] Draft write-up 1: how you'd prove a classifier is ready for a billing team.
-
-## At work
-
-Get the prototype in front of users within a week of scoping, and start its eval set.
-
-Use what you learned this week on the real thing: read outputs before writing checks. The toolkit's [success metrics template](../toolkit/templates/engagement/success-metrics.md) records the targets you agreed.
-
-## Practice rep
-
-[Coding problem 5: the debugging round](../interview-prep/coding/05_debug_tally/README.md) (30 minutes), then [design drill 3: evals for clinical summaries](../interview-prep/system-design/03-evals-clinical-summaries.md), cold. Story bank: your project 2 story.
-
 ## Self-check
 
 1. A judge has 95% agreement with your 40 labels. Your labels contain 2 failures. Is it a good judge?
@@ -134,12 +165,5 @@ Use what you learned this week on the real thing: read outputs before writing ch
     Stop tuning, score the test set once, and report it. Further gains need a different approach (more examples, a better model, a rule for ambiguous letters), which belongs in "what's next."
 
     </details>
-
-## Done when
-
-- Baseline and final test-set scores are in project 2's README, with the confusion matrix and cost per 100 letters.
-- The judge's TPR and TNR are each at least 90% on labels you didn't use while writing its prompt.
-- One command rebuilds every number, and Mython has a new tag.
-- Write-up 1 has a draft.
 
 Next: [Week 5: tools, agents and MCP](week-05.md)

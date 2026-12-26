@@ -2,18 +2,75 @@
 
 *[Course home](README.md) · Unit 4: Ship and prove it · Mon, Mar 8 to Sun, Mar 14 · Previous: [Week 10](week-10.md) · Next: [Week 12](week-12.md)*
 
-## This week
+**Goal:** the patient summaries running in a managed cloud service, with an eval gate that blocks a worse prompt. This is one of the fullest weeks.
 
-You take the patient summaries from week 8 out of your laptop and into a managed cloud service, with secrets in a secrets manager and an eval gate that stops a worse prompt from merging. It's the one-week version of project 6; the full version, with infrastructure as code, dashboards and a game day, comes after week 12. This is one of the fullest weeks.
+**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
 
-By Sunday you'll have:
+## Steps
 
-- A multi-stage Docker image that runs locally with Postgres.
-- One deploy to a managed container service, with managed Postgres and a secrets manager.
-- An eval gate in CI, and proof that it blocks a worse prompt.
-- A demo recording, the cost written down, and the stack torn down.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+
+### Weeknight 1 (2 hours)
+
+- [ ] **1. Read the lesson** (30 min)  
+  Read the [lesson](#lesson-what-in-production-means-for-an-llm-system) below.  
+  **Done when:** you can answer the four questions every deploy has to answer.
+
+- [ ] **2. Build the image and run it locally** (90 min)  
+  Copy the toolkit's [Dockerfile](../toolkit/deploy/Dockerfile) into `~/code/patient_summaries/deploy/`, change the start command to your app, then:
+
+  ```bash
+  docker build -f deploy/Dockerfile -t summaries .
+  # On Linux, add --add-host=host.docker.internal:host-gateway
+  docker run --rm -p 8000:8000 -e DATABASE_URL="postgresql://postgres:dev@host.docker.internal:5432/postgres" -e ANTHROPIC_API_KEY summaries
+  ```
+
+  **Done when:** one summary request works against the container.
+
+### Weeknight 2 (2 hours)
+
+- [ ] **3. Add the eval gate** (2 hours)  
+  Copy the `eval-gate` job from the toolkit's [workflow](../.github/workflows/toolkit.yml) and point it at your eval command. Set the threshold a little below your held-out score. If GitHub Actions doesn't run on your account, run the same command before every merge and say so in the README.  
+  **Done when:** the gate passes on your current code.
+
+### Weekend (6 hours)
+
+- [ ] **4. Deploy** (3 hours)  
+  One managed container service, managed Postgres, and the API key in a secrets manager. On Google Cloud, start from the toolkit's [deploy script](../toolkit/deploy/deploy-cloud-run.sh) and run it with `--dry-run` first:
+
+  ```bash
+  PROJECT_ID=your-project REGION=us-central1 SERVICE=summaries deploy/deploy-cloud-run.sh --dry-run
+  ```
+
+  **Done when:** the deployed service returns a summary, and the key is nowhere in the image or repo.
+
+- [ ] **5. Prove the gate works** (60 min)  
+  On a branch, delete the instruction to cite sources, open a pull request (or run the gate by hand), and screenshot the failure.  
+  **Done when:** the screenshot is in the README and the branch is closed unmerged.
+
+- [ ] **6. Record a demo and note the cost** (60 min).
+
+- [ ] **7. Tear it all down** (30 min)  
+  Delete the service, the database and anything else billing by the hour, for example `gcloud run services delete summaries --region us-central1`.  
+  **Done when:** your cloud console shows nothing running for this project.
+
+- [ ] **8. Buffer** (30 min).
+
+### At work
+
+- [ ] **9. Record the deployment's final eval score** on the same eval set version as the week 5 baseline.
+
+### Friday (15 minutes)
+
+- [ ] **10. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes.
+
+### Optional: interview rep (90 minutes)
+
+- [ ] **11.** [Role-play 5: the CFO readout](../interview-prep/role-plays/scenarios.md#5-the-cfo-readout), as practice for next week's readout. Story bank: your deploy story, and a failure story from your field notes.
 
 ## Lesson: what "in production" means for an LLM system
+
+*Background for the steps above. Read it in step 1.*
 
 ### Four things a deploy has to answer
 
@@ -53,25 +110,6 @@ A gate you've never seen fail is a gate you hope works. Prove it:
 Now the readout from week 8 can honestly say: "A change that weakens citations can't reach production."
 
 And the rollback, written down before you need it. For Cloud Run, traffic can be sent back to the previous revision; for any container service, the idea is the same: redeploy the last known good image tag. Write the exact command in the README, and run it once while the stack is up.
-
-## Build
-
-Project page: [6. Production deploy](../projects/06-patient-summaries-production/README.md), one-week version
-
-- [ ] Build a multi-stage Docker image that runs locally with Postgres.
-- [ ] Deploy to one managed container service with managed Postgres and a secrets manager.
-- [ ] Add the eval gate to CI, and show that a worse prompt in a pull request is blocked.
-- [ ] Record a demo, note the cost, and tear the stack down.
-
-Reuse the toolkit's [Dockerfile](../toolkit/deploy/Dockerfile), [deploy script](../toolkit/deploy/deploy-cloud-run.sh) and [workflow](../.github/workflows/toolkit.yml).
-
-## At work
-
-Record the deployment's final eval score, against the same eval set version as the week 5 baseline.
-
-## Practice rep
-
-[Role-play 5: the CFO readout](../interview-prep/role-plays/scenarios.md#5-the-cfo-readout), as practice for your readout at work next week. Story bank: your deploy story, and a failure story from your field notes.
 
 ## Self-check
 
@@ -114,11 +152,5 @@ Record the deployment's final eval score, against the same eval set version as t
     Yes, if you run the same eval command by hand before every merge and record the result. The gate is the command and the rule; CI only automates it. Say so in the README.
 
     </details>
-
-## Done when
-
-- The image runs locally with Postgres, and the cloud deploy answered real requests.
-- A pull request with a worse prompt was blocked, with a screenshot in the README.
-- The demo is recorded, the week's cost is in the README, and nothing is still running.
 
 Next: [Week 12: publish and prove it](week-12.md)

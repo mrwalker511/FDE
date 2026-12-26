@@ -2,17 +2,75 @@
 
 *[Course home](README.md) · Unit 1: Foundations · Mon, Jan 11 to Sun, Jan 17 · Previous: [Week 2](week-02.md) · Next: [Week 4](week-04.md)*
 
-## This week
+**Goal:** 100 labeled denial letters, a written list of how the classifier fails, and Mython's evals reading cases from a file.
 
-You start project 2: proving that a denial-letter classifier is ready for a billing team. You build the dataset, run the classifier, and read its outputs until you know how it fails, before you write a single check. This is the step most teams skip and the one that decides whether their evals mean anything.
+**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
 
-By Sunday you'll have:
+## Steps
 
-- 100 synthetic denial letters you've labeled yourself, with 30 held out.
-- A written list of failure categories, drawn from at least 30 raw outputs.
-- Mython's evals reading cases from a JSONL file with dev and test splits.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+
+### Weeknight 1 (2 hours)
+
+- [ ] **1. Read the lesson and the evals FAQ** (90 min)  
+  Read the [lesson](#lesson-look-at-the-data-first) below (30 min), then the [AI evals FAQ](https://hamel.dev/blog/posts/evals-faq/) (60 min).  
+  **Done when:** you can explain open coding, axial coding and saturation in one sentence each.
+
+- [ ] **2. Create the project** (30 min)  
+  Use Mython's own generator, which you fixed last week:
+
+  ```bash
+  cd ~/code && fde new "Denials Eval" && cd denials_eval && make check
+  ```
+
+  **Done when:** `make check` passes in `denials_eval`.
+
+### Weeknight 2 (2 hours)
+
+- [ ] **3. Generate 100 synthetic letters** (2 hours)  
+  Build the grid from the lesson (reason, payer type, specialty, letter style) and have Claude write one letter per grid cell. Save one JSON object per line in `data/letters.jsonl`:
+
+  ```json
+  {"id": "d-001", "input": "<the letter>", "expected": "out_of_network", "tags": ["cardiology", "medicaid"], "split": "dev"}
+  ```
+
+  Mark 70 letters `"split": "dev"` and 30 `"split": "test"`, spread across reasons.  
+  **Done when:** `wc -l data/letters.jsonl` prints 100 and `grep -c '"test"' data/letters.jsonl` prints 30.
+
+### Weekend (6 hours)
+
+- [ ] **4. Label every letter yourself** (2 hours)  
+  Read each letter and set `expected` to the reason the letter actually gives. Tag unclear letters `"ambiguous"`.  
+  **Done when:** you've read all 100 and fixed every label the generator got wrong.
+
+- [ ] **5. Run the classifier and read the outputs** (2 hours)  
+  Run a first prompt on the dev set only. Write a one-line note on each wrong or odd output (open coding), then group the notes into named categories with counts (axial coding) in `notes/error-analysis.md`. Keep reading past 30 until new outputs stop showing new failures.  
+  **Done when:** you have a table of failure categories with counts, like the [worked example](#worked-example-from-notes-to-a-taxonomy).
+
+- [ ] **6. Fix the obvious prompt gaps** (30 min)  
+  For categories caused by a missing instruction, fix the prompt now.  
+  **Done when:** each category is marked "fixed in prompt", "needs a check" or "question for the customer".
+
+- [ ] **7. Add a JSONL loader to Mython's evals** (90 min)  
+  In Mython, port the toolkit's [`load_cases`](../toolkit/src/fdekit/evals/dataset.py) into `src/fde/evals/`, with tests, and run `make check`.  
+  **Done when:** loading `data/letters.jsonl` with the dev split returns 70 cases and with the test split returns 30.
+
+### At work
+
+- [ ] **8. Get the scoping doc agreed and start the prototype.** Use [workflow steps 7 to 10](../discovery/workflow.md#7-pick-the-slice) and the [metrics worksheet](../discovery/templates/metrics-worksheet.md).  
+  **Done when:** the sponsor has agreed the scope in writing.
+
+### Friday (15 minutes)
+
+- [ ] **9. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes.
+
+### Optional: interview rep (90 minutes)
+
+- [ ] **10.** [Coding problem 2: the paginated client](../interview-prep/coding/02_paginated_client/README.md). Story bank: your negotiation story.
 
 ## Lesson: look at the data first
+
+*Background for the steps above. Read it in step 1.*
 
 ### Why not start with a metric?
 
@@ -75,25 +133,6 @@ Grouped into categories:
 
 Notice that only some categories become automated checks, and one is a question for the customer. Error analysis finds scoping gaps as often as model bugs.
 
-## Build
-
-Project page: [2. Mython evals](../projects/02-mython-evals/README.md)
-
-- [ ] Read the [AI evals FAQ](https://hamel.dev/blog/posts/evals-faq/).
-- [ ] Generate and label 100 synthetic denial letters, and hold out 30.
-- [ ] Read at least 30 raw outputs and write down failure categories before writing any checks. Keep reading until new outputs stop showing new kinds of failure.
-- [ ] Add a JSONL case loader with dev and test splits to Mython's `fde.evals`, porting the toolkit's [`load_cases`](../toolkit/src/fdekit/evals/dataset.py), so the letters live in a data file instead of in Python code.
-
-## At work
-
-Get the scoping doc agreed and start the prototype.
-
-The discovery [workflow, steps 7 to 10](../discovery/workflow.md#7-pick-the-slice), covers picking the slice and getting sign-off. Use the [metrics worksheet](../discovery/templates/metrics-worksheet.md) to agree what "done" means before you build.
-
-## Practice rep
-
-[Coding problem 2: the paginated client](../interview-prep/coding/02_paginated_client/README.md). Story bank: your negotiation story.
-
 ## Self-check
 
 1. Your teammate wants to start by scoring every output 1 to 5 for "quality". What do you suggest instead, and why?
@@ -135,11 +174,5 @@ The discovery [workflow, steps 7 to 10](../discovery/workflow.md#7-pick-the-slic
     The test set is no longer unseen, so its score now overstates how the classifier does on new letters. Either set those five aside as dev cases and report on the remaining 25, or create a fresh test set.
 
     </details>
-
-## Done when
-
-- 100 letters are labeled, and the 30 test letters are marked in the data file.
-- Your failure taxonomy has names and counts, and you've fixed the obvious prompt gaps.
-- `fde.evals` loads the letters from JSONL and can run on the dev or test split alone.
 
 Next: [Week 4: checks, judges and proof](week-04.md)

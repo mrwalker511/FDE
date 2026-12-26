@@ -2,17 +2,87 @@
 
 *[Course home](README.md) · Unit 1: Foundations · Mon, Jan 4 to Sun, Jan 10 · Previous: [Week 1](week-01.md) · Next: [Week 3](week-03.md)*
 
-## This week
+**Goal:** Mython calls Claude, a teammate can install it without your help, and it has a tagged release.
 
-Code that only runs on your laptop isn't a toolkit yet. This week you point Mython at Claude, make a clean install work for someone who isn't you, and tag a release. It's the plan's first gap, shipped production Python, closed with a version number.
+**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
 
-By Sunday you'll have:
+## Steps
 
-- Mython calling Claude, with token counts and cost you can see.
-- A fresh-machine install path that works, or an issue filed for every step that doesn't.
-- A 10-line example in Mython's docs, and a tagged release.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+
+### Weeknight 1 (2 hours)
+
+- [ ] **1. Read the lesson** (30 min)  
+  Read the [lesson](#lesson-what-makes-a-starter-kit-production-grade) below.  
+  **Done when:** you can list Mython's five config layers in order, highest priority last.
+
+- [ ] **2. Point Mython at Claude** (90 min)  
+  Get an API key from the Claude Console. Then, in `~/code/mython-fresh`:
+
+  ```bash
+  export ANTHROPIC_API_KEY="your-key"        # in your shell only, never in a file you commit
+  export FDE_LLM__PROVIDER=anthropic
+  export FDE_LLM__MODEL=claude-opus-5-6       # or another current Claude model
+  export FDE_LLM__TRACE_ENABLED=true          # synthetic prompts only
+  uv run python -c "import asyncio; from fde.llm.client import LLMClient, LLMConfig; print(asyncio.run(LLMClient(LLMConfig()).complete('Say hello in five words.')).text)"
+  uv run fde traces cost
+  ```
+
+  **Done when:** the reply prints, and `fde traces cost` shows the call's cost.
+
+### Weeknight 2 (2 hours)
+
+- [ ] **3. Install Mython the way a teammate would** (2 hours)  
+  Follow only Mython's README:
+
+  ```bash
+  uv tool install "fde-toolkit @ git+https://github.com/mrwalker511/Mython.git@Main"
+  fde version
+  cd /tmp && fde new "Scratch Project" && cd scratch_project && make check
+  ```
+
+  Expect `make check` in the new project to fail: Mython's `phases.md` notes that a generated project's `uv sync` fails while `fde-toolkit` isn't on PyPI. Write each failure down as a GitHub issue on Mython.  
+  **Done when:** every failure has an issue.
+
+### Weekend (6 hours)
+
+- [ ] **4. Fix the install** (3 hours)  
+  Make the generated project install Mython from Git: edit the dependency in `src/fde/templates/new_project/{{cookiecutter.project_slug}}/pyproject.toml`, reinstall with `uv tool install --force` on your branch, and repeat step 3's commands.  
+  **Done when:** `make check` passes inside a freshly generated project.
+
+- [ ] **5. Add a 10-line example** (60 min)  
+  Write a script that loads settings with `load_config`, logs one line with `get_logger`, and makes one Claude call. Add it to Mython's README under Quick Start.  
+  **Done when:** the script runs from a fresh clone and prints a reply and one log line.
+
+- [ ] **6. Tag a release** (60 min)  
+  Add a `CHANGELOG.md` entry, bump the version in `pyproject.toml` and `src/fde/__init__.py` if anything changed, then:
+
+  ```bash
+  git tag v1.0.1 && git push origin v1.0.1    # use the version you just set
+  ```
+
+  **Done when:** the tag shows on GitHub, and a fresh clone of that tag passes `make check`.
+
+- [ ] **7. Buffer** (60 min): finish anything above that ran over.
+
+### At work
+
+- [ ] **8. Run observed session 1, write its map, and draft a one-page scoping doc.** File the data access and security review requests now; they take the longest.  
+  Use the [session notes](../discovery/templates/session-notes.md) and [discovery map](../discovery/templates/discovery-map.md) templates, the [scoping template](../toolkit/templates/engagement/scoping.md), and the [risks and data access checklist](../discovery/risks-and-data-access.md).  
+  **Done when:** the map and scoping draft exist and both review requests are filed.
+
+### Friday (15 minutes)
+
+- [ ] **9. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes.
+
+### Optional: interview rep (90 minutes)
+
+- [ ] **10.** [Coding problem 1](../interview-prep/coding/01_lru_cache/README.md), all stages, timed and recorded: `uv run --with pytest pytest 01_lru_cache`. Story bank: your corpsman story.  
+  **Done when:** all stages pass and the story is written.
 
 ## Lesson: what makes a starter kit production-grade
+
+*Background for the steps above. Read it in step 1.*
 
 A starter kit earns its place when a teammate can install it in minutes and trust it under pressure. Four habits get it there. Mython already has the first three; this week you check them and add the fourth.
 
@@ -69,25 +139,6 @@ fde new "Scratch Project" && cd scratch_project && make check
 
 Mython's own phase notes (`phases.md`, phase 6) say the generated project's `uv sync` fails cleanly because `fde-toolkit` isn't on PyPI. Expect that, and decide how to fix it: point the template's dependency at the Git URL, or publish the package. Either is a good week's work, as long as a teammate can follow the result.
 
-## Build
-
-Project page: [1. Mython](../projects/01-mython-v0.1/README.md)
-
-- [ ] Point `fde.llm` at Claude: set `FDE_LLM__PROVIDER=anthropic` and a current Claude model, run one real completion, and confirm the tokens and cost appear in `fde traces cost` with tracing turned on.
-- [ ] Install Mython into a clean environment the way its README says, run `fde new` end to end, and fix or file an issue for every step that fails.
-- [ ] Write the quickstart check and a 10-line example that uses config, logging and the LLM client together, and add the example to Mython's docs.
-- [ ] Tag a release once a fresh clone passes `make check` with no manual steps.
-
-## At work
-
-Run observed session 1, write its nouns and verbs map, and draft a one-page scoping doc. File the data access and security review requests now, because they usually take the longest.
-
-Use the [session notes template](../discovery/templates/session-notes.md), the [discovery map template](../discovery/templates/discovery-map.md), the toolkit's [scoping template](../toolkit/templates/engagement/scoping.md), and the [risks and data access checklist](../discovery/risks-and-data-access.md) for the review requests.
-
-## Practice rep
-
-[Coding problem 1](../interview-prep/coding/01_lru_cache/README.md), all stages, timed and recorded. Story bank: your corpsman story.
-
 ## Self-check
 
 1. A teammate's API key ends up in `config/default.yaml` and gets committed. Name two things wrong, and the fix.
@@ -129,11 +180,5 @@ Use the [session notes template](../discovery/templates/session-notes.md), the [
     Run a command that prints the resolved settings, such as Mython's `fde validate-config`, instead of reading the files and guessing which layer won.
 
     </details>
-
-## Done when
-
-- One real Claude call through Mython shows its tokens and cost.
-- A clean install, including `fde new`, works, or each failure has an issue.
-- The 10-line example is in Mython's docs, and a release is tagged.
 
 Next: [Week 3: error analysis before metrics](week-03.md)
