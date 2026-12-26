@@ -1,5 +1,7 @@
 # FDE interview prep kit
 
+*[Course home](../course/README.md) · One 90-minute rep a week, weeks 1 to 12, then the take-home · Start with the [schedule](schedule.md)*
+
 Practice for every round of a forward deployed engineer interview loop: how the loops at Anthropic, OpenAI and Palantir are reported to run, LLM system design drills with worked answers, customer role-plays with rubrics, a Python coding set with tests, a sample take-home with a grader, and a story bank built from your own projects.
 
 It builds on the rest of this repo. The role-plays continue the [discovery kit's](../discovery/README.md) Kestrel Valley Health case, the drills reuse your [practice projects](../projects/README.md), and the [schedule](schedule.md) fits the prep into [FDE in 12 weeks](../docs/3-month-plan.md).
@@ -39,7 +41,7 @@ uv run --with pytest pytest 01_lru_cache -k stage1    # then start problem 1
 | When | Plan item | What to use |
 |---|---|---|
 | Weeks 1 to 5 | Shipped Python, the plan's first gap | [Coding problems 1, 2, 3 and 5](coding/README.md) |
-| Week 4 | Evals module | [Design drill 3: evals for clinical summaries](system-design/03-evals-clinical-summaries.md) |
+| Week 4 | Mython's evals, proven | [Design drill 3: evals for clinical summaries](system-design/03-evals-clinical-summaries.md) |
 | Weeks 6 to 8 | Patient summaries over FHIR | [Design drills 1 and 4](system-design/README.md), [role-plays 3 and 4](role-plays/README.md) |
 | Weeks 9 and 10 | Claims analytics agent | [Coding problem 6: SQL](coding/06_claims_sql/README.md), [design drill 2: appeal agent](system-design/02-appeal-agent.md) |
 | Week 11 | At work: prepare the readout | [Role-play 5: the CFO readout](role-plays/scenarios.md#5-the-cfo-readout) |

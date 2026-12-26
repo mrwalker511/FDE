@@ -1,8 +1,8 @@
 # 5. Claims analytics agent over synthetic Medicare claims
 
-*Phase 2: measured builds, by Mar 24, 2027* · [All projects](../README.md) · [FDE plan](../../docs/fde-plan.md)
+*Phase 2: measured builds, by Mar 24, 2027 · Course weeks [9](../../course/week-09.md) and [10](../../course/week-10.md)* · [All projects](../README.md) · [FDE plan](../../docs/fde-plan.md)
 
-**The customer’s problem:** A health plan’s revenue cycle director asks one-off questions, such as which inpatient diagnosis groups drove cost growth from 2009 to 2010, and waits a week for an analyst. They want an agent that writes and runs SQL, shows its work, and says plainly when the data can’t answer.
+**The customer's problem:** A health plan's revenue cycle director asks one-off questions, such as which inpatient diagnosis groups drove cost growth from 2009 to 2010, and waits a week for an analyst. They want an agent that writes and runs SQL, shows its work, and says plainly when the data can't answer.
 
 **Reinforces:** tool-using agents, SQL guardrails, refusal behavior and agent evals. **Closes the gap:** agents and MCP servers, built on your SQL and data modeling strength.
 
@@ -33,3 +33,5 @@
 **Stretch goals:** let the agent propose a new view that a human approves before it exists, cache common questions, or add a chat front end.
 
 **Publish it:** the repo and a write-up on where the agent beat one-shot SQL and where it still fails. Say in it that DE-SynPUF is synthetic and, as CMS warns, has very limited value for conclusions about real Medicare beneficiaries, so the findings show the agent works, not what drove real costs.
+
+Previous: [4. Patient summaries](../04-fhir-patient-summaries/README.md) · Next: [6. Production deploy](../06-patient-summaries-production/README.md)

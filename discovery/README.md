@@ -1,5 +1,7 @@
 # FDE discovery kit
 
+*[Course home](../course/README.md) · Used in your deployment at work, weeks 1 to 12 · Start with the [interview guide](interview-guide.md)*
+
 Everything you need to go from a vague customer ask to a signed, measurable scope: an interview guide for each stakeholder, a ten-day workflow, a metrics and eval-target worksheet, a risks and data access checklist with healthcare concerns built in, and a fictional health system to practice on.
 
 It picks up where the [toolkit's engagement templates](../toolkit/templates/engagement/) start. The kit gets you the facts; the toolkit's scoping doc, success metrics sheet and readout record what you agreed and what you delivered.
@@ -50,13 +52,13 @@ Work through the [Kestrel Valley Health case](mock-customer/README.md) once befo
 
 | When | Plan item | What to use |
 |---|---|---|
-| Week 1, Dec 28 | At work: observed session 1, its nouns and verbs map, a one-page scoping doc | [Observed session questions](interview-guide.md#2-end-users-the-people-who-do-the-work), [discovery map](templates/discovery-map.md), [workflow](workflow.md) |
+| Weeks 1 and 2 | At work: book and run observed session 1, write its nouns and verbs map, draft a one-page scoping doc | [Observed session questions](interview-guide.md#2-end-users-the-people-who-do-the-work), [discovery map](templates/discovery-map.md), [workflow](workflow.md) |
 | Weeks 1 to 2 | At work: get the scoping doc agreed | [Workflow steps 7 to 10](workflow.md#7-pick-the-slice), [metrics worksheet](templates/metrics-worksheet.md), [risk log](templates/risk-log.md) |
 | Jan 8, Feb 5, Mar 5 | Discovery maps 1, 2 and 3 | [Discovery map template](templates/discovery-map.md); the [worked map](mock-customer/worked-example/discovery-map.md) shows the level of detail |
 | Any week | The three Mom Test rules on every call | [Rules for every call](interview-guide.md#the-rules-for-every-call) |
 | Capstone | Project 7's role-played discovery and risk log | The [role-play prompt](mock-customer/README.md#role-play-with-claude) with your own persona cards |
 
-The plan's dates are in [FDE in 12 weeks](../docs/3-month-plan.md).
+The plan's dates are in the [syllabus](../docs/3-month-plan.md), and each [weekly lesson](../course/README.md) names the page to use that week.
 
 ## Rules
 

@@ -1,6 +1,10 @@
 # FDE practice projects
 
-2026-12-24 · Matt Walker
+2026-12-24 · Matt Walker · Updated 2026-12-26
+
+*[Course home](../course/README.md) · [Syllabus](../docs/3-month-plan.md) · Used in weeks 1 to 11*
+
+The course's weekly lessons tell you which project to work on and which milestones to finish each week. Come here for the full spec of each project. The phase dates on this page come from the long-term [FDE plan](../docs/fde-plan.md); the 12-week course trims some projects and moves others, as its [syllabus](../docs/3-month-plan.md#what-was-cut-trimmed-or-moved) explains.
 
 ## How to use this doc
 
@@ -16,7 +20,7 @@ Seven projects, each a simulated customer engagement, take you from a one-week P
 ```mermaid
 flowchart LR
   subgraph P1["Phase 1, by Jan 23"]
-    A["1. Mython v0.1<br/>tested Python, CI"]
+    A["1. Mython<br/>hardened, released"]
     B["2. Mython evals<br/>denial classifier"]
     C["3. MCP server<br/>provider lookup"]
   end
@@ -46,34 +50,34 @@ The evals module feeds the FHIR summaries, the MCP patterns feed the claims agen
 
 ### Phase 1: foundations, by Jan 23, 2027
 
-Three small builds give you shipped, tested Python, a working evals module and your first MCP server, which is the plan’s 30-day goal. Aim for about a week each.
+Three small builds give you shipped, tested Python, an evals module proven on a real problem, and your first MCP server, which is the plan's 30-day goal. Aim for about a week each.
 
-1. [Mython v0.1: a starter kit a team can install](01-mython-v0.1/README.md)
+1. [Mython: a starter kit a team can install](01-mython-v0.1/README.md)
 2. [Mython evals: prove a denial-letter classifier is ready](02-mython-evals/README.md)
 3. [Provider lookup MCP server](03-provider-lookup-mcp-server/README.md)
 
 ### Phase 2: measured builds, by Mar 24, 2027
 
-Two healthcare builds rehearse the plan’s 90-day arc: scope, build evals and hill-climb, then deliver with a readout. Project 4 is the plan’s FHIR side project. Aim for three to four weeks each, alongside your real deployment.
+Two healthcare builds rehearse the plan's 90-day arc: scope, build evals and hill-climb, then deliver with a readout. Project 4 is the plan's FHIR side project. Aim for three to four weeks each, alongside your real deployment.
 
 4. [Pre-visit patient summaries over FHIR records](04-fhir-patient-summaries/README.md)
 5. [Claims analytics agent over synthetic Medicare claims](05-claims-analytics-agent/README.md)
 
 ### Phase 3: depth, months 4 to 6
 
-One build takes project 4 from a repo to something a customer could run, which covers the plan’s cloud, observability and TypeScript targets.
+One build takes project 4 from a repo to something a customer could run, which covers the plan's cloud, observability and TypeScript targets.
 
 6. [Ship the patient summaries to production](06-patient-summaries-production/README.md)
 
 ### Capstone, months 7 to 12
 
-The capstone joins projects 2 to 6 into one multi-agent system and runs a full engagement around it, from discovery to a product feedback memo. It is the story you tell in a “walk me through a problem you solved” interview.
+The capstone joins projects 2 to 6 into one multi-agent system and runs a full engagement around it, from discovery to a product feedback memo. It is the story you tell in a "walk me through a problem you solved" interview.
 
 7. [Denied-claim appeal assistant](07-denied-claim-appeal-assistant/README.md)
 
 ## Publishing your work
 
-Each project ends as a public repo and a short write-up with numbers, which gives you seven or more public pieces by the end of 2027 against the plan’s target of 8. Posting anything is your call, and checking Intermedia’s policy comes first.
+Each project ends as a public repo and a short write-up with numbers, which gives you seven or more public pieces by the end of 2027 against the plan's target of 8. Posting anything is your call, and checking Intermedia's policy comes first.
 
 **Every README has the same parts**
 
@@ -82,14 +86,14 @@ Each project ends as a public repo and a short write-up with numbers, which give
 - [ ] An architecture diagram
 - [ ] The eval table: baseline, final score, held-out set size, cost and latency
 - [ ] How to run it from a fresh clone
-- [ ] Limits and what you’d do next
+- [ ] Limits and what you'd do next
 - [ ] A banner saying the data is synthetic or public, and nothing is for clinical use
 
 **What each project becomes**
 
 | Project | Public piece | Write-up angle |
 |---|---|---|
-| 1. Mython v0.1 | Repo and package | What goes in an FDE starter kit |
+| 1. Mython | Repo and package | What goes in an FDE starter kit |
 | 2. Mython evals | Repo and results table | Proving a classifier is ready for a billing team |
 | 3. Provider lookup MCP server | Repo and recording | What moved the tool-call score |
 | 4. Patient summaries | Repo and diagram | Grading clinical summaries against the record |
@@ -101,7 +105,7 @@ Each project ends as a public repo and a short write-up with numbers, which give
 
 - Pin your three best repos on your GitHub profile and link the write-ups from each README.
 - Build on your own time and equipment, and keep anything from your job out of these repos.
-- Turn each project into a two-minute interview story: the problem, the eval, the number that moved, and what you’d do differently.
+- Turn each project into a two-minute interview story: the problem, the eval, the number that moved, and what you'd do differently.
 
 ## Sources
 
