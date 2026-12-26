@@ -1,8 +1,8 @@
 # 6. Ship the patient summaries to production
 
-*Phase 3: depth, months 4 to 6* · [All projects](../README.md) · [FDE plan](../../docs/fde-plan.md)
+*Phase 3: depth, months 4 to 6 · One-week version in course week [11](../../course/week-11.md); full version after week 12* · [All projects](../README.md) · [FDE plan](../../docs/fde-plan.md)
 
-**The customer’s problem:** The clinic from project 4 says yes. Now it has to run in their own cloud account, behind their login, with alerts, a cost ceiling and a rollback plan, and their nurses need a screen they can use without training.
+**The customer's problem:** The clinic from project 4 says yes. Now it has to run in their own cloud account, behind their login, with alerts, a cost ceiling and a rollback plan, and their nurses need a screen they can use without training.
 
 **Reinforces:** Docker, infrastructure as code, IAM, CI/CD with an eval gate, observability, incident response and a small TypeScript UI. **Closes the gap:** production track record.
 
@@ -36,3 +36,5 @@
 **Stretch goals:** blue and green deploys, a load test with results, and a second tenant with its data kept separate.
 
 **Publish it:** the infrastructure code and a write-up of the game day. Postmortems are rare in public portfolios and read as senior work.
+
+Previous: [5. Claims agent](../05-claims-analytics-agent/README.md) · Next: [7. Appeal assistant](../07-denied-claim-appeal-assistant/README.md)

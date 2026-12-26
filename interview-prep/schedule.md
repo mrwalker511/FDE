@@ -15,10 +15,10 @@ One 90-minute rep a week, timed to match what you're building that week, so ever
 
 | Week | The plan that week | Rep (about 90 minutes) | Story bank |
 |---|---|---|---|
-| 1, Dec 28 | Baseline, Mython scaffold | Read the [loop overview](loop-overview.md). [Coding 1](coding/01_lru_cache/README.md), stages 1 and 2, timed | Write your [two-minute story](behavioral/story-bank.md#your-two-minute-story), version 1 |
-| 2, Jan 4 | Ship Mython v0.1 | [Coding 1](coding/01_lru_cache/README.md), all stages, timed and recorded | Corpsman story |
+| 1, Dec 28 | Baseline, a tour of Mython | Read the [loop overview](loop-overview.md). [Coding 1](coding/01_lru_cache/README.md), stages 1 and 2, timed | Write your [two-minute story](behavioral/story-bank.md#your-two-minute-story), version 1 |
+| 2, Jan 4 | Make Mython installable | [Coding 1](coding/01_lru_cache/README.md), all stages, timed and recorded | Corpsman story |
 | 3, Jan 11 | Denial letters, error analysis | [Coding 2](coding/02_paginated_client/README.md) | Negotiation story |
-| 4, Jan 18 | Evals module done | [Coding 5](coding/05_debug_tally/README.md) (30 min), then [design drill 3: evals](system-design/03-evals-clinical-summaries.md) cold | Project 2 story |
+| 4, Jan 18 | Mython's evals, proven | [Coding 5](coding/05_debug_tally/README.md) (30 min), then [design drill 3: evals](system-design/03-evals-clinical-summaries.md) cold | Project 2 story |
 | 5, Jan 25 | MCP server | [Coding 3](coding/03_hl7_timeline/README.md), as a learning round with a friend answering questions if you can | MCP server story |
 | 6, Feb 1 | Patient summaries: scope and data | [Design drill 1: payer policy retrieval](system-design/01-payer-policy-rag.md) | C-level leader story |
 | 7, Feb 8 | Summaries v1, baseline | [Coding 4](coding/04_chunker/README.md), then [role-play 4: the skeptical nurse](role-plays/scenarios.md#4-the-skeptical-nurse) | First draft of the work deployment story |

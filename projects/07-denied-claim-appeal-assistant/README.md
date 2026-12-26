@@ -1,10 +1,10 @@
 # 7. Denied-claim appeal assistant
 
-*Capstone, months 7 to 12* · [All projects](../README.md) · [FDE plan](../../docs/fde-plan.md)
+*Capstone, months 7 to 12 · In the 12-week course, this moves to months 4 to 6 ([after week 12](../../docs/3-month-plan.md#after-week-12))* · [All projects](../README.md) · [FDE plan](../../docs/fde-plan.md)
 
-**The customer’s problem:** A hospital revenue cycle team wins back denied claims by writing appeal letters that cite the patient record and the payer’s coverage policy. Staff can only work the largest denials, so smaller ones are written off. The CFO wants agents that draft appeals for staff to review, and a clear case for whether it pays off.
+**The customer's problem:** A hospital revenue cycle team wins back denied claims by writing appeal letters that cite the patient record and the payer's coverage policy. Staff can only work the largest denials, so smaller ones are written off. The CFO wants agents that draft appeals for staff to review, and a clear case for whether it pays off.
 
-**Reinforces:** multi-agent design, human review, agent skills, end-to-end evals, ROI framing and turning field work into product feedback. **Closes the gaps:** all four, plus the plan’s reuse and visibility goals.
+**Reinforces:** multi-agent design, human review, agent skills, end-to-end evals, ROI framing and turning field work into product feedback. **Closes the gaps:** all four, plus the plan's reuse and visibility goals.
 
 **Spec**
 
@@ -22,7 +22,7 @@
 **Milestones**
 
 - [ ] Run the role-played discovery and write the nouns and verbs map
-- [ ] Scope it, with the risk log and the eval you’ll hold it to
+- [ ] Scope it, with the risk log and the eval you'll hold it to
 - [ ] Ship one working path end to end with a single agent, and record a baseline
 - [ ] Split it into sub-agents only where the evals show it helps
 - [ ] Add the review queue and feed edits back into the evals
@@ -32,10 +32,12 @@
 
 **Done when**
 
-- Your suites hold 300 or more eval cases in total, matching the plan’s 365-day scorecard.
+- Your suites hold 300 or more eval cases in total, matching the plan's 365-day scorecard.
 - Every citation in every letter resolves to a record or policy.
 - You and one peer reviewer accept most drafts with light edits, and you report the exact share.
 - The readout states cost per appeal, staff time saved per appeal, and the break-even volume.
 - The sub-agent split is justified by a measured gain over the single-agent baseline.
 
 **Stretch goals:** let the system learn which payers deny which reasons and flag patterns for the team, open-source the agent skill, and give the case study as a talk at an Austin AI or Python meetup.
+
+Previous: [6. Production deploy](../06-patient-summaries-production/README.md)

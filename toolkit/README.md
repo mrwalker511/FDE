@@ -1,5 +1,7 @@
 # FDE toolkit
 
+*[Course home](../course/README.md) · Used in weeks 3 to 11 · Start with the [quickstart](#quickstart)*
+
 A starter kit to copy at the start of every customer engagement, so evals, MCP servers and
 deploys don't start from scratch. Everything here is tested, runs without an API key, and uses
 only synthetic data.
@@ -185,8 +187,8 @@ The GitHub Actions workflow runs on any change under `toolkit/`:
 
 | Week | Project | What to reuse |
 |---|---|---|
-| 1 to 2 | [Mython v0.1](../projects/01-mython-v0.1/README.md) | `llm.py` and its fake as the start of `fde.llm`, the Makefile and CI layout |
-| 3 to 4 | [Mython evals](../projects/02-mython-evals/README.md) | The eval harness and the denial-letter example, grown to 100 letters |
+| 1 to 2 | [Mython](../projects/01-mython-v0.1/README.md) | Mython already has its own LLM client and CI; compare them with `llm.py` (refusal fallbacks, cost per call) and borrow what's missing |
+| 3 to 4 | [Mython evals](../projects/02-mython-evals/README.md) | What Mython's evals module lacks: `load_cases` with splits, `json_valid` and `field_match`, the pass or fail `llm_judge`, `judge_alignment` and run traces. Plus the denial-letter example, grown to 100 letters |
 | 5 | [Provider lookup MCP server](../projects/03-provider-lookup-mcp-server/README.md) | The server skeleton and `validate_npi`; add `search_providers` and `get_provider` |
 | 6 to 8 | [FHIR patient summaries](../projects/04-fhir-patient-summaries/README.md) | `field_match`, `llm_judge` and tag slices for recall and citation checks |
 | 9 to 10 | [Claims analytics agent](../projects/05-claims-analytics-agent/README.md) | The harness for gold SQL questions and refusal cases |
