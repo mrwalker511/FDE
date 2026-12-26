@@ -2,17 +2,62 @@
 
 *[Course home](README.md) · Unit 2: Clinical data, measured · Mon, Feb 8 to Sun, Feb 14 · Previous: [Week 6](week-06.md) · Next: [Week 8](week-08.md)*
 
-## This week
+**Goal:** summaries that cite a source record on every line, scored against your ground truth.
 
-You ship version 1 of the summary writer, with a source record ID on every line, and grade it against the ground truth you built last week. Here the eval measures what the model got right and wrong against the record itself, not anyone's opinion. That is the strongest kind of eval you can build, and the one a clinic will trust.
+**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
 
-By Sunday you'll have:
+## Steps
 
-- A summary writer whose every line cites the FHIR resource IDs it came from.
-- Checks for medication recall and precision against SQL, and for citations that resolve.
-- A recorded baseline, and the first round of improvements.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+
+### Weeknight 1 (2 hours)
+
+- [ ] **1. Read the lesson** (30 min)  
+  Read the [lesson](#lesson-make-the-model-show-its-sources-then-check-them) below.  
+  **Done when:** you can define recall and precision for the medication list in one sentence each.
+
+- [ ] **2. Write the retrieval queries** (90 min)  
+  For one patient: active problems, active medications, the last value of key labs, and recent encounters, each row with its resource ID.  
+  **Done when:** running them for one patient returns rows that match your ground truth.
+
+### Weeknight 2 (2 hours)
+
+- [ ] **3. Ship the summary writer** (2 hours)  
+  Pass the retrieved rows with their IDs to Claude and ask for JSON with a `sources` list on every line.  
+  **Done when:** five sample summaries have a source ID on every line.
+
+### Weekend (6 hours)
+
+- [ ] **4. Add the citation check** (60 min)  
+  Every cited ID exists, belongs to the patient, and is the right resource type for the line.  
+  **Done when:** it runs on all 100 held-out patients.
+
+- [ ] **5. Add recall and precision against SQL** (2 hours)  
+  Match medications on cited IDs first, and micro-average across patients, as in the [worked example](#worked-example-scoring-one-patient-then-all-of-them).  
+  **Done when:** the check prints recall, precision and the counts behind them.
+
+- [ ] **6. Record the baseline** (60 min).  
+  **Done when:** recall, precision and the citation rate are in the README as the baseline.
+
+- [ ] **7. Read the misses and make one improvement** (2 hours)  
+  Group the misses into categories. Fix retrieval problems in SQL and instruction problems in the prompt.  
+  **Done when:** at least one change raised the score.
+
+### At work
+
+- [ ] **8. Improve against the eval and send the first weekly status note:** done, next, risks, decisions needed, in five lines.
+
+### Friday (15 minutes)
+
+- [ ] **9. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes.
+
+### Optional: interview rep (90 minutes)
+
+- [ ] **10.** [Coding problem 4: the chunker](../interview-prep/coding/04_chunker/README.md), then [role-play 4: the skeptical nurse](../interview-prep/role-plays/scenarios.md#4-the-skeptical-nurse). Story bank: first draft of your work deployment story.
 
 ## Lesson: make the model show its sources, then check them
+
+*Background for the steps above. Read it in step 1.*
 
 ### Grounded generation
 
@@ -60,24 +105,6 @@ Recall = 412 / (412 + 21) = **95.2%**. Precision = 412 / (412 + 9) = **97.9%**. 
 
 Now do week 3 again on the 21 misses: read them and group them. Say 14 are inhalers and other as-needed drugs the prompt treated as unimportant. That's one prompt sentence ("list every active medication, including as-needed ones"), one rerun, and probably most of your gap. The ibuprofen-style errors tell you something different: the retrieval passed a stopped prescription into the prompt. Fix that in the SQL, not the prompt.
 
-## Build
-
-Project page: [4. Patient summaries](../projects/04-fhir-patient-summaries/README.md)
-
-- [ ] Ship the summary writer, with FHIR resource IDs on every line.
-- [ ] Add checks for medication recall and precision against SQL, and for citations that resolve.
-- [ ] Record the baseline and start improving.
-
-The toolkit's `field_match` scorer and tag slices in its report help here; see [how the toolkit maps to the 12 weeks](../toolkit/README.md#how-it-maps-to-the-12-week-plan).
-
-## At work
-
-Improve against the eval and send the first weekly status note: done, next, risks, decisions needed. Keep it to five lines.
-
-## Practice rep
-
-[Coding problem 4: the citation-safe chunker](../interview-prep/coding/04_chunker/README.md), then [role-play 4: the skeptical nurse](../interview-prep/role-plays/scenarios.md#4-the-skeptical-nurse). Story bank: first draft of your work deployment story.
-
 ## Self-check
 
 1. Define recall and precision for the medication list in one sentence each.
@@ -119,11 +146,5 @@ Improve against the eval and send the first weekly status note: done, next, risk
     Retrieval. The model can't know the drug was stopped if your SQL passed it in as current. Fix the query so only active medications reach the prompt, then rerun.
 
     </details>
-
-## Done when
-
-- Every summary line carries at least one source ID, and the citation check runs on all 100 held-out patients.
-- Recall, precision and the citation rate are recorded as the baseline.
-- You've read the misses, named their categories, and made at least one improvement.
 
 Next: [Week 8: trust, access control and the readout](week-08.md)

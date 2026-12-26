@@ -2,18 +2,52 @@
 
 *[Course home](README.md) · Unit 4: Ship and prove it · Mon, Mar 15 to Sun, Mar 21 · Previous: [Week 11](week-11.md) · Next: [After week 12](../docs/3-month-plan.md#after-week-12)*
 
-## This week
+**Goal:** turn the work into proof: four finished READMEs, three write-ups, your scorecard, an exec readout and a mock interview loop.
 
-Work nobody can see doesn't count in a hiring process. This week turns eleven weeks of building into proof: four finished READMEs, three write-ups, a re-scored self-assessment, an exec readout at work, and a full mock interview loop.
+**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
 
-By Sunday you'll have:
+## Steps
 
-- Four READMEs with eval tables, run instructions, limits and the synthetic data banner.
-- Three finished write-ups.
-- The week 12 scorecard filled in, and the self-assessment re-scored with evidence.
-- One mock FDE interview loop done, with a two-minute story for each project.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+
+### Weeknight 1 (2 hours)
+
+- [ ] **1. Read the lesson** (30 min)  
+  Read the [lesson](#lesson-show-the-number-tell-the-story) below.  
+  **Done when:** you know the seven parts every README needs.
+
+- [ ] **2. Finish two READMEs** (90 min): Mython and the provider lookup server. Use the [publishing checklist](../projects/README.md#publishing-your-work).  
+  **Done when:** each has the eval table near the top and the synthetic data banner.
+
+### Weeknight 2 (2 hours)
+
+- [ ] **3. Finish the other two READMEs** (2 hours): the patient summaries and the claims agent.
+
+### Weekend (6 hours)
+
+- [ ] **4. Finish the three write-ups** (2 hours)  
+  Each title states a claim, each has a before-and-after table.  
+  **Done when:** all three are ready to publish once you've checked your employer's policy.
+
+- [ ] **5. Re-score and fill in the scorecard** (60 min)  
+  Re-score `~/fde-notes/self-assessment.md` with evidence, and fill in the [week 12 scorecard](../docs/3-month-plan.md#where-you-are-at-week-12).  
+  **Done when:** every miss has one line on why.
+
+- [ ] **6. Run the mock interview loop** (3 hours here, plus your 90-minute rep time)  
+  Follow the [week 12 mock loop](../interview-prep/schedule.md#the-week-12-mock-loop) with a peer, using a two-minute story for each project.  
+  **Done when:** you've written the one thing to improve in each round.
+
+### At work
+
+- [ ] **7. Give the one-page exec readout.** Open with the decision, as in [week 8](week-08.md#the-exec-readout).
+
+### Friday (15 minutes)
+
+- [ ] **8. Final review:** answer the [self-check](#self-check), write your last field note, and check every box in the course.
 
 ## Lesson: show the number, tell the story
+
+*Background for the steps above. Read it in step 1.*
 
 ### A README a hiring manager reads in 60 seconds
 
@@ -71,21 +105,6 @@ The two-minute story for the same project, as an outline:
 3. **Proof (30 seconds):** the judge checked against my own labels at over 90% on both rates; label accuracy from 70% to 90% on letters I never tuned on.
 4. **Judgment (30 seconds):** out-of-network versus eligibility was still the top confusion, so I'd route those letters to a person and measure how many that sends.
 
-## Build
-
-- [ ] Finish the four READMEs with eval tables, how to run, limits, and the synthetic data banner.
-- [ ] Finish the three write-ups.
-- [ ] Re-score the self-assessment and fill in the week 12 scorecard.
-- [ ] Run one mock FDE interview loop with a peer, using a two-minute story for each project.
-
-## At work
-
-Give the one-page exec readout. Use the structure from [week 8](week-08.md#the-exec-readout): open with the decision.
-
-## Practice rep
-
-The [week 12 mock loop](../interview-prep/schedule.md#the-week-12-mock-loop): about four hours with breaks, covering a recruiter screen, coding, LLM system design, a customer scenario and behavioral questions. Story bank: your final two-minute story, and check that every theme in the [question table](../interview-prep/behavioral/story-bank.md#the-questions-it-has-to-cover) has a story.
-
 ## Self-check
 
 1. Where in a project README does the eval table go, and what are its five columns or rows?
@@ -127,12 +146,5 @@ The [week 12 mock loop](../interview-prep/schedule.md#the-week-12-mock-loop): ab
     Your employer's policy, and that nothing from your job (data, code, prompts, customer names) is in it. All project data should be synthetic or public, with a banner saying so.
 
     </details>
-
-## Done when
-
-- Four READMEs and three write-ups are finished.
-- The scorecard is filled in, with a line for each miss.
-- The mock loop is done, and you've written the one thing to improve in each round.
-- The exec readout at work is given.
 
 Next: [After week 12](../docs/3-month-plan.md#after-week-12): the capstone, the full production build, and the take-home.

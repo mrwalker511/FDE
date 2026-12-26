@@ -2,17 +2,70 @@
 
 *[Course home](README.md) · Unit 3: Agents · Mon, Feb 22 to Sun, Feb 28 · Previous: [Week 8](week-08.md) · Next: [Week 10](week-10.md)*
 
-## This week
+**Goal:** everything the claims agent will be judged against: the data, its documentation, 40 test questions and a baseline to beat.
 
-A health plan's revenue cycle director waits a week for an analyst to answer one-off questions. Over the next two weeks you build an agent that writes and runs SQL, shows its work, and says plainly when the data can't answer. This week you build everything the agent will be judged against: the data, the documentation it reads, the gold questions, and a simple baseline it has to beat.
+**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
 
-By Sunday you'll have:
+## Steps
 
-- One DE-SynPUF sample in DuckDB, with documented views and a data dictionary.
-- 30 gold questions with SQL you wrote, and 10 questions the agent should refuse.
-- A one-shot text-to-SQL baseline with no tools.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+
+### Weeknight 1 (2 hours)
+
+- [ ] **1. Read the lesson** (30 min)  
+  Read the [lesson](#lesson-the-agent-is-only-as-good-as-what-its-measured-against) below.  
+  **Done when:** you can say why SQL is scored by comparing results, not query text.
+
+- [ ] **2. Create the project and load the data** (90 min)  
+  Download one DE-SynPUF sample from the [CMS page](https://cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf) into `data/raw/`, then:
+
+  ```bash
+  cd ~/code/FDE/toolkit && scripts/new-engagement.sh ~/code/claims-agent "Health plan revenue cycle"
+  cd ~/code/claims-agent
+  uv run --with duckdb python -c "import duckdb; c = duckdb.connect('claims.duckdb'); c.sql(\"CREATE TABLE inpatient AS SELECT * FROM read_csv_auto('data/raw/<inpatient file>.csv')\")"
+  ```
+
+  Repeat the last line for the beneficiary, outpatient, carrier and prescription drug files.  
+  **Done when:** all five tables exist and their row counts are written down.
+
+### Weeknight 2 (2 hours)
+
+- [ ] **3. Build the views and the data dictionary** (2 hours)  
+  Views with clear names, and a `docs/data-dictionary.md` that gives each column's meaning, units and traps.  
+  **Done when:** someone who has never seen DE-SynPUF could write a correct query from the dictionary alone.
+
+### Weekend (6 hours)
+
+- [ ] **4. Write 30 gold questions** (3 hours)  
+  Each with the question in the director's words, your SQL, and its saved result. Mix one-table, join, time-comparison and ranking questions. Check two results by hand against the raw files.  
+  **Done when:** 30 questions are saved with results, and 10 are marked held out.
+
+- [ ] **5. Write 10 refusal cases** (30 min)  
+  Questions the data can't answer, such as anything after 2010 or about real people.  
+  **Done when:** 10 are saved with the expected behavior: a clear refusal.
+
+- [ ] **6. Record the one-shot baseline** (90 min)  
+  One Claude call per question with the data dictionary in the prompt, no tools, and score it with the result-set comparison in the [worked example](#worked-example-a-gold-question-and-a-result-set-check).  
+  **Done when:** the baseline score is in the README.
+
+- [ ] **7. Read the baseline's failures** (60 min)  
+  **Done when:** each failure is marked "a loop could fix this" or "it couldn't", which is your prediction for next week.
+
+### At work
+
+- [ ] **8. Deploy with logs, cost tracking and a rollback plan.** Write the rollback steps down and try them once.
+
+### Friday (15 minutes)
+
+- [ ] **9. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes.
+
+### Optional: interview rep (90 minutes)
+
+- [ ] **10.** [Coding problem 6: SQL over claims](../interview-prep/coding/06_claims_sql/README.md), then [design drill 2: the appeal agent](../interview-prep/system-design/02-appeal-agent.md). Story bank: your dashboard story.
 
 ## Lesson: the agent is only as good as what it's measured against
+
+*Background for the steps above. Read it in step 1.*
 
 ### The data, and its warning label
 
@@ -63,22 +116,6 @@ For question 12, pass `ordered=True`, because "top five" has an order. For "how 
 
 Say the baseline scores 17 of 30 (57%). Read its 13 failures before building anything: if most use the wrong date column, that's a dictionary fix that will help the agent too. Write down which failures a loop could fix (it could see a SQL error and retry; it could look at a column's values first) and which it couldn't (an ambiguous question). That list is your prediction for next week.
 
-## Build
-
-Project page: [5. Claims agent](../projects/05-claims-analytics-agent/README.md)
-
-- [ ] Load one DE-SynPUF sample into DuckDB, with documented views and a data dictionary.
-- [ ] Write 30 gold questions with SQL, and 10 questions the agent should refuse.
-- [ ] Record a one-shot text-to-SQL baseline with no tools.
-
-## At work
-
-Deploy with logs, cost tracking and a rollback plan. Write the rollback steps down and try them once before you need them.
-
-## Practice rep
-
-[Coding problem 6: SQL over claims](../interview-prep/coding/06_claims_sql/README.md), then [design drill 2: the appeal agent](../interview-prep/system-design/02-appeal-agent.md). Story bank: your dashboard story.
-
 ## Self-check
 
 1. Two queries return the same rows in a different order, with different column names. The question was "how many claims per state?" Does the agent's answer pass?
@@ -120,11 +157,5 @@ Deploy with logs, cost tracking and a rollback plan. Write the rollback steps do
     No. It's synthetic, and CMS warns it has very limited value for conclusions about real beneficiaries. The results show your agent works, not what happened in the real program.
 
     </details>
-
-## Done when
-
-- The views and data dictionary exist, and two gold answers are checked by hand against raw files.
-- 30 gold questions and 10 refusal cases are saved with their expected results.
-- The baseline score is recorded, with its failures read and grouped.
 
 Next: [Week 10: agent loops and guardrails](week-10.md)

@@ -2,17 +2,75 @@
 
 *[Course home](README.md) · Unit 2: Clinical data, measured · Mon, Feb 1 to Sun, Feb 7 · Previous: [Week 5](week-05.md) · Next: [Week 7](week-07.md)*
 
-## This week
+**Goal:** a signed-off definition of "right" for patient summaries, and the data and SQL ground truth to measure against.
 
-Unit 2 is your healthcare showpiece: one-page pre-visit summaries for a primary care clinic, where every line links to its source record. It gets three weeks, the most of any project, because it's where your clinical background is a real edge. This week you scope it like a customer engagement and build the data and the ground truth that every later number depends on.
+**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
 
-By Sunday you'll have:
+## Steps
 
-- A one-page scoping doc, written as if for the clinic.
-- 300 Synthea patients loaded into Postgres, across five FHIR resource types.
-- SQL ground truth for active medications and problems on 100 held-out patients.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+
+### Weeknight 1 (2 hours)
+
+- [ ] **1. Read the lesson** (30 min)  
+  Read the [lesson](#lesson-fhir-in-one-hour-and-why-ground-truth-is-a-scoping-decision) below.  
+  **Done when:** you can name the five FHIR resources this project uses and what each holds.
+
+- [ ] **2. Write the scoping doc** (90 min)  
+  Create the project and copy the template:
+
+  ```bash
+  cd ~/code && fde new "Patient Summaries" && cd patient_summaries
+  mkdir -p docs && cp ~/code/FDE/toolkit/templates/engagement/scoping.md docs/scoping.md
+  ```
+
+  Fill it in as if for the clinic.  
+  **Done when:** it defines "active" for medications and problems and "recent" for labs, in one sentence each.
+
+### Weeknight 2 (2 hours)
+
+- [ ] **3. Generate 300 patients and start Postgres** (2 hours)  
+  Synthea needs Java. Download `synthea-with-dependencies.jar` from the [Synthea wiki](https://github.com/synthetichealth/synthea/wiki), then:
+
+  ```bash
+  java -jar synthea-with-dependencies.jar -p 300
+  docker run -d --name summaries-db -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:16
+  ```
+
+  **Done when:** `output/fhir/` has a bundle per patient and `docker ps` shows the database running.
+
+### Weekend (6 hours)
+
+- [ ] **4. Load the five resources into Postgres** (3 hours)  
+  One table each for Patient, Condition, MedicationRequest, Observation and Encounter, keeping each resource's `id`. Mython's `fde.pipeline` gives you retries and caching.  
+  **Done when:** row counts look sane and every row keeps its resource ID.
+
+- [ ] **5. Write the ground truth SQL** (90 min)  
+  Turn your scoping definitions into queries, like the [worked example](#worked-example-from-definition-to-sql). Pick 100 patients as the held-out set and save their ground truth to a file.  
+  **Done when:** the file lists each held-out patient's active medications and problems with source IDs.
+
+- [ ] **6. Spot-check five patients by hand** (60 min)  
+  Read five bundles and compare with the ground truth file.  
+  **Done when:** all five match, or you've fixed the query or the definition.
+
+- [ ] **7. Buffer** (30 min).
+
+### At work
+
+- [ ] **8. Run observed session 2 and write its map.** Compare it with map 1.  
+  **Done when:** map 2 is written, with one thing you got wrong in map 1.
+
+### Friday (15 minutes)
+
+- [ ] **9. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes.
+
+### Optional: interview rep (90 minutes)
+
+- [ ] **10.** [Design drill 1: payer policy retrieval](../interview-prep/system-design/01-payer-policy-rag.md). Story bank: your C-level leader story.
 
 ## Lesson: FHIR in one hour, and why ground truth is a scoping decision
+
+*Background for the steps above. Read it in step 1.*
 
 ### FHIR, the short version
 
@@ -86,24 +144,6 @@ WHERE status = 'active';
 
 Run it for the 100 held-out patients and save the result as a file. Spot-check five patients by reading their bundles by hand: if the query and your reading disagree, fix the definition or the query now, not after the baseline.
 
-## Build
-
-Project page: [4. Patient summaries](../projects/04-fhir-patient-summaries/README.md)
-
-- [ ] Write a one-page scoping doc as if for the clinic.
-- [ ] Generate 300 Synthea patients and load the five core resources into Postgres.
-- [ ] Build SQL ground truth for active medications and problems on 100 held-out patients.
-
-Use the toolkit's [scoping template](../toolkit/templates/engagement/scoping.md). The flattening step is a good place to use Mython's pipeline engine (`fde.pipeline`), which gives you retries and caching for free.
-
-## At work
-
-Run observed session 2 and write its map. Compare it with map 1: what did you misunderstand the first time?
-
-## Practice rep
-
-[Design drill 1: payer policy retrieval](../interview-prep/system-design/01-payer-policy-rag.md). Story bank: your C-level leader story.
-
 ## Self-check
 
 1. What is a FHIR resource, and how do resources connect?
@@ -145,11 +185,5 @@ Run observed session 2 and write its map. Compare it with map 1: what did you mi
     A signed BAA with each vendor that handles PHI, approved data access, and a passed security review, which is why those requests get filed in week 1 of an engagement.
 
     </details>
-
-## Done when
-
-- The scoping doc defines "active" for medications and problems, and "recent" for labs.
-- 300 patients are loaded, and five spot-checked patients match your ground truth.
-- The 100 held-out patients and their ground truth are saved and won't change.
 
 Next: [Week 7: grounded generation and ground truth](week-07.md)

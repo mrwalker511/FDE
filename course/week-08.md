@@ -2,20 +2,62 @@
 
 *[Course home](README.md) · Unit 2: Clinical data, measured · Mon, Feb 15 to Sun, Feb 21 · Previous: [Week 7](week-07.md) · Next: [Week 9](week-09.md)*
 
-## This week
+**Goal:** finish the patient summaries: 15 points over baseline, access control with an audit log, a checked judge, and a one-page readout. This is one of the fullest weeks.
 
-You finish the patient summaries: the last push on quality, role-based access with an audit log, a judge you've checked against your own grades, and a one-page readout an executive could decide from. This is one of the fullest weeks, and it ends Unit 2.
+**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
 
-By Sunday you'll have:
+## Steps
 
-- A summary score 15 points over baseline, or a clear reason why not.
-- Clinician and front desk roles, minimum necessary fields and an audit log, each with tests.
-- The usefulness judge's true positive and true negative rates on 20 summaries you graded.
-- A one-page exec readout and a draft of write-up 2.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
 
-Checkpoint on Sunday, Feb 21: re-score your two focus areas, and use the slip rule if you're behind.
+### Weeknight 1 (2 hours)
+
+- [ ] **1. Read the lesson** (30 min)  
+  Read the [lesson](#lesson-build-trust-into-the-system-then-report-it-in-business-terms) below.  
+  **Done when:** you can explain why filtering happens in the data layer, not the UI.
+
+- [ ] **2. Add roles and minimum necessary fields** (90 min)  
+  A role-to-fields map like the [worked example](#worked-example-a-role-map-and-a-readout-opening), applied before the prompt is built. Add the test that checks the front desk's prompt has no clinical data.  
+  **Done when:** that test passes.
+
+### Weeknight 2 (2 hours)
+
+- [ ] **3. Add the audit log** (2 hours)  
+  An append-only table: who, role, patient, fields, when. Give the app's database user insert rights only. Test one row per read, and that updates and deletes are refused.  
+  **Done when:** all three tests pass.
+
+### Weekend (6 hours)
+
+- [ ] **4. Push the score up** (2 hours)  
+  Keep improving on the dev patients until changes stop helping, then score the 100 held-out patients.  
+  **Done when:** the final score and its gain over baseline are in the README. The target is 15 points.
+
+- [ ] **5. Check the usefulness judge** (90 min)  
+  Grade 20 summaries pass or fail yourself, including several failures, then run the judge on the same 20.  
+  **Done when:** TPR and TNR are in the README with the sample sizes.
+
+- [ ] **6. Write the one-page readout** (60 min)  
+  Copy the toolkit's [readout template](../toolkit/templates/engagement/readout.md) and open with the decision you want.  
+  **Done when:** it fits on one page and the first sentence is a decision.
+
+- [ ] **7. Draft write-up 2** (90 min): grading clinical summaries against the record.
+
+### At work
+
+- [ ] **8. Keep improving against the eval, and confirm the deploy path and its approvals for week 9.** Check nothing on the [security review list](../discovery/risks-and-data-access.md#4-security-review) is still open.
+
+### Friday and Sunday (30 minutes)
+
+- [ ] **9. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes.
+- [ ] **10. Checkpoint, Sunday Feb 21:** re-score your two focus areas with evidence. If you're more than a week behind, use the slip rule on the [course home](README.md#how-each-week-runs).
+
+### Optional: interview rep (90 minutes)
+
+- [ ] **11.** [Design drill 4](../interview-prep/system-design/04-deploy-in-customer-tenant.md), then [role-play 3: the architecture review](../interview-prep/role-plays/scenarios.md#3-the-architecture-review). Story bank: your project 4 story; rewrite your two-minute story with numbers.
 
 ## Lesson: build trust into the system, then report it in business terms
+
+*Background for the steps above. Read it in step 1.*
 
 ### Access control the auditors will accept
 
@@ -82,25 +124,6 @@ And one that doesn't:
 
 The second one may be true, but it makes the executive dig for the decision.
 
-## Build
-
-Project page: [4. Patient summaries](../projects/04-fhir-patient-summaries/README.md)
-
-- [ ] Keep improving until the score stops rising, aiming for 15 points over baseline.
-- [ ] Add clinician and front desk roles, minimum necessary fields and an audit log, with tests.
-- [ ] Check the usefulness judge against 20 summaries you grade yourself, and report its true positive and true negative rates.
-- [ ] Write the one-page exec readout and draft write-up 2: grading clinical summaries against the record.
-
-## At work
-
-Keep improving against the eval, and confirm the deploy path and its approvals for week 9.
-
-The [risks and data access checklist](../discovery/risks-and-data-access.md#4-security-review) lists what a security review usually asks for; make sure nothing on it is still open.
-
-## Practice rep
-
-[Design drill 4: Claude in the customer's tenant](../interview-prep/system-design/04-deploy-in-customer-tenant.md), then [role-play 3: the architecture review](../interview-prep/role-plays/scenarios.md#3-the-architecture-review). Story bank: your project 4 story, and rewrite your two-minute story with numbers.
-
 ## Self-check
 
 1. The UI hides clinical fields from the front desk, but the server sends the full record to the model and filters the model's output. What's wrong?
@@ -142,12 +165,5 @@ The [risks and data access checklist](../discovery/risks-and-data-access.md#4-se
     Report the numbers with the sample: 2 of 2 failures caught and 18 of 18 passes passed. Say it's too few failures to rely on, and that you'll grade more failing summaries before trusting the judge for decisions.
 
     </details>
-
-## Done when
-
-- The final score, the gain over baseline, cost per summary and p95 latency are in the README.
-- Tests prove the front desk can't read clinical fields and every read is logged.
-- The judge's TPR and TNR are reported with their sample sizes.
-- The readout fits on one page and opens with a decision.
 
 Next: [Week 9: text-to-SQL and a fair baseline](week-09.md)

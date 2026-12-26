@@ -1,14 +1,20 @@
 # Course home
 
-*[Repo home](../README.md) · [Before you start](00-before-you-start.md) · [Glossary](glossary.md) · [Syllabus](../docs/3-month-plan.md)*
+*[Repo home](../README.md) · [Setup details](00-before-you-start.md) · [Glossary](glossary.md) · [Syllabus](../docs/3-month-plan.md)*
 
-Twelve weekly lessons, from Dec 28, 2026 to Mar 21, 2027. Each lesson is the starting point for its week: it teaches the idea, works an example, gives the build checklist, and ends with a self-check. Everything else in the repo is material the lessons send you to.
+Twelve weekly pages, from Dec 28, 2026 to Mar 21, 2027. Each one opens with numbered steps: do them in order, and tick each box when its **Done when** line is true.
+
+## How to use this course
+
+1. Finish the [setup steps](../README.md#start-here-about-1-hour) once, before Dec 28.
+2. Each Monday, open that week's page from the table below.
+3. Do its steps in order. Step 1 is always the lesson; the last regular step is always the Friday review.
+4. Click **Next** at the bottom when the week is done.
 
 ## The 12 weeks
 
-| Week | Starts | Lesson | Build (project) | Practice rep |
+| Week | Starts | Page | Project | Interview rep (optional) |
 |---|---|---|---|---|
-| 0 | Before Dec 28 | [Before you start](00-before-you-start.md) | Set up and check your tools | None |
 | 1 | Dec 28 | [Baseline and a tour of Mython](week-01.md) | [1. Mython](../projects/01-mython-v0.1/README.md) | Coding 1, stages 1 and 2 |
 | 2 | Jan 4 | [Make Mython installable by someone else](week-02.md) | [1. Mython](../projects/01-mython-v0.1/README.md) | Coding 1, all stages |
 | 3 | Jan 11 | [Error analysis before metrics](week-03.md) | [2. Mython evals](../projects/02-mython-evals/README.md) | Coding 2 |
@@ -22,39 +28,29 @@ Twelve weekly lessons, from Dec 28, 2026 to Mar 21, 2027. Each lesson is the sta
 | 11 | Mar 8 | [Shipping with an eval gate](week-11.md) | [6. Production deploy, one-week version](../projects/06-patient-summaries-production/README.md) | Role-play 5 |
 | 12 | Mar 15 | [Publish and prove it](week-12.md) | All four repos and three write-ups | The mock loop |
 
-Practice reps come from the [interview prep schedule](../interview-prep/schedule.md). Discovery work at your job uses the [discovery kit](../discovery/README.md); each lesson's "At work" section names the page.
-
-## Units and checkpoints
-
-| Unit | Weeks | Ends with | Checkpoint |
-|---|---|---|---|
-| 1. Foundations | 1 to 5 | Mython released with proven evals, and a working MCP server | Jan 24: re-score your two focus areas |
-| 2. Clinical data, measured | 6 to 8 | Patient summaries 15 points over baseline, with roles and an audit log | Feb 21: re-score, and use the slip rule if you're behind |
-| 3. Agents | 9 to 10 | A claims agent that beats one-shot SQL and refuses safely | None |
-| 4. Ship and prove it | 11 to 12 | A deploy with an eval gate, four repos, three write-ups, a mock loop | Mar 21: fill in the week 12 scorecard |
-
-At each checkpoint, re-score your two focus areas in the [self-assessment](../docs/fde-plan.md#self-assessment) with evidence, and compare against the [week 12 scorecard](../docs/3-month-plan.md#where-you-are-at-week-12).
+**Checkpoints:** on Sun, Jan 24; Sun, Feb 21; and Sun, Mar 21, re-score your two focus areas in the [self-assessment](../docs/fde-plan.md#self-assessment). Weeks 4, 8 and 12 include this as a step.
 
 ## How each week runs
 
 | Block | Time | What goes in it |
 |---|---|---|
-| Weeknight 1 | 2 hours | The lesson (about 30 minutes), then the week's first small task |
-| Weeknight 2 | 2 hours | Tests, a module, labeling, or reading outputs |
-| Weekend block | 6 hours | The week's hardest milestone, such as a baseline or a deploy |
-| Friday | 15 minutes | Self-check, field note, tick the boxes, glance at the scorecard |
-| Practice rep | 90 minutes, extra | The week's interview rep, if you're preparing for interviews |
+| Weeknight 1 | 2 hours | The lesson (about 30 minutes), then the first small task |
+| Weeknight 2 | 2 hours | Tests, a module, labeling or reading outputs |
+| Weekend | 6 hours | The week's hardest milestone, such as a baseline or a deploy |
+| Friday | 15 minutes | Self-check, field note, tick the boxes |
+| Interview rep | 90 minutes, optional | The week's exercise from the [interview prep schedule](../interview-prep/schedule.md) |
 
 **Slip rule:** when a week runs over, drop polish first, then shrink the eval set, but never skip the eval or the readout. If you fall more than a week behind, cut the claims agent to its baseline and agent loop, and protect weeks 11 and 12.
 
-## How you're graded
+<details>
+<summary><strong>How the course grades itself, and what comes after week 12</strong></summary>
 
-There's no instructor, so the course grades itself in three ways:
+There's no instructor, so the course grades itself three ways:
 
-1. **Done when:** every project page ends with "Done when" lines. A project counts only when each line is true, with the number in its README.
-2. **Self-checks:** five questions at the end of each lesson. Missing two or more means reread before the weekend block.
+1. **Done when:** every step and every project page has "Done when" lines. Count something done only when its line is true.
+2. **Self-checks:** five questions at the end of each week page. If you miss two or more, reread that part of the lesson.
 3. **Scorecard:** the [week 12 scorecard](../docs/3-month-plan.md#where-you-are-at-week-12) turns the course into numbers you can show.
 
-## After week 12
+After week 12, the [syllabus](../docs/3-month-plan.md#after-week-12) covers months 4 to 12: the appeal assistant capstone, the full production build, and the long-term goals in the [FDE plan](../docs/fde-plan.md). The [take-home](../interview-prep/take-home/README.md) comes right after week 12.
 
-The [syllabus](../docs/3-month-plan.md#after-week-12) covers months 4 to 12: the appeal assistant capstone, the full production build, and the leverage and visibility goals in the [FDE plan](../docs/fde-plan.md). The [take-home](../interview-prep/take-home/README.md) comes right after week 12.
+</details>
