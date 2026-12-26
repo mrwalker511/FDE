@@ -4,19 +4,19 @@
 
 **Goal:** Mython calls Claude, a teammate can install it without your help, and it has a tagged release.
 
-**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
+**Pace:** about a week, at your own pace. Each step is tagged short, medium or long so you can plan; there is no time limit.
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
 
-### Weeknight 1 (2 hours)
+### Part 1: learn and start
 
-- [ ] **1. Read the lesson** (30 min)  
+- [ ] **1. Read the lesson** (short)  
   Read the [lesson](#lesson-what-makes-a-starter-kit-production-grade) below.  
   **Done when:** you can list Mython's five config layers in order, highest priority last.
 
-- [ ] **2. Point Mython at Claude** (90 min)  
+- [ ] **2. Point Mython at Claude** (medium)  
   Get an API key from the Claude Console. Then, in `~/code/mython-fresh`:
 
   ```bash
@@ -30,9 +30,9 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
   **Done when:** the reply prints, and `fde traces cost` shows the call's cost.
 
-### Weeknight 2 (2 hours)
+### Part 2: build
 
-- [ ] **3. Install Mython the way a teammate would** (2 hours)  
+- [ ] **3. Install Mython the way a teammate would** (long)  
   Follow only Mython's README:
 
   ```bash
@@ -44,17 +44,17 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   Expect `make check` in the new project to fail: Mython's `phases.md` notes that a generated project's `uv sync` fails while `fde-toolkit` isn't on PyPI. Write each failure down as a GitHub issue on Mython.  
   **Done when:** every failure has an issue.
 
-### Weekend (6 hours)
+### Part 3: the main build
 
-- [ ] **4. Fix the install** (3 hours)  
+- [ ] **4. Fix the install** (long)  
   Make the generated project install Mython from Git: edit the dependency in `src/fde/templates/new_project/{{cookiecutter.project_slug}}/pyproject.toml`, reinstall with `uv tool install --force` on your branch, and repeat step 3's commands.  
   **Done when:** `make check` passes inside a freshly generated project.
 
-- [ ] **5. Add a 10-line example** (60 min)  
+- [ ] **5. Add a 10-line example** (medium)  
   Write a script that loads settings with `load_config`, logs one line with `get_logger`, and makes one Claude call. Add it to Mython's README under Quick Start.  
   **Done when:** the script runs from a fresh clone and prints a reply and one log line.
 
-- [ ] **6. Tag a release** (60 min)  
+- [ ] **6. Tag a release** (medium)  
   Add a `CHANGELOG.md` entry, bump the version in `pyproject.toml` and `src/fde/__init__.py` if anything changed, then:
 
   ```bash
@@ -63,21 +63,47 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
   **Done when:** the tag shows on GitHub, and a fresh clone of that tag passes `make check`.
 
-- [ ] **7. Buffer** (60 min): finish anything above that ran over.
+### TypeScript track
+
+This week's module reads the TypeScript Claude client, then adds a method that only returns data that matches a schema.
+
+- [ ] **7. Read module TS2 and trace one call** (medium)  
+  Read [TS2: a typed Claude client](typescript/ts2-typed-claude-client.md) with [`toolkit-ts/src/llm.ts`](../toolkit-ts/src/llm.ts) and its tests open.  
+  **Done when:** you can say why the client reads `content` by block type, and why it adds no retry loop.
+
+- [ ] **8. Build `completeJson`** (medium)  
+  Write it in [the exercise file](../toolkit-ts/exercises/ts2-complete-json/complete-json.ts), then run its tests:
+
+  ```bash
+  cd ~/code/FDE/toolkit-ts && npm run test:exercises -- ts2
+  ```
+
+  **Done when:** all 5 tests pass. Then compare with `solution.ts` and write one difference in your field notes.
+
+- [ ] **9. Call Claude from TypeScript once** (short)  
+  With the credentials you set up in step 2 (`ant auth login`, or `ANTHROPIC_API_KEY`), run the Claude target on the 16 example letters. It makes 16 small calls, which cost a few cents.
+
+  ```bash
+  cd ~/code/FDE/toolkit-ts
+  node src/evals/cli.ts --dataset examples/denials/cases.jsonl \
+    --target examples/denials/target.ts:claudeClassify --scorer exact_match --no-trace
+  ```
+
+  **Done when:** the report shows a pass rate and a cost above $0.
 
 ### At work
 
-- [ ] **8. Run observed session 1, write its map, and draft a one-page scoping doc.** File the data access and security review requests now; they take the longest.  
+- [ ] **10. Run observed session 1, write its map, and draft a one-page scoping doc.** File the data access and security review requests now; they take the longest.  
   Use the [session notes](../discovery/templates/session-notes.md) and [discovery map](../discovery/templates/discovery-map.md) templates, the [scoping template](../toolkit/templates/engagement/scoping.md), and the [risks and data access checklist](../discovery/risks-and-data-access.md).  
   **Done when:** the map and scoping draft exist and both review requests are filed.
 
-### Friday (15 minutes)
+### Wrap-up
 
-- [ ] **9. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes.
+- [ ] **11. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes. Then, for [spaced review](how-this-course-teaches.md#2-spaced-review), answer one question from [week 1](week-01.md#self-check) without looking.
 
-### Optional: interview rep (90 minutes)
+### Optional: interview rep
 
-- [ ] **10.** [Coding problem 1](../interview-prep/coding/01_lru_cache/README.md), all stages, timed and recorded: `uv run --with pytest pytest 01_lru_cache`. Story bank: your corpsman story.  
+- [ ] **12.** [Coding problem 1](../interview-prep/coding/01_lru_cache/README.md), all stages, timed and recorded: `uv run --with pytest pytest 01_lru_cache`. Story bank: your corpsman story.  
   **Done when:** all stages pass and the story is written.
 
 ## Lesson: what makes a starter kit production-grade

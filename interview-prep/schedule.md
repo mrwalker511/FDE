@@ -2,29 +2,30 @@
 
 *Part of the [interview prep kit](README.md)* · [FDE in 12 weeks](../docs/3-month-plan.md)
 
-One 90-minute rep a week, timed to match what you're building that week, so every rep doubles as practice for the project. It ends with the mock loop the plan already has in week 12, and a take-home right after.
+One optional rep a week, matched to what you're building that week, so every rep doubles as practice for the project. It ends with the mock loop the plan already has in week 12, and a take-home right after.
 
-## How it fits your time
+## How it fits your weeks
 
-- **About 90 minutes a week, on top of the plan's 10 hours.** The plan's weeks are already full, so this is extra. A good slot is a third weeknight, or the first 90 minutes of the weekend block before the build starts.
-- **The lighter option:** 45 minutes a week. Do the coding and story columns every week, and the design and role-play columns every other week.
+- **One rep a week, at your own pace.** There's no time limit on the course. The round lengths on the drill pages (45 minutes for a coding round, for example) are how long the real rounds tend to run, so time yourself against them for a mock round once you know the material.
+- **The lighter option:** do the coding and story columns every week, and the design and role-play columns every other week.
+- **TypeScript:** weeks 3, 6, 7, 9 and 10 offer a [TypeScript drill](coding-ts/README.md) as an alternative coding rep. If the roles you're aiming at list TypeScript, alternate the two languages.
 - **Slip rule:** in a heavy week, skip the rep, but never two weeks in a row. Coding reps in weeks 1 to 5 come first, because coding is the round you're least ready for today (see [where you stand](loop-overview.md#where-you-stand-against-the-loop)).
 - **AI off for the reps.** Use Claude to run role-plays and mock interviews, never to answer for you.
 
 ## Week by week
 
-| Week | The plan that week | Rep (about 90 minutes) | Story bank |
+| Week | The plan that week | Rep | Story bank |
 |---|---|---|---|
 | 1, Dec 28 | Baseline, a tour of Mython | Read the [loop overview](loop-overview.md). [Coding 1](coding/01_lru_cache/README.md), stages 1 and 2, timed | Write your [two-minute story](behavioral/story-bank.md#your-two-minute-story), version 1 |
 | 2, Jan 4 | Make Mython installable | [Coding 1](coding/01_lru_cache/README.md), all stages, timed and recorded | Corpsman story |
-| 3, Jan 11 | Denial letters, error analysis | [Coding 2](coding/02_paginated_client/README.md) | Negotiation story |
+| 3, Jan 11 | Denial letters, error analysis | [Coding 2](coding/02_paginated_client/README.md), or TypeScript [drill 1](coding-ts/01_parse_events/README.md) | Negotiation story |
 | 4, Jan 18 | Mython's evals, proven | [Coding 5](coding/05_debug_tally/README.md) (30 min), then [design drill 3: evals](system-design/03-evals-clinical-summaries.md) cold | Project 2 story |
 | 5, Jan 25 | MCP server | [Coding 3](coding/03_hl7_timeline/README.md), as a learning round with a friend answering questions if you can | MCP server story |
-| 6, Feb 1 | Patient summaries: scope and data | [Design drill 1: payer policy retrieval](system-design/01-payer-policy-rag.md) | C-level leader story |
-| 7, Feb 8 | Summaries v1, baseline | [Coding 4](coding/04_chunker/README.md), then [role-play 4: the skeptical nurse](role-plays/scenarios.md#4-the-skeptical-nurse) | First draft of the work deployment story |
+| 6, Feb 1 | Patient summaries: scope and data | [Design drill 1: payer policy retrieval](system-design/01-payer-policy-rag.md), or TypeScript [drill 2](coding-ts/02_cache/README.md) | C-level leader story |
+| 7, Feb 8 | Summaries v1, baseline | [Coding 4](coding/04_chunker/README.md), then [role-play 4: the skeptical nurse](role-plays/scenarios.md#4-the-skeptical-nurse). Or TypeScript [drill 3](coding-ts/03_paginated_client/README.md) | First draft of the work deployment story |
 | 8, Feb 15 | Trust and access control | [Design drill 4: Claude in the customer's tenant](system-design/04-deploy-in-customer-tenant.md), then [role-play 3: the architecture review](role-plays/scenarios.md#3-the-architecture-review) | Project 4 story. Rewrite the two-minute story with numbers |
-| 9, Feb 22 | Claims agent: data and baseline | [Coding 6: SQL](coding/06_claims_sql/README.md), then [design drill 2: appeal agent](system-design/02-appeal-agent.md) | Dashboard story |
-| 10, Mar 1 | Claims agent done | [Decomposition drill A or B](system-design/decomposition.md), then [role-play 2: the bad week](role-plays/scenarios.md#2-the-bad-week) | Project 5 story |
+| 9, Feb 22 | Claims agent: data and baseline | [Coding 6: SQL](coding/06_claims_sql/README.md), then [design drill 2: appeal agent](system-design/02-appeal-agent.md). Or TypeScript [drill 4](coding-ts/04_debug_async/README.md) | Dashboard story |
+| 10, Mar 1 | Claims agent done | [Decomposition drill A or B](system-design/decomposition.md), then [role-play 2: the bad week](role-plays/scenarios.md#2-the-bad-week). Or redo a TypeScript drill from three or more weeks ago | Project 5 story |
 | 11, Mar 8 | Deploy the summaries | [Role-play 5: the CFO readout](role-plays/scenarios.md#5-the-cfo-readout), as practice for your readout at work next week | Deploy story, and a failure story from your field notes |
 | 12, Mar 15 | Publish and prove it | The [mock loop](#the-week-12-mock-loop) below, which is the plan's week 12 mock interview | Final two-minute story; check every theme in the [question table](behavioral/story-bank.md#the-questions-it-has-to-cover) has a story |
 

@@ -1,0 +1,20 @@
+{
+  "name": "fde-coding-ts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TypeScript coding drills with stage-by-stage tests",
+  "type": "module",
+  "engines": {
+    "node": ">=24.12"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:solutions": "SOLUTIONS=1 vitest run",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

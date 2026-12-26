@@ -4,19 +4,19 @@
 
 **Goal:** everything the claims agent will be judged against: the data, its documentation, 40 test questions and a baseline to beat.
 
-**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
+**Pace:** about a week, at your own pace. Each step is tagged short, medium or long so you can plan; there is no time limit.
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
 
-### Weeknight 1 (2 hours)
+### Part 1: learn and start
 
-- [ ] **1. Read the lesson** (30 min)  
+- [ ] **1. Read the lesson** (short)  
   Read the [lesson](#lesson-the-agent-is-only-as-good-as-what-its-measured-against) below.  
   **Done when:** you can say why SQL is scored by comparing results, not query text.
 
-- [ ] **2. Create the project and load the data** (90 min)  
+- [ ] **2. Create the project and load the data** (medium)  
   Download one DE-SynPUF sample from the [CMS page](https://cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf) into `data/raw/`, then:
 
   ```bash
@@ -28,40 +28,40 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   Repeat the last line for the beneficiary, outpatient, carrier and prescription drug files.  
   **Done when:** all five tables exist and their row counts are written down.
 
-### Weeknight 2 (2 hours)
+### Part 2: build
 
-- [ ] **3. Build the views and the data dictionary** (2 hours)  
+- [ ] **3. Build the views and the data dictionary** (long)  
   Views with clear names, and a `docs/data-dictionary.md` that gives each column's meaning, units and traps.  
   **Done when:** someone who has never seen DE-SynPUF could write a correct query from the dictionary alone.
 
-### Weekend (6 hours)
+### Part 3: the main build
 
-- [ ] **4. Write 30 gold questions** (3 hours)  
+- [ ] **4. Write 30 gold questions** (long)  
   Each with the question in the director's words, your SQL, and its saved result. Mix one-table, join, time-comparison and ranking questions. Check two results by hand against the raw files.  
   **Done when:** 30 questions are saved with results, and 10 are marked held out.
 
-- [ ] **5. Write 10 refusal cases** (30 min)  
+- [ ] **5. Write 10 refusal cases** (short)  
   Questions the data can't answer, such as anything after 2010 or about real people.  
   **Done when:** 10 are saved with the expected behavior: a clear refusal.
 
-- [ ] **6. Record the one-shot baseline** (90 min)  
+- [ ] **6. Record the one-shot baseline** (medium)  
   One Claude call per question with the data dictionary in the prompt, no tools, and score it with the result-set comparison in the [worked example](#worked-example-a-gold-question-and-a-result-set-check).  
   **Done when:** the baseline score is in the README.
 
-- [ ] **7. Read the baseline's failures** (60 min)  
+- [ ] **7. Read the baseline's failures** (medium)  
   **Done when:** each failure is marked "a loop could fix this" or "it couldn't", which is your prediction for next week.
 
 ### At work
 
 - [ ] **8. Deploy with logs, cost tracking and a rollback plan.** Write the rollback steps down and try them once.
 
-### Friday (15 minutes)
+### Wrap-up
 
-- [ ] **9. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes.
+- [ ] **9. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes. Then, for [spaced review](how-this-course-teaches.md#2-spaced-review), answer one question from [week 8](week-08.md#self-check) and [week 6](week-06.md#self-check) without looking.
 
-### Optional: interview rep (90 minutes)
+### Optional: interview rep
 
-- [ ] **10.** [Coding problem 6: SQL over claims](../interview-prep/coding/06_claims_sql/README.md), then [design drill 2: the appeal agent](../interview-prep/system-design/02-appeal-agent.md). Story bank: your dashboard story.
+- [ ] **10.** [Coding problem 6: SQL over claims](../interview-prep/coding/06_claims_sql/README.md), then [design drill 2: the appeal agent](../interview-prep/system-design/02-appeal-agent.md). Story bank: your dashboard story. Or, for TypeScript, [drill 4: debug the async report](../interview-prep/coding-ts/04_debug_async/README.md).
 
 ## Lesson: the agent is only as good as what it's measured against
 

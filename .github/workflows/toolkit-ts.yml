@@ -1,0 +1,67 @@
+name: toolkit-ts
+
+on:
+  push:
+    paths:
+      - "toolkit-ts/**"
+      - "interview-prep/coding-ts/**"
+      - ".github/workflows/toolkit-ts.yml"
+  pull_request:
+    paths:
+      - "toolkit-ts/**"
+      - "interview-prep/coding-ts/**"
+      - ".github/workflows/toolkit-ts.yml"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: toolkit-ts
+
+jobs:
+  check:
+    name: Types, tests and eval gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: toolkit-ts/.nvmrc
+          cache: npm
+          cache-dependency-path: toolkit-ts/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: SOLUTIONS=1 npm run test:exercises
+      # Fails the build when the pass rate drops below the threshold.
+      - run: npm run eval
+      - run: npm run web:build
+
+  drills:
+    name: TypeScript drills (reference answers)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: interview-prep/coding-ts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: interview-prep/coding-ts/.nvmrc
+          cache: npm
+          cache-dependency-path: interview-prep/coding-ts/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:solutions
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm run docker-build
+      - name: Smoke test the MCP server over HTTP
+        run: |
+          docker run -d --name fdekit-ts -p 8000:8000 fdekit-ts:local
+          scripts/smoke-mcp.sh http://127.0.0.1:8000/mcp || { docker logs fdekit-ts; exit 1; }

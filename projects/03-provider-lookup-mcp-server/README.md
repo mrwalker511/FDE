@@ -31,6 +31,8 @@
 
 **Stretch goals:** serve it over HTTP with auth, package it to run with `uvx`, and add specialty codes as an MCP resource.
 
+**In TypeScript too:** the course ports `get_provider` to the official MCP TypeScript SDK, tested against the same fixtures ([week 5](../../course/week-05.md#typescript-track), module [TS4](../../course/typescript/ts4-mcp-server.md)).
+
 **Publish it:** the repo, a two-minute screen recording, and a post on what changed your tool-call score the most.
 
 Previous: [2. Mython evals](../02-mython-evals/README.md) · Next: [4. Patient summaries](../04-fhir-patient-summaries/README.md)

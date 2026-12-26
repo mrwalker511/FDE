@@ -4,46 +4,52 @@
 
 **Goal:** turn the work into proof: four finished READMEs, three write-ups, your scorecard, an exec readout and a mock interview loop.
 
-**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
+**Pace:** about a week, at your own pace. Each step is tagged short, medium or long so you can plan; there is no time limit.
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
 
-### Weeknight 1 (2 hours)
+### Part 1: learn and start
 
-- [ ] **1. Read the lesson** (30 min)  
+- [ ] **1. Read the lesson** (short)  
   Read the [lesson](#lesson-show-the-number-tell-the-story) below.  
   **Done when:** you know the seven parts every README needs.
 
-- [ ] **2. Finish two READMEs** (90 min): Mython and the provider lookup server. Use the [publishing checklist](../projects/README.md#publishing-your-work).  
+- [ ] **2. Finish two READMEs** (medium): Mython and the provider lookup server. Use the [publishing checklist](../projects/README.md#publishing-your-work).  
   **Done when:** each has the eval table near the top and the synthetic data banner.
 
-### Weeknight 2 (2 hours)
+### Part 2: build
 
-- [ ] **3. Finish the other two READMEs** (2 hours): the patient summaries and the claims agent.
+- [ ] **3. Finish the other two READMEs** (long): the patient summaries and the claims agent.
 
-### Weekend (6 hours)
+### Part 3: the main build
 
-- [ ] **4. Finish the three write-ups** (2 hours)  
+- [ ] **4. Finish the three write-ups** (long)  
   Each title states a claim, each has a before-and-after table.  
   **Done when:** all three are ready to publish once you've checked your employer's policy.
 
-- [ ] **5. Re-score and fill in the scorecard** (60 min)  
+- [ ] **5. Re-score and fill in the scorecard** (medium)  
   Re-score `~/fde-notes/self-assessment.md` with evidence, and fill in the [week 12 scorecard](../docs/3-month-plan.md#where-you-are-at-week-12).  
   **Done when:** every miss has one line on why.
 
-- [ ] **6. Run the mock interview loop** (3 hours here, plus your 90-minute rep time)  
-  Follow the [week 12 mock loop](../interview-prep/schedule.md#the-week-12-mock-loop) with a peer, using a two-minute story for each project.  
+- [ ] **6. Run the mock interview loop** (long)  
+  Follow the [week 12 mock loop](../interview-prep/schedule.md#the-week-12-mock-loop) with a peer, using a two-minute story for each project. If the roles you're aiming at list TypeScript, make one coding round a [TypeScript drill](../interview-prep/coding-ts/README.md) you haven't seen in three weeks.  
   **Done when:** you've written the one thing to improve in each round.
+
+### TypeScript track
+
+- [ ] **7. Show the TypeScript work** (short)  
+  In the provider lookup and patient summaries READMEs, add a short TypeScript section: what's in `ts/` or `review/`, how to run its tests, and the result (the ported tool passing its fixtures, the review screen and the labels it collected). In project 2's README, keep the line that says the Python and TypeScript evals agree.  
+  **Done when:** each of the three READMEs has its TypeScript section, and every command in it runs from a fresh clone.
 
 ### At work
 
-- [ ] **7. Give the one-page exec readout.** Open with the decision, as in [week 8](week-08.md#the-exec-readout).
+- [ ] **8. Give the one-page exec readout.** Open with the decision, as in [week 8](week-08.md#the-exec-readout).
 
-### Friday (15 minutes)
+### Wrap-up
 
-- [ ] **8. Final review:** answer the [self-check](#self-check), write your last field note, and check every box in the course.
+- [ ] **9. Final review:** answer the [self-check](#self-check), write your last field note, and check every box in the course. Then, for [spaced review](how-this-course-teaches.md#2-spaced-review), answer one question from [week 11](week-11.md#self-check) and [week 9](week-09.md#self-check) without looking.
 
 ## Lesson: show the number, tell the story
 

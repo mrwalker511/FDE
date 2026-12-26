@@ -4,42 +4,42 @@
 
 **Goal:** summaries that cite a source record on every line, scored against your ground truth.
 
-**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
+**Pace:** about a week, at your own pace. Each step is tagged short, medium or long so you can plan; there is no time limit.
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
 
-### Weeknight 1 (2 hours)
+### Part 1: learn and start
 
-- [ ] **1. Read the lesson** (30 min)  
+- [ ] **1. Read the lesson** (short)  
   Read the [lesson](#lesson-make-the-model-show-its-sources-then-check-them) below.  
   **Done when:** you can define recall and precision for the medication list in one sentence each.
 
-- [ ] **2. Write the retrieval queries** (90 min)  
+- [ ] **2. Write the retrieval queries** (medium)  
   For one patient: active problems, active medications, the last value of key labs, and recent encounters, each row with its resource ID.  
   **Done when:** running them for one patient returns rows that match your ground truth.
 
-### Weeknight 2 (2 hours)
+### Part 2: build
 
-- [ ] **3. Ship the summary writer** (2 hours)  
+- [ ] **3. Ship the summary writer** (long)  
   Pass the retrieved rows with their IDs to Claude and ask for JSON with a `sources` list on every line.  
   **Done when:** five sample summaries have a source ID on every line.
 
-### Weekend (6 hours)
+### Part 3: the main build
 
-- [ ] **4. Add the citation check** (60 min)  
+- [ ] **4. Add the citation check** (medium)  
   Every cited ID exists, belongs to the patient, and is the right resource type for the line.  
   **Done when:** it runs on all 100 held-out patients.
 
-- [ ] **5. Add recall and precision against SQL** (2 hours)  
+- [ ] **5. Add recall and precision against SQL** (long)  
   Match medications on cited IDs first, and micro-average across patients, as in the [worked example](#worked-example-scoring-one-patient-then-all-of-them).  
   **Done when:** the check prints recall, precision and the counts behind them.
 
-- [ ] **6. Record the baseline** (60 min).  
+- [ ] **6. Record the baseline** (medium).  
   **Done when:** recall, precision and the citation rate are in the README as the baseline.
 
-- [ ] **7. Read the misses and make one improvement** (2 hours)  
+- [ ] **7. Read the misses and make one improvement** (long)  
   Group the misses into categories. Fix retrieval problems in SQL and instruction problems in the prompt.  
   **Done when:** at least one change raised the score.
 
@@ -47,13 +47,13 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
 - [ ] **8. Improve against the eval and send the first weekly status note:** done, next, risks, decisions needed, in five lines.
 
-### Friday (15 minutes)
+### Wrap-up
 
-- [ ] **9. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes.
+- [ ] **9. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes. Then, for [spaced review](how-this-course-teaches.md#2-spaced-review), answer one question from [week 6](week-06.md#self-check) and [week 4](week-04.md#self-check) without looking.
 
-### Optional: interview rep (90 minutes)
+### Optional: interview rep
 
-- [ ] **10.** [Coding problem 4: the chunker](../interview-prep/coding/04_chunker/README.md), then [role-play 4: the skeptical nurse](../interview-prep/role-plays/scenarios.md#4-the-skeptical-nurse). Story bank: first draft of your work deployment story.
+- [ ] **10.** [Coding problem 4: the chunker](../interview-prep/coding/04_chunker/README.md), then [role-play 4: the skeptical nurse](../interview-prep/role-plays/scenarios.md#4-the-skeptical-nurse). Story bank: first draft of your work deployment story. Or, for TypeScript, [drill 3: the paginated client](../interview-prep/coding-ts/03_paginated_client/README.md).
 
 ## Lesson: make the model show its sources, then check them
 

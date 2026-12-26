@@ -4,19 +4,19 @@
 
 **Goal:** 100 labeled denial letters, a written list of how the classifier fails, and Mython's evals reading cases from a file.
 
-**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
+**Pace:** about a week, at your own pace. Each step is tagged short, medium or long so you can plan; there is no time limit.
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
 
-### Weeknight 1 (2 hours)
+### Part 1: learn and start
 
-- [ ] **1. Read the lesson and the evals FAQ** (90 min)  
-  Read the [lesson](#lesson-look-at-the-data-first) below (30 min), then the [AI evals FAQ](https://hamel.dev/blog/posts/evals-faq/) (60 min).  
+- [ ] **1. Read the lesson and the evals FAQ** (medium)  
+  Read the [lesson](#lesson-look-at-the-data-first) below, then the [AI evals FAQ](https://hamel.dev/blog/posts/evals-faq/).  
   **Done when:** you can explain open coding, axial coding and saturation in one sentence each.
 
-- [ ] **2. Create the project** (30 min)  
+- [ ] **2. Create the project** (short)  
   Use Mython's own generator, which you fixed last week:
 
   ```bash
@@ -25,9 +25,9 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
   **Done when:** `make check` passes in `denials_eval`.
 
-### Weeknight 2 (2 hours)
+### Part 2: build
 
-- [ ] **3. Generate 100 synthetic letters** (2 hours)  
+- [ ] **3. Generate 100 synthetic letters** (long)  
   Build the grid from the lesson (reason, payer type, specialty, letter style) and have Claude write one letter per grid cell. Save one JSON object per line in `data/letters.jsonl`:
 
   ```json
@@ -37,21 +37,21 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   Mark 70 letters `"split": "dev"` and 30 `"split": "test"`, spread across reasons.  
   **Done when:** `wc -l data/letters.jsonl` prints 100 and `grep -c '"test"' data/letters.jsonl` prints 30.
 
-### Weekend (6 hours)
+### Part 3: the main build
 
-- [ ] **4. Label every letter yourself** (2 hours)  
+- [ ] **4. Label every letter yourself** (long)  
   Read each letter and set `expected` to the reason the letter actually gives. Tag unclear letters `"ambiguous"`.  
   **Done when:** you've read all 100 and fixed every label the generator got wrong.
 
-- [ ] **5. Run the classifier and read the outputs** (2 hours)  
+- [ ] **5. Run the classifier and read the outputs** (long)  
   Run a first prompt on the dev set only. Write a one-line note on each wrong or odd output (open coding), then group the notes into named categories with counts (axial coding) in `notes/error-analysis.md`. Keep reading past 30 until new outputs stop showing new failures.  
   **Done when:** you have a table of failure categories with counts, like the [worked example](#worked-example-from-notes-to-a-taxonomy).
 
-- [ ] **6. Fix the obvious prompt gaps** (30 min)  
+- [ ] **6. Fix the obvious prompt gaps** (short)  
   For categories caused by a missing instruction, fix the prompt now.  
   **Done when:** each category is marked "fixed in prompt", "needs a check" or "question for the customer".
 
-- [ ] **7. Add a JSONL loader to Mython's evals** (90 min)  
+- [ ] **7. Add a JSONL loader to Mython's evals** (medium)  
   In Mython, port the toolkit's [`load_cases`](../toolkit/src/fdekit/evals/dataset.py) into `src/fde/evals/`, with tests, and run `make check`.  
   **Done when:** loading `data/letters.jsonl` with the dev split returns 70 cases and with the test split returns 30.
 
@@ -60,13 +60,13 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 - [ ] **8. Get the scoping doc agreed and start the prototype.** Use [workflow steps 7 to 10](../discovery/workflow.md#7-pick-the-slice) and the [metrics worksheet](../discovery/templates/metrics-worksheet.md).  
   **Done when:** the sponsor has agreed the scope in writing.
 
-### Friday (15 minutes)
+### Wrap-up
 
-- [ ] **9. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes.
+- [ ] **9. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes. Then, for [spaced review](how-this-course-teaches.md#2-spaced-review), answer one question from [week 2](week-02.md#self-check) without looking.
 
-### Optional: interview rep (90 minutes)
+### Optional: interview rep
 
-- [ ] **10.** [Coding problem 2: the paginated client](../interview-prep/coding/02_paginated_client/README.md). Story bank: your negotiation story.
+- [ ] **10.** [Coding problem 2: the paginated client](../interview-prep/coding/02_paginated_client/README.md). Story bank: your negotiation story. Or, for TypeScript, [drill 1](../interview-prep/coding-ts/01_parse_events/README.md) stages 3 and 4.
 
 ## Lesson: look at the data first
 

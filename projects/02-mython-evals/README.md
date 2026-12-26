@@ -40,6 +40,8 @@
 
 **Stretch goals:** add a confidence threshold that sends unsure letters to a human, and report how many it routes at 95% precision. Compare two models on accuracy against cost. Run the evals in CI on any change to a prompt.
 
+**In TypeScript too:** the course ports the code checks to TypeScript and shows both harnesses agree on every held-out case ([week 4](../../course/week-04.md#typescript-track), module [TS3](../../course/typescript/ts3-boundary-and-evals.md)).
+
 **Publish it:** the repo plus a write-up on how you would prove an LLM classifier is ready for a billing team, with the before and after table and your failure categories. Start from the [AI evals FAQ](https://hamel.dev/blog/posts/evals-faq/).
 
 The 12-week course trims this to 100 letters with 30 held out, and a judge checked on 30 explanations; see the [syllabus](../../docs/3-month-plan.md#what-was-cut-trimmed-or-moved).
