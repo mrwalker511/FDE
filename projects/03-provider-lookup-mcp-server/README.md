@@ -1,6 +1,6 @@
 # 3. Provider lookup MCP server
 
-*Phase 1: foundations, by Jan 23, 2027 · Course week [5](../../course/week-05.md)* · [All projects](../README.md) · [FDE plan](../../docs/fde-plan.md)
+*Phase 1: foundations, by Jan 23, 2027 · Course week [5](../../course/week-05.md); token checks and audit in week [17](../../course/week-17.md)* · [All projects](../README.md) · [FDE plan](../../docs/fde-plan.md)
 
 **The customer's problem:** A referral coordinator checks each referred provider's NPI, specialty and practice address by hand. They want to ask Claude "find the cardiologists named Patel in Austin and give me their NPIs" and get a sourced answer.
 

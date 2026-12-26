@@ -172,8 +172,13 @@ PROJECT_ID=my-project REGION=us-central1 make deploy-dry-run
 
 `deploy/deploy-cloud-run.sh` builds, pushes to Artifact Registry and deploys to Cloud Run
 without public access. Secrets go in Secret Manager and reach the service through
-`SECRETS=ANTHROPIC_API_KEY=anthropic-api-key:latest`. Drop `--dry-run` to deploy for real, and
-delete the service when the demo is over.
+`SECRETS=ANTHROPIC_API_KEY=anthropic-api-key:1`, pinned to a version. Drop `--dry-run` to deploy
+for real, and delete the service when the demo is over.
+
+`deploy/terraform/` is the same deployment as Terraform, with its own least-privilege service
+account, read access to only the secrets it uses, and invokers you name. Its tests use a mock
+provider, so they need no cloud account: `terraform init -backend=false && terraform test`. See its
+[README](deploy/terraform/README.md).
 
 The GitHub Actions workflow runs on any change under `toolkit/`:
 
@@ -193,6 +198,7 @@ The GitHub Actions workflow runs on any change under `toolkit/`:
 | 6 to 8 | [FHIR patient summaries](../projects/04-fhir-patient-summaries/README.md) | `field_match`, `llm_judge` and tag slices for recall and citation checks |
 | 9 to 10 | [Claims analytics agent](../projects/05-claims-analytics-agent/README.md) | The harness for gold SQL questions and refusal cases |
 | 11 | [Production deploy](../projects/06-patient-summaries-production/README.md) | The Dockerfile, deploy script and the eval gate in CI |
+| 16 | [Production deploy](../projects/06-patient-summaries-production/README.md), as code | The Terraform module in `deploy/terraform/` and its offline tests |
 
 ## Rules
 

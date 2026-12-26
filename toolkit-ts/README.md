@@ -62,6 +62,8 @@ scripts/smoke-mcp.sh http://127.0.0.1:8000/mcp # server/discover, then validate_
 
 To use it from Claude Desktop, add it to the app's MCP config with `"command": "node"` and `"args": ["/full/path/to/toolkit-ts/src/mcp/main.ts"]`. Over HTTP the server is stateless: a fresh `McpServer` per request, so any copy behind a load balancer can answer.
 
+**Token checks (week 17).** Set `FDEKIT_MCP_AUTH=hs256` with `FDEKIT_AUTH_SECRET`, `FDEKIT_AUTH_ISSUER`, `FDEKIT_MCP_RESOURCE` (this server's public `/mcp` URL) and optionally `FDEKIT_MCP_SCOPES`, and every HTTP request needs a bearer token issued for that URL. `src/mcp/auth.ts` checks the token, the SDK's `requireBearerAuth` answers 401 or 403 with a `WWW-Authenticate` challenge, the server publishes its protected resource metadata, and each decision goes to stderr as one JSON audit line without the token. HS256 with a shared secret keeps practice simple; with a real identity provider, verify its signed tokens against its published keys instead. [Week 17](../course/week-17.md#worked-example-one-request-with-and-without-a-token) walks through it.
+
 ## Demo app
 
 ```bash
@@ -71,6 +73,8 @@ npm run web:dev         # for front-end work: Vite with live reload, forwarding 
 ```
 
 Paste a denial letter and it shows the reason and the sentence it rests on. The request and response shapes live in one file, `src/demo/contract.ts`, imported by both the server and the browser.
+
+**Tracing (week 18).** With `FDEKIT_TRACE_FILE=traces.jsonl`, the demo registers an OpenTelemetry tracer provider, wraps each API request in a span, and appends finished spans to that file as JSON lines. The Anthropic SDK's own `anthropic.messages.create` span, with model and token counts, nests under each request. The file's shape is the one [coding problem 11](../interview-prep/coding/11_trace_costs/README.md) reads. The code is in `src/tracing.ts`.
 
 ## Deploy
 

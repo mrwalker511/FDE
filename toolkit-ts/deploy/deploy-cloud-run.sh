@@ -17,7 +17,7 @@ SERVICE="${SERVICE:-fdekit-ts-mcp}"
 REPO="${REPO:-fdekit}"
 TAG="${TAG:-$(git rev-parse --short HEAD 2>/dev/null || date +%Y%m%d%H%M%S)}"
 IMAGE="${REGION}-docker.pkg.dev/${PROJECT_ID}/${REPO}/${SERVICE}:${TAG}"
-SECRETS="${SECRETS:-}"  # e.g. ANTHROPIC_API_KEY=anthropic-api-key:latest
+SECRETS="${SECRETS:-}"  # e.g. ANTHROPIC_API_KEY=anthropic-api-key:1 (pin a version, not latest)
 
 run() {
   if [[ "${DRY_RUN:-0}" == "1" ]]; then

@@ -1,6 +1,6 @@
 # 7. Denied-claim appeal assistant
 
-*Capstone, months 7 to 12 · In the 12-week course, this moves to months 4 to 6 ([after week 12](../../docs/3-month-plan.md#after-week-12))* · [All projects](../README.md) · [FDE plan](../../docs/fde-plan.md)
+*Capstone, months 7 to 12 · In the course, this comes after the depth unit ([after week 18](../../docs/3-month-plan.md#after-week-18))* · [All projects](../README.md) · [FDE plan](../../docs/fde-plan.md)
 
 **The customer's problem:** A hospital revenue cycle team wins back denied claims by writing appeal letters that cite the patient record and the payer's coverage policy. Staff can only work the largest denials, so smaller ones are written off. The CFO wants agents that draft appeals for staff to review, and a clear case for whether it pays off.
 

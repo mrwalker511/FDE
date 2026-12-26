@@ -1,6 +1,6 @@
-# Forward Deployed Engineer: the 12-week course
+# Forward Deployed Engineer: the 18-week course
 
-A hands-on course for becoming a forward deployed engineer (FDE): an engineer who works with a customer, finds their real problem, and ships an AI system that solves it. Over 12 weeks you build six projects on synthetic healthcare data, in Python with a TypeScript track alongside, and finish with four public repos, three write-ups and a mock interview loop. Go at your own pace: there are no time limits, and the order of the steps matters more than the calendar.
+A hands-on course for becoming a forward deployed engineer (FDE): an engineer who works with a customer, finds their real problem, and ships an AI system that solves it. Over the first 12 weeks you build six projects on synthetic healthcare data, in Python with a TypeScript track alongside, and finish with four public repos, three write-ups and a mock interview loop. Weeks 13 to 18 then go deeper on six skills FDE teams expect: SQL, healthcare data standards, retrieval, cloud infrastructure, auth and security, and observability. Go at your own pace: there are no time limits, and the order of the steps matters more than the calendar.
 
 ## Start here
 
@@ -70,7 +70,7 @@ Do these seven steps once, before Monday, Dec 28, 2026. Tick each box when its *
   **Done when:** the folder exists.
 
 - [ ] **7. Plan your weeks** (short)  
-  Put regular time for the course on your calendar, whatever fits your life. A week has a lesson, a few builds and a short wrap-up; plan more time for the steps tagged long. Add the three checkpoints: Sun, Jan 24; Sun, Feb 21; Sun, Mar 21. They're for re-scoring, not deadlines: move them if a week takes longer.  
+  Put regular time for the course on your calendar, whatever fits your life. A week has a lesson, a few builds and a short wrap-up; plan more time for the steps tagged long. Add the four checkpoints: Sun, Jan 24; Sun, Feb 21; Sun, Mar 21; Sun, May 2. They're for re-scoring, not deadlines: move them if a week takes longer.  
   **Done when:** the time and checkpoints are on your calendar.
 
 **Then, on Monday, Dec 28:** open [Week 1](course/week-01.md) and do step 1.
@@ -98,6 +98,12 @@ Stuck on setup? [Setup details](course/00-before-you-start.md) covers accounts, 
 | [10](course/week-10.md) | Mar 1 | A SQL agent that beats the baseline and can't write data |
 | [11](course/week-11.md) | Mar 8 | A cloud deploy with an automatic quality gate |
 | [12](course/week-12.md) | Mar 15 | Four finished repos, three write-ups, a mock interview loop |
+| [13](course/week-13.md) | Mar 22 | Window functions, query plans, and a faster claims agent |
+| [14](course/week-14.md) | Mar 29 | An 835 parser that checks balancing, and remittances in the claims agent |
+| [15](course/week-15.md) | Apr 5 | Hybrid search over payer policies, measured on questions you labeled |
+| [16](course/week-16.md) | Apr 12 | The deploy as tested Terraform, with least-privilege access |
+| [17](course/week-17.md) | Apr 19 | The MCP server behind token checks, with an audit log and a threat model |
+| [18](course/week-18.md) | Apr 26 | Traces with cost and latency per request, and a target you can report |
 
 ## What's in this repo
 
@@ -105,11 +111,11 @@ You don't need to read these folders front to back. Each week's steps link to th
 
 | Folder | What it is |
 |---|---|
-| [course/](course/README.md) | Setup details, the 12 weekly pages, the [TypeScript track](course/typescript/README.md), [how the course teaches](course/how-this-course-teaches.md), and a [glossary](course/glossary.md) of every term |
-| [docs/](docs/3-month-plan.md) | The [syllabus](docs/3-month-plan.md) (all 12 weeks on one page) and the long-term [FDE plan](docs/fde-plan.md) (skills map and self-assessment) |
+| [course/](course/README.md) | Setup details, the 18 weekly pages, the [TypeScript track](course/typescript/README.md), [how the course teaches](course/how-this-course-teaches.md), and a [glossary](course/glossary.md) of every term |
+| [docs/](docs/3-month-plan.md) | The [syllabus](docs/3-month-plan.md) (all 18 weeks on one page) and the long-term [FDE plan](docs/fde-plan.md) (skills map and self-assessment) |
 | [projects/](projects/README.md) | The full spec for each of the seven practice projects |
-| [toolkit/](toolkit/README.md) | Tested Python starter code you copy: eval harness, Claude client, MCP server, Docker and deploy |
-| [toolkit-ts/](toolkit-ts/README.md) | The same in TypeScript, plus a small demo front end |
+| [toolkit/](toolkit/README.md) | Tested Python starter code you copy: eval harness, Claude client, MCP server, Docker, and a deploy script and Terraform module |
+| [toolkit-ts/](toolkit-ts/README.md) | The same in TypeScript, plus a small demo front end, token checks for the MCP server, and tracing |
 | [discovery/](discovery/README.md) | Guides and templates for the customer work at your job |
 | [interview-prep/](interview-prep/README.md) | Interview practice, one exercise a week, with [Python](interview-prep/coding/README.md) and [TypeScript](interview-prep/coding-ts/README.md) coding drills |
 
@@ -132,6 +138,7 @@ The course was written for one learner with a healthcare background and a job th
 5. **Ship it:** a cloud deploy with an automatic check that blocks a worse prompt.
 6. **Tell the story:** an exec readout, public write-ups with numbers, and a two-minute interview story per project.
 7. **Work in TypeScript too:** a typed Claude client, an eval gate that agrees with the Python one, an MCP server and a review screen a clinician can use.
+8. **Go deeper where FDE teams look:** window functions and query plans, X12 and FHIR, measured retrieval, Terraform with least privilege, token checks and audit logs, and traces with cost per request.
 
 ### Pace
 

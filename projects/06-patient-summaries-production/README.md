@@ -1,6 +1,6 @@
 # 6. Ship the patient summaries to production
 
-*Phase 3: depth, months 4 to 6 · One-week version in course week [11](../../course/week-11.md); full version after week 12* · [All projects](../README.md) · [FDE plan](../../docs/fde-plan.md)
+*Phase 3: depth, months 4 to 6 · One-week version in course week [11](../../course/week-11.md); Terraform in week [16](../../course/week-16.md) and traces in week [18](../../course/week-18.md); the rest after week 18* · [All projects](../README.md) · [FDE plan](../../docs/fde-plan.md)
 
 **The customer's problem:** The clinic from project 4 says yes. Now it has to run in their own cloud account, behind their login, with alerts, a cost ceiling and a rollback plan, and their nurses need a screen they can use without training.
 

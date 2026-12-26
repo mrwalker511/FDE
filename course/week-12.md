@@ -1,6 +1,6 @@
 # Week 12: Publish and prove it
 
-*[Course home](README.md) · Unit 4: Ship and prove it · Mon, Mar 15 to Sun, Mar 21 · Previous: [Week 11](week-11.md) · Next: [After week 12](../docs/3-month-plan.md#after-week-12)*
+*[Course home](README.md) · Unit 4: Ship and prove it · Mon, Mar 15 to Sun, Mar 21 · Previous: [Week 11](week-11.md) · Next: [Week 13](week-13.md)*
 
 **Goal:** turn the work into proof: four finished READMEs, three write-ups, your scorecard, an exec readout and a mock interview loop.
 
@@ -153,4 +153,4 @@ The two-minute story for the same project, as an outline:
 
     </details>
 
-Next: [After week 12](../docs/3-month-plan.md#after-week-12): the capstone, the full production build, and the take-home.
+Next: [Week 13: SQL in depth](week-13.md), the first of six depth weeks.

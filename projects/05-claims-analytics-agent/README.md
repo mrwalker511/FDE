@@ -1,6 +1,6 @@
 # 5. Claims analytics agent over synthetic Medicare claims
 
-*Phase 2: measured builds, by Mar 24, 2027 · Course weeks [9](../../course/week-09.md) and [10](../../course/week-10.md)* · [All projects](../README.md) · [FDE plan](../../docs/fde-plan.md)
+*Phase 2: measured builds, by Mar 24, 2027 · Course weeks [9](../../course/week-09.md) and [10](../../course/week-10.md); query plans in week [13](../../course/week-13.md) and remittances in week [14](../../course/week-14.md)* · [All projects](../README.md) · [FDE plan](../../docs/fde-plan.md)
 
 **The customer's problem:** A health plan's revenue cycle director asks one-off questions, such as which inpatient diagnosis groups drove cost growth from 2009 to 2010, and waits a week for an analyst. They want an agent that writes and runs SQL, shows its work, and says plainly when the data can't answer.
 
