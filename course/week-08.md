@@ -4,56 +4,72 @@
 
 **Goal:** finish the patient summaries: 15 points over baseline, access control with an audit log, a checked judge, and a one-page readout. This is one of the fullest weeks.
 
-**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
+**Pace:** about a week, at your own pace. Each step is tagged short, medium or long so you can plan; there is no time limit.
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
 
-### Weeknight 1 (2 hours)
+### Part 1: learn and start
 
-- [ ] **1. Read the lesson** (30 min)  
+- [ ] **1. Read the lesson** (short)  
   Read the [lesson](#lesson-build-trust-into-the-system-then-report-it-in-business-terms) below.  
   **Done when:** you can explain why filtering happens in the data layer, not the UI.
 
-- [ ] **2. Add roles and minimum necessary fields** (90 min)  
+- [ ] **2. Add roles and minimum necessary fields** (medium)  
   A role-to-fields map like the [worked example](#worked-example-a-role-map-and-a-readout-opening), applied before the prompt is built. Add the test that checks the front desk's prompt has no clinical data.  
   **Done when:** that test passes.
 
-### Weeknight 2 (2 hours)
+### Part 2: build
 
-- [ ] **3. Add the audit log** (2 hours)  
+- [ ] **3. Add the audit log** (long)  
   An append-only table: who, role, patient, fields, when. Give the app's database user insert rights only. Test one row per read, and that updates and deletes are refused.  
   **Done when:** all three tests pass.
 
-### Weekend (6 hours)
+### Part 3: the main build
 
-- [ ] **4. Push the score up** (2 hours)  
+- [ ] **4. Push the score up** (long)  
   Keep improving on the dev patients until changes stop helping, then score the 100 held-out patients.  
   **Done when:** the final score and its gain over baseline are in the README. The target is 15 points.
 
-- [ ] **5. Check the usefulness judge** (90 min)  
+- [ ] **5. Check the usefulness judge** (medium)  
   Grade 20 summaries pass or fail yourself, including several failures, then run the judge on the same 20.  
   **Done when:** TPR and TNR are in the README with the sample sizes.
 
-- [ ] **6. Write the one-page readout** (60 min)  
+- [ ] **6. Write the one-page readout** (medium)  
   Copy the toolkit's [readout template](../toolkit/templates/engagement/readout.md) and open with the decision you want.  
   **Done when:** it fits on one page and the first sentence is a decision.
 
-- [ ] **7. Draft write-up 2** (90 min): grading clinical summaries against the record.
+- [ ] **7. Draft write-up 2** (medium): grading clinical summaries against the record.
+
+### TypeScript track
+
+This week's module builds the screen a clinician would use to check the summaries, line by line.
+
+- [ ] **8. Read module TS5 and run the demo** (medium)  
+  Read [TS5: a front end a customer can use](typescript/ts5-customer-front-end.md), then run `npm run demo` in `~/code/FDE/toolkit-ts` and sort a letter.  
+  **Done when:** you can trace one click from the form to the server and back, as the worked example does.
+
+- [ ] **9. Export summaries for review** (short)  
+  Write a small Python script in `patient_summaries` that writes `exports/review.json` for 20 dev patients: each summary line with its cited resource IDs, and the cited resources themselves, after the role filter from step 2 for the clinician role. Synthetic data only.  
+  **Done when:** the file exists and every cited ID in it has its resource.
+
+- [ ] **10. Build the review screen** (long)  
+  Make `~/code/patient_summaries/review` with `new-ts-project.sh`, keep `src/demo/` and `web/` as your start, and replace the letter form. Put the shape of `review.json` in `contract.ts` as a zod schema. The screen lists a patient's lines, opens the cited resource for any line, and records agree or disagree for the line, which the server appends to `data/review_labels.jsonl`. Bind to `127.0.0.1` only, and put the synthetic-data banner on every page. Test the API handler and the contract, as the demo's tests do.  
+  **Done when:** the tests and `npm run check` pass, and you've recorded at least 10 agree or disagree labels with it. Next time you grade summaries for the judge, as in step 5, grade them here.
 
 ### At work
 
-- [ ] **8. Keep improving against the eval, and confirm the deploy path and its approvals for week 9.** Check nothing on the [security review list](../discovery/risks-and-data-access.md#4-security-review) is still open.
+- [ ] **11. Keep improving against the eval, and confirm the deploy path and its approvals for week 9.** Check nothing on the [security review list](../discovery/risks-and-data-access.md#4-security-review) is still open.
 
-### Friday and Sunday (30 minutes)
+### Wrap-up and checkpoint
 
-- [ ] **9. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes.
-- [ ] **10. Checkpoint, Sunday Feb 21:** re-score your two focus areas with evidence. If you're more than a week behind, use the slip rule on the [course home](README.md#how-each-week-runs).
+- [ ] **12. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes. Then, for [spaced review](how-this-course-teaches.md#2-spaced-review), answer one question from [week 7](week-07.md#self-check) and [week 5](week-05.md#self-check) without looking.
+- [ ] **13. Checkpoint, Sunday Feb 21:** re-score your two focus areas with evidence. If you're more than a week behind, use the slip rule on the [course home](README.md#how-each-week-runs).
 
-### Optional: interview rep (90 minutes)
+### Optional: interview rep
 
-- [ ] **11.** [Design drill 4](../interview-prep/system-design/04-deploy-in-customer-tenant.md), then [role-play 3: the architecture review](../interview-prep/role-plays/scenarios.md#3-the-architecture-review). Story bank: your project 4 story; rewrite your two-minute story with numbers.
+- [ ] **14.** [Design drill 4](../interview-prep/system-design/04-deploy-in-customer-tenant.md), then [role-play 3: the architecture review](../interview-prep/role-plays/scenarios.md#3-the-architecture-review). Story bank: your project 4 story; rewrite your two-minute story with numbers.
 
 ## Lesson: build trust into the system, then report it in business terms
 

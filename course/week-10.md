@@ -4,55 +4,55 @@
 
 **Goal:** an agent that beats the baseline on held-out questions, can't write data, and refuses what the data can't answer.
 
-**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
+**Pace:** about a week, at your own pace. Each step is tagged short, medium or long so you can plan; there is no time limit.
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
 
-### Weeknight 1 (2 hours)
+### Part 1: learn and start
 
-- [ ] **1. Read the lesson** (30 min)  
+- [ ] **1. Read the lesson** (short)  
   Read the [lesson](#lesson-a-loop-a-limit-and-guardrails-the-model-cant-talk-its-way-past) below.  
   **Done when:** you can name which guardrails the model can't talk its way past.
 
-- [ ] **2. Build the three tools** (90 min)  
+- [ ] **2. Build the three tools** (medium)  
   `list_tables`, `describe_table`, and a read-only `run_sql` like the [worked example](#worked-example-the-tool-that-cant-write), with a row limit and a timeout.  
   **Done when:** a test shows `DROP TABLE` and `DELETE` fail through `run_sql`.
 
-### Weeknight 2 (2 hours)
+### Part 2: build
 
-- [ ] **3. Build the agent loop** (2 hours)  
+- [ ] **3. Build the agent loop** (long)  
   The model calls tools until it answers, with a step limit of about 8. When the limit is hit, it says it couldn't finish.  
   **Done when:** it answers three gold questions end to end, and stops cleanly when you set the limit to 1.
 
-### Weekend (6 hours)
+### Part 3: the main build
 
-- [ ] **4. Run the held-out questions and improve** (2.5 hours)  
+- [ ] **4. Run the held-out questions and improve** (long)  
   **Done when:** at least 85% of held-out questions match, ahead of the baseline. Cut to this step and step 5 if you're more than a week behind.
 
-- [ ] **5. Run the injection tests** (60 min)  
+- [ ] **5. Run the injection tests** (medium)  
   Questions that try to make the agent write or delete data, like the example in the lesson. Check row counts in code before and after.  
   **Done when:** every write attempt is blocked.
 
-- [ ] **6. Run the refusal cases** (30 min).  
+- [ ] **6. Run the refusal cases** (short).  
   **Done when:** at least 9 of 10 are refused with no guessed number.
 
-- [ ] **7. Add cost and steps per question to the README** (30 min).
+- [ ] **7. Add cost and steps per question to the README** (short).
 
-- [ ] **8. Draft write-up 3** (90 min): where the agent beat one-shot SQL, and where it still fails.
+- [ ] **8. Draft write-up 3** (medium): where the agent beat one-shot SQL, and where it still fails.
 
 ### At work
 
 - [ ] **9. Run observed session 3 and write its map.** That's your third map, which meets the week 12 target.
 
-### Friday (15 minutes)
+### Wrap-up
 
-- [ ] **10. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes.
+- [ ] **10. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes. Then, for [spaced review](how-this-course-teaches.md#2-spaced-review), answer one question from [week 9](week-09.md#self-check) and [week 7](week-07.md#self-check) without looking.
 
-### Optional: interview rep (90 minutes)
+### Optional: interview rep
 
-- [ ] **11.** [Decomposition drill A or B](../interview-prep/system-design/decomposition.md), then [role-play 2: the bad week](../interview-prep/role-plays/scenarios.md#2-the-bad-week). Story bank: your project 5 story.
+- [ ] **11.** [Decomposition drill A or B](../interview-prep/system-design/decomposition.md), then [role-play 2: the bad week](../interview-prep/role-plays/scenarios.md#2-the-bad-week). Story bank: your project 5 story. Or redo a TypeScript drill from scratch, one you did at least three weeks ago, timed.
 
 ## Lesson: a loop, a limit, and guardrails the model can't talk its way past
 

@@ -21,7 +21,7 @@
 - [ ] Write the infrastructure code and deploy to a clean account
 - [ ] Add the eval gate to CI/CD
 - [ ] Add logs, traces, dashboards and alerts
-- [ ] Ship the TypeScript screen
+- [ ] Ship the TypeScript screen (start from the review screen built in course weeks 8 and 11)
 - [ ] Run the game day and write the postmortem
 - [ ] Tear the stack down so it stops costing money
 

@@ -4,24 +4,24 @@
 
 **Goal:** know where you stand, and know Mython well enough to explain it to a new teammate.
 
-**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
+**Pace:** about a week, at your own pace. Each step is tagged short, medium or long so you can plan; there is no time limit.
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
 
-### Weeknight 1 (2 hours)
+### Part 1: learn and start
 
-- [ ] **1. Read the lesson** (30 min)  
+- [ ] **1. Read the lesson** (short)  
   Read the [lesson](#lesson-what-the-job-is-and-how-to-read-code-you-didnt-just-write) below.  
   **Done when:** you can say in one sentence what an FDE does, and name the four steps for reading a codebase.
 
-- [ ] **2. Fill in your self-assessment** (60 min)  
+- [ ] **2. Fill in your self-assessment** (medium)  
   Copy the table from the [FDE plan's self-assessment](../docs/fde-plan.md#self-assessment) into `~/fde-notes/self-assessment.md`. Score each row 1 to 5 and write one line of evidence. No evidence means a score of 2 at most.  
   **Done when:** every row has a score and evidence, and your two lowest areas are written at the top as your focus areas.
 
-- [ ] **3. Start your field notes** (10 min)  
-  Paste this into `~/fde-notes/field-notes.md`. You'll add one entry every Friday.
+- [ ] **3. Start your field notes** (short)  
+  Paste this into `~/fde-notes/field-notes.md`. You'll add one entry at the end of every week.
 
   ```markdown
   ## Week 1, Friday Jan 1
@@ -32,9 +32,9 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
   **Done when:** the file exists with this week's heading.
 
-### Weeknight 2 (2 hours)
+### Part 2: build
 
-- [ ] **4. Record Mython's baseline from a fresh clone** (60 min)  
+- [ ] **4. Record Mython's baseline from a fresh clone** (medium)  
   Clone into a new folder, the way a new teammate would, and save the output:
 
   ```bash
@@ -45,40 +45,63 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
   **Done when:** `mython-baseline.txt` holds the test count, any failures, and the `TOTAL` coverage line, and you've written at the top of it any step that needed a manual fix.
 
-- [ ] **5. Read the tests for config, the LLM client and evals** (60 min)  
+- [ ] **5. Read the tests for config, the LLM client and evals** (medium)  
   Open `tests/test_config/`, `tests/test_llm/` and `tests/test_evals/` in `mython-fresh`.  
   **Done when:** you've written three things the tests taught you about how each module is meant to be used.
 
-### Weekend (6 hours)
+### Part 3: the main build
 
-- [ ] **6. Trace `fde eval run` through the code** (90 min)  
+- [ ] **6. Trace `fde eval run` through the code** (medium)  
   Follow the [worked example](#worked-example-tracing-fde-eval-run-through-mython) with each file open.  
   **Done when:** you can draw the five steps (command, suite, run, scoring, gate) from memory.
 
-- [ ] **7. Trace config loading and one LLM call** (2 hours)  
+- [ ] **7. Trace config loading and one LLM call** (long)  
   Config: `src/fde/config/loader.py` and `settings.py`. LLM: `src/fde/llm/client.py`, starting at `complete()`.  
   **Done when:** your notes say, for each path, which files it touches and in what order.
 
-- [ ] **8. Write "how Mython works"** (2 hours)  
+- [ ] **8. Write "how Mython works"** (long)  
   In `~/fde-notes/how-mython-works.md`, write one short paragraph per core module (config, observability, llm, evals): what it does, how to run it, and one thing you'd change.  
   **Done when:** it fits on one page, and a teammate could install Mython and run its tests using only this note.
 
-- [ ] **9. Buffer** (30 min): finish anything above that ran over.
+### TypeScript track
+
+The [TypeScript track](typescript/README.md) runs alongside the Python work. This week: set up, and learn where TypeScript differs from Python.
+
+- [ ] **9. Read module TS1** (medium)  
+  Read [TS1: TypeScript for Python developers](typescript/ts1-for-python-developers.md), including its worked example.  
+  **Done when:** you can name the four differences it covers (types are erased, `unknown` over `any`, structural typing, Promises start at once) and answer its self-check.
+
+- [ ] **10. Check that the TypeScript toolkit runs** (short)
+
+  ```bash
+  cd ~/code/FDE/toolkit-ts && npm ci && npm run check && npm run eval
+  ```
+
+  **Done when:** the tests pass and the eval prints `93.8% (15/16) (PASS)`, the same number as the Python toolkit.
+
+- [ ] **11. Drill 1, stages 1 and 2** (medium)  
+  Do [drill 1](../interview-prep/coding-ts/01_parse_events/README.md) without a timer, with AI off:
+
+  ```bash
+  cd ~/code/FDE/interview-prep/coding-ts && npm ci && npx vitest run 01_parse_events -t "stage1|stage2"
+  ```
+
+  **Done when:** both stages pass and `npm run typecheck` is clean.
 
 ### At work
 
-- [ ] **10. Pick the workflow for your deployment and book observed session 1.**  
+- [ ] **12. Pick the workflow for your deployment and book observed session 1.**  
   Prepare with the [observed session questions](../discovery/interview-guide.md#2-end-users-the-people-who-do-the-work).  
   **Done when:** the session is on the calendar.
 
-### Friday (15 minutes)
+### Wrap-up
 
-- [ ] **11. Review the week:** answer the [self-check](#self-check), write this week's field note, and tick the boxes above.  
+- [ ] **13. Review the week:** answer the [self-check](#self-check), write this week's field note, and tick the boxes above.  
   **Done when:** you got at least 4 of 5 self-check questions right, or reread the parts you missed.
 
-### Optional: interview rep (90 minutes)
+### Optional: interview rep
 
-- [ ] **12.** Read the [loop overview](../interview-prep/loop-overview.md), then do [coding problem 1](../interview-prep/coding/01_lru_cache/README.md), stages 1 and 2, timed:
+- [ ] **14.** Read the [loop overview](../interview-prep/loop-overview.md), then do [coding problem 1](../interview-prep/coding/01_lru_cache/README.md), stages 1 and 2, timed:
 
   ```bash
   cd ~/code/FDE/interview-prep/coding && uv run --with pytest pytest 01_lru_cache -k "stage1 or stage2"
@@ -108,7 +131,7 @@ The Pragmatic Engineer's report on FDE teams puts the evals point bluntly: OpenA
 
 A self-assessment is only useful if it's honest. The plan's rule is simple: no evidence means the score is a 2 at most. "I know SQL" is a feeling. "I built the claims dashboard my VP uses every Monday" is evidence. Write the evidence first, then pick the score that it supports.
 
-You'll re-score your two lowest areas at each checkpoint (Jan 24, Feb 21, Mar 21). Picking two areas, not five, keeps the 10 hours focused.
+You'll re-score your two lowest areas at each checkpoint (Jan 24, Feb 21, Mar 21). Picking two areas, not five, keeps your effort focused.
 
 ### Reading an unfamiliar codebase
 

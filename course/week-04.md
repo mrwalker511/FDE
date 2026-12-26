@@ -4,64 +4,97 @@
 
 **Goal:** a before-and-after score for the classifier, measured with checks and a judge you've proven agrees with you. This is one of the fullest weeks.
 
-**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
+**Pace:** about a week, at your own pace. Each step is tagged short, medium or long so you can plan; there is no time limit.
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
 
-### Weeknight 1 (2 hours)
+### Part 1: learn and start
 
-- [ ] **1. Read the lesson** (30 min)  
+- [ ] **1. Read the lesson** (short)  
   Read the [lesson](#lesson-binary-checks-judges-you-can-trust-and-numbers-that-hold-up) below.  
   **Done when:** you can compute TPR and TNR from a 2-by-2 table without looking.
 
-- [ ] **2. Add the code checks to Mython's evals** (90 min)  
+- [ ] **2. Add the code checks to Mython's evals** (medium)  
   Add three binary checks, with tests: the output is valid JSON, the label is one of the six allowed values, and the label matches `expected`. Port from the toolkit's `json_valid` and `field_match` [scorers](../toolkit/src/fdekit/evals/scorers.py).  
   **Done when:** `make check` passes in Mython with the new tests.
 
-### Weeknight 2 (2 hours)
+### Part 2: build
 
-- [ ] **3. Add a pass or fail judge** (2 hours)  
+- [ ] **3. Add a pass or fail judge** (long)  
   Port the toolkit's `llm_judge` into Mython and write a judge prompt for one criterion: "the explanation quotes the denial reason from the letter." Define pass and fail, and include one example of each.  
   **Done when:** the judge returns pass or fail on five sample outputs.
 
-### Weekend (6 hours)
+### Part 3: the main build
 
-- [ ] **4. Grade 30 explanations yourself** (60 min)  
+- [ ] **4. Grade 30 explanations yourself** (medium)  
   Mark each pass or fail in `data/judge_labels.jsonl`. Include at least 10 failures. Use 10 to tune the judge prompt and keep 20 aside.  
   **Done when:** 30 labels saved, 20 of them untouched.
 
-- [ ] **5. Measure the judge** (60 min)  
+- [ ] **5. Measure the judge** (medium)  
   Port the toolkit's `judge_alignment` into Mython and run it on the 20 labels you kept aside.  
   **Done when:** TPR and TNR are both at least 90%. If not, read the misses, tighten the prompt using the 10 tuning labels, and measure again.
 
-- [ ] **6. Record the baseline** (30 min)  
+- [ ] **6. Record the baseline** (short)  
   Run all checks and the judge on the 30 test letters once.  
   **Done when:** the baseline scores are in the project README.
 
-- [ ] **7. Improve the prompt** (2 hours)  
+- [ ] **7. Improve the prompt** (long)  
   Change one thing at a time and rerun the dev set. Keep a change only if the score goes up. Stop after several changes in a row don't help.  
   **Done when:** your last few changes stopped helping.
 
-- [ ] **8. Final score, one command, release** (30 min)  
+- [ ] **8. Final score, one command, release** (short)  
   Score the test set once, make one command (such as `make eval`) rebuild every number, and tag a Mython release.  
   **Done when:** the README shows baseline and final scores, the confusion matrix and cost per 100 letters, all rebuilt by one command.
 
-- [ ] **9. Draft write-up 1** (60 min): how you'd prove a classifier is ready for a billing team. Move this to next week if you're over time.
+- [ ] **9. Draft write-up 1** (medium): how you'd prove a classifier is ready for a billing team.
+
+### TypeScript track
+
+This week's module checks data at the boundary and runs project 2's eval in TypeScript, so you can show both harnesses give the same answer.
+
+- [ ] **10. Read module TS3 and run its worked example** (medium)  
+  Read [TS3: data at the boundary, and the eval gate](typescript/ts3-boundary-and-evals.md), then replay the Python toolkit's trace in TypeScript as its worked example shows.  
+  **Done when:** both harnesses print `93.8% (15/16)` and list the same failing case.
+
+- [ ] **11. Add a TypeScript folder to project 2** (short)
+
+  ```bash
+  ~/code/FDE/toolkit-ts/scripts/new-ts-project.sh ~/code/denials_eval/ts
+  cd ~/code/denials_eval/ts && npm ci && npm run check
+  ```
+
+  **Done when:** `npm run check` passes in the new folder.
+
+- [ ] **12. Port your label check** (medium)  
+  In `ts/src/evals/scorers.ts`, add `labelAllowed`: the output's `label` field is one of the six allowed values. Register it in `getScorer` as `label_allowed`, and add tests for an allowed label, a made-up one and output that isn't JSON. `json_valid` and `field_match` are already there.  
+  **Done when:** `npm run check` passes with the new tests.
+
+- [ ] **13. Prove the two evals agree** (medium)  
+  Save your step 8 test-set run as JSONL with `case_id` and `output` on each line (the format the toolkit's traces use), then rescore it in TypeScript with the same three checks:
+
+  ```bash
+  cd ~/code/denials_eval/ts
+  node src/evals/cli.ts --dataset ../data/cases.jsonl --split test --replay ../runs/<your trace>.jsonl \
+    --scorer json_valid --scorer label_allowed --scorer field_match:label
+  ```
+
+  Use your own paths for the dataset and the trace.  
+  **Done when:** every case passes or fails the same way in both reports, and the README says so. If one differs, find the scorer bug and add that case to its tests.
 
 ### At work
 
-- [ ] **10. Get the prototype in front of users and start its eval set.** Read outputs before writing checks, as you did this week.
+- [ ] **14. Get the prototype in front of users and start its eval set.** Read outputs before writing checks, as you did this week.
 
-### Friday and Sunday (30 minutes)
+### Wrap-up and checkpoint
 
-- [ ] **11. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes.
-- [ ] **12. Checkpoint, Sunday Jan 24:** re-score your two focus areas in `~/fde-notes/self-assessment.md` with evidence.
+- [ ] **15. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes. Then, for [spaced review](how-this-course-teaches.md#2-spaced-review), answer one question from [week 3](week-03.md#self-check) and [week 1](week-01.md#self-check) without looking.
+- [ ] **16. Checkpoint, Sunday Jan 24:** re-score your two focus areas in `~/fde-notes/self-assessment.md` with evidence.
 
-### Optional: interview rep (90 minutes)
+### Optional: interview rep
 
-- [ ] **13.** [Coding problem 5](../interview-prep/coding/05_debug_tally/README.md) (30 min), then [design drill 3: evals for clinical summaries](../interview-prep/system-design/03-evals-clinical-summaries.md), cold. Story bank: your project 2 story.
+- [ ] **17.** [Coding problem 5](../interview-prep/coding/05_debug_tally/README.md), then [design drill 3: evals for clinical summaries](../interview-prep/system-design/03-evals-clinical-summaries.md), cold. Story bank: your project 2 story.
 
 ## Lesson: binary checks, judges you can trust, and numbers that hold up
 

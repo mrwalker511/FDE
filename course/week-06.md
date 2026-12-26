@@ -4,19 +4,19 @@
 
 **Goal:** a signed-off definition of "right" for patient summaries, and the data and SQL ground truth to measure against.
 
-**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
+**Pace:** about a week, at your own pace. Each step is tagged short, medium or long so you can plan; there is no time limit.
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
 
-### Weeknight 1 (2 hours)
+### Part 1: learn and start
 
-- [ ] **1. Read the lesson** (30 min)  
+- [ ] **1. Read the lesson** (short)  
   Read the [lesson](#lesson-fhir-in-one-hour-and-why-ground-truth-is-a-scoping-decision) below.  
   **Done when:** you can name the five FHIR resources this project uses and what each holds.
 
-- [ ] **2. Write the scoping doc** (90 min)  
+- [ ] **2. Write the scoping doc** (medium)  
   Create the project and copy the template:
 
   ```bash
@@ -27,9 +27,9 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   Fill it in as if for the clinic.  
   **Done when:** it defines "active" for medications and problems and "recent" for labs, in one sentence each.
 
-### Weeknight 2 (2 hours)
+### Part 2: build
 
-- [ ] **3. Generate 300 patients and start Postgres** (2 hours)  
+- [ ] **3. Generate 300 patients and start Postgres** (long)  
   Synthea needs Java. Download `synthea-with-dependencies.jar` from the [Synthea wiki](https://github.com/synthetichealth/synthea/wiki), then:
 
   ```bash
@@ -39,34 +39,32 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
   **Done when:** `output/fhir/` has a bundle per patient and `docker ps` shows the database running.
 
-### Weekend (6 hours)
+### Part 3: the main build
 
-- [ ] **4. Load the five resources into Postgres** (3 hours)  
+- [ ] **4. Load the five resources into Postgres** (long)  
   One table each for Patient, Condition, MedicationRequest, Observation and Encounter, keeping each resource's `id`. Mython's `fde.pipeline` gives you retries and caching.  
   **Done when:** row counts look sane and every row keeps its resource ID.
 
-- [ ] **5. Write the ground truth SQL** (90 min)  
+- [ ] **5. Write the ground truth SQL** (medium)  
   Turn your scoping definitions into queries, like the [worked example](#worked-example-from-definition-to-sql). Pick 100 patients as the held-out set and save their ground truth to a file.  
   **Done when:** the file lists each held-out patient's active medications and problems with source IDs.
 
-- [ ] **6. Spot-check five patients by hand** (60 min)  
+- [ ] **6. Spot-check five patients by hand** (medium)  
   Read five bundles and compare with the ground truth file.  
   **Done when:** all five match, or you've fixed the query or the definition.
 
-- [ ] **7. Buffer** (30 min).
-
 ### At work
 
-- [ ] **8. Run observed session 2 and write its map.** Compare it with map 1.  
+- [ ] **7. Run observed session 2 and write its map.** Compare it with map 1.  
   **Done when:** map 2 is written, with one thing you got wrong in map 1.
 
-### Friday (15 minutes)
+### Wrap-up
 
-- [ ] **9. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes.
+- [ ] **8. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes. Then, for [spaced review](how-this-course-teaches.md#2-spaced-review), answer one question from [week 5](week-05.md#self-check) and [week 3](week-03.md#self-check) without looking.
 
-### Optional: interview rep (90 minutes)
+### Optional: interview rep
 
-- [ ] **10.** [Design drill 1: payer policy retrieval](../interview-prep/system-design/01-payer-policy-rag.md). Story bank: your C-level leader story.
+- [ ] **9.** [Design drill 1: payer policy retrieval](../interview-prep/system-design/01-payer-policy-rag.md). Story bank: your C-level leader story. Or, for TypeScript, [drill 2: the cache](../interview-prep/coding-ts/02_cache/README.md).
 
 ## Lesson: FHIR in one hour, and why ground truth is a scoping decision
 

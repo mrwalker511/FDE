@@ -4,19 +4,19 @@
 
 **Goal:** the patient summaries running in a managed cloud service, with an eval gate that blocks a worse prompt. This is one of the fullest weeks.
 
-**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
+**Pace:** about a week, at your own pace. Each step is tagged short, medium or long so you can plan; there is no time limit.
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
 
-### Weeknight 1 (2 hours)
+### Part 1: learn and start
 
-- [ ] **1. Read the lesson** (30 min)  
+- [ ] **1. Read the lesson** (short)  
   Read the [lesson](#lesson-what-in-production-means-for-an-llm-system) below.  
   **Done when:** you can answer the four questions every deploy has to answer.
 
-- [ ] **2. Build the image and run it locally** (90 min)  
+- [ ] **2. Build the image and run it locally** (medium)  
   Copy the toolkit's [Dockerfile](../toolkit/deploy/Dockerfile) into `~/code/patient_summaries/deploy/`, change the start command to your app, then:
 
   ```bash
@@ -27,15 +27,15 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
   **Done when:** one summary request works against the container.
 
-### Weeknight 2 (2 hours)
+### Part 2: build
 
-- [ ] **3. Add the eval gate** (2 hours)  
+- [ ] **3. Add the eval gate** (long)  
   Copy the `eval-gate` job from the toolkit's [workflow](../.github/workflows/toolkit.yml) and point it at your eval command. Set the threshold a little below your held-out score. If GitHub Actions doesn't run on your account, run the same command before every merge and say so in the README.  
   **Done when:** the gate passes on your current code.
 
-### Weekend (6 hours)
+### Part 3: the main build
 
-- [ ] **4. Deploy** (3 hours)  
+- [ ] **4. Deploy** (long)  
   One managed container service, managed Postgres, and the API key in a secrets manager. On Google Cloud, start from the toolkit's [deploy script](../toolkit/deploy/deploy-cloud-run.sh) and run it with `--dry-run` first:
 
   ```bash
@@ -44,29 +44,43 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
   **Done when:** the deployed service returns a summary, and the key is nowhere in the image or repo.
 
-- [ ] **5. Prove the gate works** (60 min)  
+- [ ] **5. Prove the gate works** (medium)  
   On a branch, delete the instruction to cite sources, open a pull request (or run the gate by hand), and screenshot the failure.  
   **Done when:** the screenshot is in the README and the branch is closed unmerged.
 
-- [ ] **6. Record a demo and note the cost** (60 min).
+- [ ] **6. Record a demo and note the cost** (medium).
 
-- [ ] **7. Tear it all down** (30 min)  
+- [ ] **7. Tear it all down** (short)  
   Delete the service, the database and anything else billing by the hour, for example `gcloud run services delete summaries --region us-central1`.  
   **Done when:** your cloud console shows nothing running for this project.
 
-- [ ] **8. Buffer** (30 min).
+### TypeScript track
+
+This week's module ships the review screen next to the summaries service.
+
+- [ ] **8. Read module TS6 and run its worked example** (medium)  
+  Read [TS6: shipping TypeScript](typescript/ts6-shipping-typescript.md), and time `docker stop` on the toolkit's image with and without the `SIGTERM` handler, as its worked example shows.  
+  **Done when:** you've seen the stop take under a second with the handler and about ten seconds without it.
+
+- [ ] **9. Containerize the review screen** (medium)  
+  Copy [`toolkit-ts/deploy/Dockerfile`](../toolkit-ts/deploy/Dockerfile) into `review/deploy/`, copy `web/dist` into the image, and point `CMD` at the compiled server. Handle `SIGTERM` in the server.  
+  **Done when:** the container serves the page on your machine, runs as `node`, and `docker stop` returns at once with exit code 0.
+
+- [ ] **10. Deploy it, private** (medium)  
+  Copy the toolkit-ts [deploy script](../toolkit-ts/deploy/deploy-cloud-run.sh) into `review/deploy/` and run it with `SERVICE=summaries-review`, `--dry-run` first. It deploys with `--no-allow-unauthenticated`. Open it through `gcloud run services proxy summaries-review --region us-central1`, which signs requests as you.  
+  **Done when:** the page works through the proxy, a plain `curl` to the service URL gets a 403, and step 7's teardown includes this service.
 
 ### At work
 
-- [ ] **9. Record the deployment's final eval score** on the same eval set version as the week 5 baseline.
+- [ ] **11. Record the deployment's final eval score** on the same eval set version as the week 5 baseline.
 
-### Friday (15 minutes)
+### Wrap-up
 
-- [ ] **10. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes.
+- [ ] **12. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes. Then, for [spaced review](how-this-course-teaches.md#2-spaced-review), answer one question from [week 10](week-10.md#self-check) and [week 8](week-08.md#self-check) without looking.
 
-### Optional: interview rep (90 minutes)
+### Optional: interview rep
 
-- [ ] **11.** [Role-play 5: the CFO readout](../interview-prep/role-plays/scenarios.md#5-the-cfo-readout), as practice for next week's readout. Story bank: your deploy story, and a failure story from your field notes.
+- [ ] **13.** [Role-play 5: the CFO readout](../interview-prep/role-plays/scenarios.md#5-the-cfo-readout), as practice for next week's readout. Story bank: your deploy story, and a failure story from your field notes.
 
 ## Lesson: what "in production" means for an LLM system
 

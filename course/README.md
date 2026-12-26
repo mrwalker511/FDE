@@ -1,46 +1,50 @@
 # Course home
 
-*[Repo home](../README.md) · [Setup details](00-before-you-start.md) · [Glossary](glossary.md) · [Syllabus](../docs/3-month-plan.md)*
+*[Repo home](../README.md) · [Setup details](00-before-you-start.md) · [TypeScript track](typescript/README.md) · [How this course teaches](how-this-course-teaches.md) · [Glossary](glossary.md) · [Syllabus](../docs/3-month-plan.md)*
 
-Twelve weekly pages, from Dec 28, 2026 to Mar 21, 2027. Each one opens with numbered steps: do them in order, and tick each box when its **Done when** line is true.
+Twelve weekly pages, planned from Dec 28, 2026 to Mar 21, 2027. Each one opens with numbered steps: do them in order, and tick each box when its **Done when** line is true. The dates are a plan, not a limit: there are no time caps, and a week takes as long as it needs.
 
 ## How to use this course
 
-1. Finish the [setup steps](../README.md#start-here-about-1-hour) once, before Dec 28.
-2. Each Monday, open that week's page from the table below.
-3. Do its steps in order. Step 1 is always the lesson; the last regular step is always the Friday review.
+1. Finish the [setup steps](../README.md#start-here) once, before Dec 28.
+2. Open the week's page from the table below.
+3. Do its steps in order. Step 1 is always the lesson; most weeks have a **TypeScript track** block after the main build; the last regular step is always the wrap-up.
 4. Click **Next** at the bottom when the week is done.
 
 ## The 12 weeks
 
-| Week | Starts | Page | Project | Interview rep (optional) |
-|---|---|---|---|---|
-| 1 | Dec 28 | [Baseline and a tour of Mython](week-01.md) | [1. Mython](../projects/01-mython-v0.1/README.md) | Coding 1, stages 1 and 2 |
-| 2 | Jan 4 | [Make Mython installable by someone else](week-02.md) | [1. Mython](../projects/01-mython-v0.1/README.md) | Coding 1, all stages |
-| 3 | Jan 11 | [Error analysis before metrics](week-03.md) | [2. Mython evals](../projects/02-mython-evals/README.md) | Coding 2 |
-| 4 | Jan 18 | [Checks, judges and proof](week-04.md) | [2. Mython evals](../projects/02-mython-evals/README.md) | Coding 5, design drill 3 |
-| 5 | Jan 25 | [Tools, agents and MCP](week-05.md) | [3. Provider lookup MCP server](../projects/03-provider-lookup-mcp-server/README.md) | Coding 3 |
-| 6 | Feb 1 | [Clinical data and scoping](week-06.md) | [4. Patient summaries](../projects/04-fhir-patient-summaries/README.md) | Design drill 1 |
-| 7 | Feb 8 | [Grounded generation and ground truth](week-07.md) | [4. Patient summaries](../projects/04-fhir-patient-summaries/README.md) | Coding 4, role-play 4 |
-| 8 | Feb 15 | [Trust, access control and the readout](week-08.md) | [4. Patient summaries](../projects/04-fhir-patient-summaries/README.md) | Design drill 4, role-play 3 |
-| 9 | Feb 22 | [Text-to-SQL and a fair baseline](week-09.md) | [5. Claims agent](../projects/05-claims-analytics-agent/README.md) | Coding 6, design drill 2 |
-| 10 | Mar 1 | [Agent loops and guardrails](week-10.md) | [5. Claims agent](../projects/05-claims-analytics-agent/README.md) | Decomposition drill, role-play 2 |
-| 11 | Mar 8 | [Shipping with an eval gate](week-11.md) | [6. Production deploy, one-week version](../projects/06-patient-summaries-production/README.md) | Role-play 5 |
-| 12 | Mar 15 | [Publish and prove it](week-12.md) | All four repos and three write-ups | The mock loop |
+| Week | Starts | Page | Project | TypeScript track | Interview rep (optional) |
+|---|---|---|---|---|---|
+| 1 | Dec 28 | [Baseline and a tour of Mython](week-01.md) | [1. Mython](../projects/01-mython-v0.1/README.md) | [TS1](typescript/ts1-for-python-developers.md), drill 1 | Coding 1, stages 1 and 2 |
+| 2 | Jan 4 | [Make Mython installable by someone else](week-02.md) | [1. Mython](../projects/01-mython-v0.1/README.md) | [TS2](typescript/ts2-typed-claude-client.md): `completeJson` | Coding 1, all stages |
+| 3 | Jan 11 | [Error analysis before metrics](week-03.md) | [2. Mython evals](../projects/02-mython-evals/README.md) | Drill 1, stages 3 and 4 (rep) | Coding 2 |
+| 4 | Jan 18 | [Checks, judges and proof](week-04.md) | [2. Mython evals](../projects/02-mython-evals/README.md) | [TS3](typescript/ts3-boundary-and-evals.md): project 2's eval in TypeScript | Coding 5, design drill 3 |
+| 5 | Jan 25 | [Tools, agents and MCP](week-05.md) | [3. Provider lookup MCP server](../projects/03-provider-lookup-mcp-server/README.md) | [TS4](typescript/ts4-mcp-server.md): `get_provider` in TypeScript | Coding 3 |
+| 6 | Feb 1 | [Clinical data and scoping](week-06.md) | [4. Patient summaries](../projects/04-fhir-patient-summaries/README.md) | Drill 2 (rep) | Design drill 1 |
+| 7 | Feb 8 | [Grounded generation and ground truth](week-07.md) | [4. Patient summaries](../projects/04-fhir-patient-summaries/README.md) | Drill 3 (rep) | Coding 4, role-play 4 |
+| 8 | Feb 15 | [Trust, access control and the readout](week-08.md) | [4. Patient summaries](../projects/04-fhir-patient-summaries/README.md) | [TS5](typescript/ts5-customer-front-end.md): the review screen | Design drill 4, role-play 3 |
+| 9 | Feb 22 | [Text-to-SQL and a fair baseline](week-09.md) | [5. Claims agent](../projects/05-claims-analytics-agent/README.md) | Drill 4 (rep) | Coding 6, design drill 2 |
+| 10 | Mar 1 | [Agent loops and guardrails](week-10.md) | [5. Claims agent](../projects/05-claims-analytics-agent/README.md) | Redo a drill (rep) | Decomposition drill, role-play 2 |
+| 11 | Mar 8 | [Shipping with an eval gate](week-11.md) | [6. Production deploy, one-week version](../projects/06-patient-summaries-production/README.md) | [TS6](typescript/ts6-shipping-typescript.md): ship the review screen | Role-play 5 |
+| 12 | Mar 15 | [Publish and prove it](week-12.md) | All four repos and three write-ups | TypeScript sections in the READMEs | The mock loop |
 
 **Checkpoints:** on Sun, Jan 24; Sun, Feb 21; and Sun, Mar 21, re-score your two focus areas in the [self-assessment](../docs/fde-plan.md#self-assessment). Weeks 4, 8 and 12 include this as a step.
 
 ## How each week runs
 
-| Block | Time | What goes in it |
+| Part | Effort | What goes in it |
 |---|---|---|
-| Weeknight 1 | 2 hours | The lesson (about 30 minutes), then the first small task |
-| Weeknight 2 | 2 hours | Tests, a module, labeling or reading outputs |
-| Weekend | 6 hours | The week's hardest milestone, such as a baseline or a deploy |
-| Friday | 15 minutes | Self-check, field note, tick the boxes |
-| Interview rep | 90 minutes, optional | The week's exercise from the [interview prep schedule](../interview-prep/schedule.md) |
+| Part 1: learn and start | Short to medium | The lesson, then the first small task |
+| Part 2: build | Medium to long | Tests, a module, labeling or reading outputs |
+| Part 3: the main build | Long | The week's hardest milestone, such as a baseline or a deploy |
+| TypeScript track | Short to long | The week's TypeScript module and its build, in weeks 1, 2, 4, 5, 8, 11 and 12 |
+| At work | Varies | One step on your real deployment |
+| Wrap-up | Short | Self-check, a spaced-review question, field note, tick the boxes |
+| Interview rep | Optional | The week's exercise from the [interview prep schedule](../interview-prep/schedule.md) |
 
-**Slip rule:** when a week runs over, drop polish first, then shrink the eval set, but never skip the eval or the readout. If you fall more than a week behind, cut the claims agent to its baseline and agent loop, and protect weeks 11 and 12.
+Short, medium and long are rough guides to plan by, not limits. Why the wrap-up asks questions from earlier weeks, and why lessons lead with worked examples, is on [how this course teaches](how-this-course-teaches.md).
+
+**If you fall behind the dates:** drop polish first, then shrink the eval set, but never skip the eval or the readout. If you're more than a week behind, cut the claims agent to its baseline and agent loop, and protect weeks 11 and 12. The TypeScript track can move a week later without breaking anything, since each module only needs the Python work from its own week.
 
 <details>
 <summary><strong>How the course grades itself, and what comes after week 12</strong></summary>

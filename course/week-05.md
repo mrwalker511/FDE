@@ -4,25 +4,25 @@
 
 **Goal:** an MCP server that lets Claude look up providers by name, place or NPI, with 18 of 20 eval questions passing.
 
-**Time:** about 10 hours (two 2-hour weeknights and one 6-hour weekend block), plus an optional 90-minute interview rep.
+**Pace:** about a week, at your own pace. Each step is tagged short, medium or long so you can plan; there is no time limit.
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here-about-1-hour): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
 
-### Weeknight 1 (2 hours)
+### Part 1: learn and start
 
-- [ ] **1. Read the lesson and Building effective agents** (75 min)  
-  Read the [lesson](#lesson-when-to-use-an-agent-and-how-to-give-it-good-tools) below (30 min), then [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) (45 min).  
+- [ ] **1. Read the lesson and Building effective agents** (medium)  
+  Read the [lesson](#lesson-when-to-use-an-agent-and-how-to-give-it-good-tools) below, then [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents).  
   **Done when:** you can say when to use a workflow instead of an agent.
 
-- [ ] **2. Run the tutorial server in Claude Desktop** (45 min)  
+- [ ] **2. Run the tutorial server in Claude Desktop** (medium)  
   Follow the official [Build an MCP server](https://modelcontextprotocol.io/docs/develop/build-server) tutorial.  
   **Done when:** Claude Desktop lists the tutorial's tools and calls one.
 
-### Weeknight 2 (2 hours)
+### Part 2: build
 
-- [ ] **3. Create the project from the toolkit** (15 min)
+- [ ] **3. Create the project from the toolkit** (short)
 
   ```bash
   cd ~/code/FDE/toolkit && scripts/new-engagement.sh ~/code/provider-lookup "Referral clinic"
@@ -31,7 +31,7 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
   **Done when:** `make check` passes. The copy already has the MCP server skeleton and a working `validate_npi`.
 
-- [ ] **4. Record real API responses for tests** (45 min)  
+- [ ] **4. Record real API responses for tests** (medium)  
   Save a few responses from the public NPPES API as test fixtures, so tests never call the live registry:
 
   ```bash
@@ -41,38 +41,63 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
   **Done when:** you have at least four fixtures: a name search, a single NPI, an empty result and an error.
 
-- [ ] **5. Ship `get_provider`** (60 min)  
+- [ ] **5. Ship `get_provider`** (medium)  
   Look up one provider by NPI, with a timeout and a readable error. Test it against the fixtures.  
   **Done when:** tests pass without network access.
 
-### Weekend (6 hours)
+### Part 3: the main build
 
-- [ ] **6. Ship `search_providers`** (2 hours)  
+- [ ] **6. Ship `search_providers`** (long)  
   Typed arguments (last name, first name, city, two-letter state, specialty, limit) and a description written for the model, as in [worked example 1](#worked-example-1-rewriting-a-tool-description).  
   **Done when:** tests pass, and the tool works from Claude Desktop.
 
-- [ ] **7. Write 20 eval questions** (60 min)  
+- [ ] **7. Write 20 eval questions** (medium)  
   Each with the expected tool, its key arguments and the expected answer.  
   **Done when:** 20 questions are saved, including a few with no match and one with a mistyped NPI.
 
-- [ ] **8. Baseline, then rewrite descriptions** (2 hours)  
+- [ ] **8. Baseline, then rewrite descriptions** (long)  
   Run the eval, then improve tool descriptions one change at a time.  
   **Done when:** at least 18 of 20 pass on both the tool call and the answer.
 
-- [ ] **9. Record a two-minute demo** (60 min) and link it from the README.  
+- [ ] **9. Record a two-minute demo** (medium) and link it from the README.  
   **Done when:** the README has the demo, the eval score and the one-block Claude Desktop config.
+
+### TypeScript track
+
+This week's module builds the same MCP tool in TypeScript, with the official SDK.
+
+- [ ] **10. Read module TS4** (medium)  
+  Read [TS4: an MCP server in TypeScript](typescript/ts4-mcp-server.md) with [`toolkit-ts/src/mcp/`](../toolkit-ts/src/mcp/) and [`tests/mcp.test.ts`](../toolkit-ts/tests/mcp.test.ts) open.  
+  **Done when:** you can say why the HTTP handler builds a fresh server per request, and how a tool should report a registry error.
+
+- [ ] **11. Add a TypeScript folder to the project** (short)
+
+  ```bash
+  ~/code/FDE/toolkit-ts/scripts/new-ts-project.sh ~/code/provider-lookup/ts
+  cd ~/code/provider-lookup/ts && npm ci && npm run check
+  ```
+
+  **Done when:** `npm run check` passes.
+
+- [ ] **12. Port `get_provider`** (long)  
+  Write `src/mcp/nppes.ts` from the module's worked example, with a timeout, a zod schema for the response and an injectable `fetch`. Register `get_provider` in `src/mcp/server.ts`, returning a registry error as a result with `isError: true`. Test it against the fixtures you saved in step 4 (`../tests/fixtures/`), with no network.  
+  **Done when:** tests pass offline for a single NPI, an empty result and an error fixture, and `npm run check` is clean.
+
+- [ ] **13. Run it two ways** (short)  
+  Add the TypeScript server to Claude Desktop with `"command": "node"` and the full path to `src/mcp/main.ts`, and ask it for a provider by NPI. Then run `npm run mcp:http` in one terminal and `scripts/smoke-mcp.sh` in another.  
+  **Done when:** Claude Desktop calls the TypeScript `get_provider`, and the smoke test passes.
 
 ### At work
 
-- [ ] **10. Record the deployment's eval baseline,** with the date and the eval set version next to the number.
+- [ ] **14. Record the deployment's eval baseline,** with the date and the eval set version next to the number.
 
-### Friday (15 minutes)
+### Wrap-up
 
-- [ ] **11. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes.
+- [ ] **15. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes. Then, for [spaced review](how-this-course-teaches.md#2-spaced-review), answer one question from [week 4](week-04.md#self-check) and [week 2](week-02.md#self-check) without looking.
 
-### Optional: interview rep (90 minutes)
+### Optional: interview rep
 
-- [ ] **12.** [Coding problem 3: the HL7 timeline](../interview-prep/coding/03_hl7_timeline/README.md), as a learning round with a friend answering questions if you can. Story bank: your MCP server story.
+- [ ] **16.** [Coding problem 3: the HL7 timeline](../interview-prep/coding/03_hl7_timeline/README.md), as a learning round with a friend answering questions if you can. Story bank: your MCP server story.
 
 ## Lesson: when to use an agent, and how to give it good tools
 

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+web/dist/
+traces/
+eval-report.md
+.env
+coverage/

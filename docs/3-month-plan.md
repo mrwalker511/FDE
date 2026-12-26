@@ -4,19 +4,20 @@
 
 *[Course home](../course/README.md) · [Week 1](../course/week-01.md) · [The FDE plan](fde-plan.md)*
 
-Twelve weeks, about 10 hours a week outside work: six of the seven projects in trimmed form, one eval-backed deployment at work, and four public repos by Mar 21, 2027.
+Twelve weeks at your own pace outside work: six of the seven projects in trimmed form, a TypeScript track alongside them, one eval-backed deployment at work, and four public repos, planned for Mar 21, 2027.
 
 ## How this plan works
 
 This syllabus condenses [the FDE plan](fde-plan.md) and the seven [practice projects](../projects/README.md) into one schedule you can finish alongside your job. Each week's lesson, worked example, checklist and self-check live on its [lesson page](../course/README.md); this page holds the dates, the outcomes, and what was trimmed. The originals stay as the long-term reference for everything after week 12.
 
 - **Dates:** week 1 starts Monday, Dec 28, 2026 and week 12 ends Sunday, Mar 21, 2027. That lines up with the plan's 90-day goal of Mar 24.
-- **Time budget:** about 10 hours a week, as two weeknight sessions of 2 hours and one 6-hour weekend block. Weeks 4, 8 and 11 are the fullest, so expect the slip rule to come into play there. The [interview prep](../interview-prep/schedule.md) adds about 90 minutes a week on top.
-- **Start from what exists:** Mython already has config, logging, an LLM client and an evals module (cases, a runner, code scorers, an LLM judge and a CLI gate). The [toolkit](../toolkit/README.md) has the eval pieces Mython lacks: JSONL datasets with splits, a pass or fail judge, judge alignment and run traces. Port those into Mython instead of writing them again, and spend the saved hours on labeling and reading outputs.
+- **Pace, not a time budget:** there are no hour caps. Each step is tagged short, medium or long so you can plan, and the dates are a plan you can move. Weeks 4, 5, 8 and 11 have the most steps. The [interview prep](../interview-prep/schedule.md) adds one optional exercise a week.
+- **TypeScript alongside Python:** six [TypeScript modules](../course/typescript/README.md) sit inside weeks 1, 2, 4, 5, 8 and 11, each pairing with that week's Python work: a typed Claude client, project 2's eval in TypeScript, project 3's tool in TypeScript, and a review screen for project 4 that ships in week 11. [Four TypeScript drills](../interview-prep/coding-ts/README.md) fill the weeks between.
+- **Start from what exists:** Mython already has config, logging, an LLM client and an evals module (cases, a runner, code scorers, an LLM judge and a CLI gate). The [toolkit](../toolkit/README.md) has the eval pieces Mython lacks: JSONL datasets with splits, a pass or fail judge, judge alignment and run traces. Port those into Mython instead of writing them again, and spend the saved effort on labeling and reading outputs.
 - **Two tracks:** the side projects run on your own time. The deployment at Intermedia runs in work hours and is listed under each week as the at-work line.
 - **The eval step is never cut.** Every project still ends with a baseline, a final score and a README table, because evals are the plan's definition of done.
 - **Data stays synthetic or public.** No Intermedia or customer data, code or prompts in these repos.
-- **Slip rule:** when a week runs over, drop polish first, then shrink the eval set, but never skip the eval or the readout. If you fall more than a week behind, cut the claims agent to its baseline and agent loop, and protect weeks 11 and 12.
+- **Slip rule:** if you fall behind the dates, drop polish first, then shrink the eval set, but never skip the eval or the readout. If you fall more than a week behind, cut the claims agent to its baseline and agent loop, and protect weeks 11 and 12.
 
 ## Where you are at week 12
 
@@ -24,9 +25,9 @@ By Mar 21, 2027 you have four repos with eval tables, three write-ups and one me
 
 | Public work | What proves it |
 |---|---|
-| Mython, released and with its evals proven | Tagged release, `make check` green from a fresh clone, a teammate can install it, denial-letter results table |
-| Provider lookup MCP server | Demo recording, 18 of 20 eval questions passing |
-| Pre-visit patient summaries over FHIR | Deployed once with an eval gate in CI, architecture diagram, +15 point eval gain, audit log tests |
+| Mython, released and with its evals proven | Tagged release, `make check` green from a fresh clone, a teammate can install it, denial-letter results table, and a TypeScript eval that agrees with it case by case |
+| Provider lookup MCP server | Demo recording, 18 of 20 eval questions passing, and `get_provider` ported to TypeScript with fixture tests |
+| Pre-visit patient summaries over FHIR | Deployed once with an eval gate in CI, architecture diagram, +15 point eval gain, audit log tests, and a TypeScript review screen deployed privately beside it |
 | Claims analytics agent | Beats a one-shot SQL baseline, blocks every write, refuses 9 of 10 out-of-scope questions |
 | Three write-ups | Proving a classifier is ready; grading clinical summaries against the record; where an agent beat one-shot SQL |
 | One deployment at work | Scoping doc, eval baseline and final score, exec readout |
@@ -45,6 +46,7 @@ You also finish with three discovery maps, twelve field notes entries, a re-scor
 | Mython modules reused in your projects | 4 |
 | Write-ups ready to publish | 3 |
 | Self-assessment areas rated 4 or higher | Baseline +1 |
+| TypeScript pieces shipped in your projects | 3 (the eval port, the MCP tool, the review screen) |
 
 ## What was cut, trimmed or moved
 
@@ -57,17 +59,17 @@ Five projects stay in a smaller form, the production project shrinks to one week
 | [3. Provider lookup MCP server](../projects/03-provider-lookup-mcp-server/README.md) | Kept. 20 eval questions instead of 30, no HTTP or uvx packaging | MCP servers are core work in Anthropic's post, and this size fits one week |
 | [4. FHIR patient summaries](../projects/04-fhir-patient-summaries/README.md) | Kept. 300 patients instead of 1,000, 100 held out instead of 200, judge checked on 20, no stretch goals | Your healthcare showpiece and clearest edge, so it gets the most time |
 | [5. Claims analytics agent](../projects/05-claims-analytics-agent/README.md) | Kept. 30 gold questions instead of 60, no MCP wrapper or charts | It is the only true tool-using agent before the capstone |
-| [6. Production deploy](../projects/06-patient-summaries-production/README.md) | Cut to one week: Docker, one managed cloud service, and the eval gate in CI | Infrastructure as code, dashboards, alerts, the TypeScript screen and the game day need six weeks or more on their own |
+| [6. Production deploy](../projects/06-patient-summaries-production/README.md) | Cut to one week: Docker, one managed cloud service, and the eval gate in CI | Infrastructure as code, dashboards, alerts and the game day need six weeks or more on their own. The TypeScript review screen is built in week 8 and deployed in week 11 instead |
 | [7. Appeal assistant capstone](../projects/07-denied-claim-appeal-assistant/README.md) | Moved to months 4 to 6 | It assembles projects 2 to 6 and runs a full engagement, which can't be done well in what's left |
 
 **From the plan itself**
 
 - **Kept:** the self-assessment, three observed discovery sessions and their maps, the Mom Test rules, the weekly field notes, one deployment at work with a scoping doc, evals and a readout, and the core reading.
-- **Moved past week 12:** the second and third deployments, the TypeScript UI, one cloud end to end, the product feedback memo, the playbook, mentoring, the meetup talk, the rest of the 6 to 10 write-ups, and getting a teammate using your Mython modules in their own work. These are leverage and visibility goals, and they land better once the first record exists.
+- **Moved past week 12:** the second and third deployments, one cloud end to end, the product feedback memo, the playbook, mentoring, the meetup talk, the rest of the 6 to 10 write-ups, and getting a teammate using your Mython modules in their own work. These are leverage and visibility goals, and they land better once the first record exists.
 
 ## Week by week
 
-Each week has three or four side-project tasks sized for about 10 hours, plus one line for the deployment at work. The checklists are on the lesson pages linked below; tick the boxes there.
+Each week has three or four side-project tasks, a TypeScript module in six of them, and one line for the deployment at work. The checklists are on the lesson pages linked below; tick the boxes there.
 
 ```mermaid
 gantt
@@ -102,23 +104,23 @@ gantt
 
 ### Week 1, Dec 28: baseline and a tour of Mython
 
-Self-assessment with evidence, Mython's baseline from a fresh clone, a "how Mython works" note, and the first field note. At work: pick the workflow and book observed session 1. Lesson and checklist: [week 1](../course/week-01.md).
+Self-assessment with evidence, Mython's baseline from a fresh clone, a "how Mython works" note, and the first field note. TypeScript: setup, module TS1 and drill 1. At work: pick the workflow and book observed session 1. Lesson and checklist: [week 1](../course/week-01.md).
 
 ### Week 2, Jan 4: make Mython installable by someone else
 
-Mython calling Claude with cost visible, a clean install and `fde new` that work for a teammate, a 10-line example, and a tagged release. At work: observed session 1, its map, a scoping draft, and the data access and security requests. Lesson and checklist: [week 2](../course/week-02.md).
+Mython calling Claude with cost visible, a clean install and `fde new` that work for a teammate, a 10-line example, and a tagged release. TypeScript: the typed Claude client and `completeJson`. At work: observed session 1, its map, a scoping draft, and the data access and security requests. Lesson and checklist: [week 2](../course/week-02.md).
 
 ### Week 3, Jan 11: denial letters and error analysis
 
-100 labeled synthetic letters with 30 held out, failure categories from reading outputs, and a JSONL loader in Mython's evals. At work: scoping doc agreed, prototype started. Lesson and checklist: [week 3](../course/week-03.md).
+100 labeled synthetic letters with 30 held out, failure categories from reading outputs, and a JSONL loader in Mython's evals. TypeScript: drill 1 as the interview rep. At work: scoping doc agreed, prototype started. Lesson and checklist: [week 3](../course/week-03.md).
 
 ### Week 4, Jan 18: Mython's evals, proven
 
-Binary checks and a binary judge, the judge's true positive and true negative rates, a held-out baseline and final score, a release, and write-up 1. At work: prototype in front of users, eval set started. Lesson and checklist: [week 4](../course/week-04.md).
+Binary checks and a binary judge, the judge's true positive and true negative rates, a held-out baseline and final score, a release, and write-up 1. TypeScript: the same checks in TypeScript, agreeing with Python case by case. At work: prototype in front of users, eval set started. Lesson and checklist: [week 4](../course/week-04.md).
 
 ### Week 5, Jan 25: provider lookup MCP server
 
-Three tools tested against recorded responses, 18 of 20 eval questions passing, and a demo. At work: the deployment's eval baseline. Lesson and checklist: [week 5](../course/week-05.md).
+Three tools tested against recorded responses, 18 of 20 eval questions passing, and a demo. TypeScript: `get_provider` on the official MCP TypeScript SDK. At work: the deployment's eval baseline. Lesson and checklist: [week 5](../course/week-05.md).
 
 ### Week 6, Feb 1: patient summaries, scope and data
 
@@ -130,7 +132,7 @@ A cited summary writer, recall, precision and citation checks against SQL, and t
 
 ### Week 8, Feb 15: trust and access control
 
-15 points over baseline, roles with minimum necessary fields and an audit log, the judge checked on 20 summaries, the exec readout, and write-up 2. At work: confirm the deploy path and approvals. Lesson and checklist: [week 8](../course/week-08.md).
+15 points over baseline, roles with minimum necessary fields and an audit log, the judge checked on 20 summaries, the exec readout, and write-up 2. TypeScript: a review screen that shows each summary line's source. At work: confirm the deploy path and approvals. Lesson and checklist: [week 8](../course/week-08.md).
 
 ### Week 9, Feb 22: claims agent, data and baseline
 
@@ -142,7 +144,7 @@ An agent loop with a step limit, at least 85% matching result sets, injection an
 
 ### Week 11, Mar 8: deploy the patient summaries
 
-A multi-stage image, one managed cloud deploy with secrets, an eval gate that blocks a worse prompt, and teardown. At work: the deployment's final eval score. Lesson and checklist: [week 11](../course/week-11.md).
+A multi-stage image, one managed cloud deploy with secrets, an eval gate that blocks a worse prompt, and teardown. TypeScript: the review screen in a container, deployed privately. At work: the deployment's final eval score. Lesson and checklist: [week 11](../course/week-11.md).
 
 ### Week 12, Mar 15: publish and prove it
 
@@ -150,12 +152,12 @@ Four finished READMEs, three write-ups, the re-scored self-assessment and scorec
 
 ## Weekly rhythm and checkpoints
 
-The same three blocks every week keep the 10 hours steady, and three checkpoints catch a slip before it compounds.
+The same shape every week, and three checkpoints to catch a slip before it compounds.
 
-- **Two weeknights, 2 hours each:** the smaller tasks for the week, like tests, a module or labeling.
-- **One weekend block, 6 hours:** the week's hardest milestone, such as a baseline or a deploy.
-- **Friday, 15 minutes:** one field notes entry (what broke, what the customer really needed, what could be reused), tick the boxes, and glance at the scorecard.
-- **Checkpoints on Jan 24, Feb 21 and Mar 21:** re-score your two focus areas with evidence, and use the slip rule if you are behind.
+- **Parts 1 to 3:** the lesson, then the smaller tasks, then the week's hardest milestone, such as a baseline or a deploy.
+- **TypeScript track, in six weeks:** that week's module and its build.
+- **Wrap-up:** the self-check, one spaced-review question each from earlier weeks, one field notes entry (what broke, what the customer really needed, what could be reused), tick the boxes, and glance at the scorecard.
+- **Checkpoints on Jan 24, Feb 21 and Mar 21:** re-score your two focus areas with evidence, and use the slip rule if you're behind the dates.
 - **Every discovery call:** the three Mom Test rules. Ask about their life, not your idea; ask for past specifics, not future opinions; listen more than you talk.
 - **Keep it separate:** build on your own time and equipment, and keep anything from your job out of these repos.
 
@@ -163,7 +165,7 @@ The same three blocks every week keep the 10 hours steady, and three checkpoints
 
 The capstone and the full production build come next, because by then you have every part they reuse.
 
-- **Months 4 to 6:** the appeal assistant capstone (project 7), the full version of project 6 (infrastructure as code, dashboards and alerts, the TypeScript screen, the game day), and a second deployment at work.
+- **Months 4 to 6:** the appeal assistant capstone (project 7), the full version of project 6 (infrastructure as code, dashboards and alerts, the game day), and a second deployment at work.
 - **Months 7 to 12:** the plan's leverage and visibility goals: the product feedback memo, a playbook from your best Mython modules, mentoring, a meetup talk, and the rest of the write-ups.
 
 The [FDE plan](fde-plan.md) and the [practice project pages](../projects/README.md) keep the full versions of everything trimmed here.

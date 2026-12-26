@@ -33,7 +33,7 @@
 - The overall pass rate rose at least 15 points from baseline, matching the plan's scorecard.
 - Cost per summary and p95 latency are in the README.
 
-**Stretch goals:** a "what changed since the last visit" view, a SMART on FHIR launch, or a small TypeScript screen that shows the source when you hover a line.
+**Stretch goals:** a "what changed since the last visit" view, a SMART on FHIR launch, or a small TypeScript screen that shows the source when you hover a line (the course builds a first version in [week 8](../../course/week-08.md#typescript-track), module [TS5](../../course/typescript/ts5-customer-front-end.md)).
 
 **Publish it:** the repo, an architecture diagram, and a write-up on grading clinical summaries against the record. Put a banner at the top: synthetic data, not for clinical use.
 

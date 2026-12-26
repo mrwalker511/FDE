@@ -1,0 +1,6 @@
+{
+  // Compiles src/ and examples/ to plain JavaScript in dist/, for the container image.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "noEmit": false, "rootDir": ".", "outDir": "dist" },
+  "include": ["src", "examples"]
+}
