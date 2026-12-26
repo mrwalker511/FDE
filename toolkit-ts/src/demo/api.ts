@@ -7,6 +7,7 @@
  *
  *   node src/demo/api.ts             # keyword baseline, no API key needed
  *   DEMO_USE_CLAUDE=1 node src/demo/api.ts
+ *   FDEKIT_TRACE_FILE=traces.jsonl DEMO_USE_CLAUDE=1 node src/demo/api.ts   # also record spans
  */
 import { readFile } from "node:fs/promises";
 import { createServer, type IncomingMessage } from "node:http";
@@ -14,6 +15,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { ClassifyRequest, ClassifyResponse, type ClassifyResponse as Classified } from "./contract.ts";
 import { claudeClassifyWithQuote, keywordClassify } from "../../examples/denials/target.ts";
+import { JsonlSpanExporter, startTracing, traced } from "../tracing.ts";
 
 export type Classifier = (letter: string) => Promise<Classified>;
 
@@ -74,8 +76,9 @@ async function toRequest(req: IncomingMessage, origin: string): Promise<Request>
   });
 }
 
-export function serve(port: number, host: string, classify: Classifier) {
-  const handle = makeHandler(classify);
+export function serve(port: number, host: string, classify: Classifier, traceFile?: string) {
+  if (traceFile) startTracing(new JsonlSpanExporter(traceFile));
+  const handle = traceFile ? traced(makeHandler(classify)) : makeHandler(classify);
   const webRoot = fileURLToPath(new URL("../../web/dist/", import.meta.url));
   return createServer(async (req, res) => {
     const url = req.url ?? "/";
@@ -101,5 +104,5 @@ export function serve(port: number, host: string, classify: Classifier) {
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const classify: Classifier = process.env["DEMO_USE_CLAUDE"] ? claudeClassifyWithQuote : keywordClassifier;
-  serve(Number(process.env["PORT"] ?? "5174"), process.env["HOST"] ?? "127.0.0.1", classify);
+  serve(Number(process.env["PORT"] ?? "5174"), process.env["HOST"] ?? "127.0.0.1", classify, process.env["FDEKIT_TRACE_FILE"]);
 }

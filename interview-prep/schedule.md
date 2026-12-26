@@ -1,8 +1,8 @@
-# Interview prep in the 12 weeks
+# Interview prep across the course
 
-*Part of the [interview prep kit](README.md)* · [FDE in 12 weeks](../docs/3-month-plan.md)
+*Part of the [interview prep kit](README.md)* · [Course syllabus](../docs/3-month-plan.md)
 
-One optional rep a week, matched to what you're building that week, so every rep doubles as practice for the project. It ends with the mock loop the plan already has in week 12, and a take-home right after.
+One optional rep a week, matched to what you're building that week, so every rep doubles as practice for the project. The mock loop the plan already has comes in week 12, the depth weeks add one coding problem each, and the take-home comes after week 18.
 
 ## How it fits your weeks
 
@@ -28,6 +28,12 @@ One optional rep a week, matched to what you're building that week, so every rep
 | 10, Mar 1 | Claims agent done | [Decomposition drill A or B](system-design/decomposition.md), then [role-play 2: the bad week](role-plays/scenarios.md#2-the-bad-week). Or redo a TypeScript drill from three or more weeks ago | Project 5 story |
 | 11, Mar 8 | Deploy the summaries | [Role-play 5: the CFO readout](role-plays/scenarios.md#5-the-cfo-readout), as practice for your readout at work next week | Deploy story, and a failure story from your field notes |
 | 12, Mar 15 | Publish and prove it | The [mock loop](#the-week-12-mock-loop) below, which is the plan's week 12 mock interview | Final two-minute story; check every theme in the [question table](behavioral/story-bank.md#the-questions-it-has-to-cover) has a story |
+| 13, Mar 22 | SQL in depth | [Coding 7: window functions](coding/07_sql_windows/README.md) in the week's steps; redo [coding 6](coding/06_claims_sql/README.md) as the rep | Rewrite the dashboard story with a query plan in it |
+| 14, Mar 29 | Healthcare data standards | [Coding 8: an 835 remittance](coding/08_x12_835/README.md) in the steps; redo [coding 3](coding/03_hl7_timeline/README.md) as the rep | A story where you explained a domain rule to engineers |
+| 15, Apr 5 | Retrieval you can measure | [Coding 9: hybrid search](coding/09_hybrid_search/README.md) in the steps; redo [design drill 1](system-design/01-payer-policy-rag.md) as the rep | None new; practice the project 4 story |
+| 16, Apr 12 | Cloud and Terraform | Redo [design drill 4](system-design/04-deploy-in-customer-tenant.md), with the IAM drawn out | The deploy story, now with least privilege |
+| 17, Apr 19 | Auth, security and audit | [Coding 10: token checks](coding/10_token_check/README.md) in the steps; redo [role-play 3](role-plays/scenarios.md#3-the-architecture-review) as the rep | A security or compliance story from your work, safe to tell |
+| 18, Apr 26 | Observability | [Coding 11: trace costs](coding/11_trace_costs/README.md) in the steps; redo [design drill 5](system-design/05-scale-latency-cost.md) as the rep | A story with a number you measured in production |
 
 ## The week 12 mock loop
 
@@ -42,10 +48,10 @@ The plan's week 12 says to run one mock FDE interview loop with a peer. Here's a
 | Project deep dive | 30 min | Your project 4 or work deployment, with follow-ups until you hit an edge | Story bank checks |
 | Behavioral | 30 min | Three questions from the [question table](behavioral/story-bank.md#the-questions-it-has-to-cover), chosen by the interviewer | Story bank checks |
 
-Save design drills 5 and 6 and role-plays 1 and 6 for this day so they're new to you. Afterward, write down your lowest-scoring round. That's the focus for months 4 to 6.
+Save design drills 5 and 6 and role-plays 1 and 6 for this day so they're new to you. Afterward, write down your lowest-scoring round. That's the focus for the depth weeks and after.
 
-## After week 12
+## After week 18
 
-- **The first weekend after week 12:** the [take-home](take-home/README.md), 4 hours, no AI, then the live review in its rubric.
-- **Months 4 to 6:** the [decomposition drills](system-design/decomposition.md) you haven't done, one a fortnight. Redo the coding problems you scored lowest on. Redo the take-home with AI allowed, and practice explaining every line.
+- **The first weekend after week 18:** the [take-home](take-home/README.md), 4 hours, no AI, then the live review in its rubric.
+- **The capstone months:** the [decomposition drills](system-design/decomposition.md) you haven't done, one a fortnight. Redo the coding problems you scored lowest on. Redo the take-home with AI allowed, and practice explaining every line.
 - **Before any real loop:** ask the recruiter which rounds you'll have and what AI use is allowed in each, as [OpenAI's guide](https://openai.com/interview-guide/) suggests. Then redo the matching drills from this kit in the week before.

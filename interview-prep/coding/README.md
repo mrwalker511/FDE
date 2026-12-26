@@ -2,7 +2,7 @@
 
 *Part of the [interview prep kit](../README.md)* · [Loop overview](../loop-overview.md)
 
-Six timed problems shaped like the coding rounds FDE candidates report: multi-stage exercises where each stage adds a requirement, a debugging round, and SQL. Each has stage-by-stage tests and a reference answer. Every dataset is synthetic.
+Eleven timed problems shaped like the coding rounds FDE candidates report: multi-stage exercises where each stage adds a requirement, a debugging round, and SQL. Problems 7 to 11 go deeper on the skills in [weeks 13 to 18](../../course/README.md#unit-5-depth). Each has stage-by-stage tests and a reference answer. Every dataset is synthetic.
 
 | # | Problem | Time | Shaped like |
 |---|---|---|---|
@@ -12,6 +12,11 @@ Six timed problems shaped like the coding rounds FDE candidates report: multi-st
 | 4 | [Chunk a document with exact citations](04_chunker/README.md) | 40 min | The code under every RAG system |
 | 5 | [Debug the weekly denial report](05_debug_tally/README.md) | 30 min | Palantir's reported re-engineering round |
 | 6 | [A billing team's questions in SQL](06_claims_sql/README.md) | 45 min | Palantir's reported SQL screen; [project 5](../../projects/05-claims-analytics-agent/README.md) warm-up |
+| 7 | [Window functions and a query plan](07_sql_windows/README.md) | 45 min | A harder SQL round: frames, ties, and proving an index helps |
+| 8 | [Read an 835 remittance](08_x12_835/README.md) | 50 min | A multi-stage round in your domain: X12 parsing and balancing |
+| 9 | [Hybrid search and how to measure it](09_hybrid_search/README.md) | 50 min | The retrieval half of RAG, with recall@k and MRR |
+| 10 | [Check a bearer token and log the decision](10_token_check/README.md) | 45 min | A security round: JWT checks, scopes, 401 versus 403, audit logs |
+| 11 | [What each request cost, and how slow it was](11_trace_costs/README.md) | 45 min | An observability round: cost per request, p95, SLOs |
 
 ## Setup
 
@@ -25,7 +30,7 @@ uv run --with pytest pytest -k stage1      # or: pip install pytest && pytest -k
 Your code goes in each problem's own file (`01_lru_cache/lru_cache.py` and so on), which starts as stubs, so every test fails until you write it. To check the tests themselves against the reference answers:
 
 ```bash
-uv run --with pytest pytest --solutions    # all 59 should pass
+uv run --with pytest pytest --solutions    # all 129 should pass
 ```
 
 Run one problem or one stage at a time:

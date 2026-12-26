@@ -11,7 +11,8 @@ The seven setup steps live in the [README](../README.md#start-here). This page a
 | GitHub | Your project repos, and Mython's | Week 1 |
 | Claude API (Claude Console) | Real model calls in your projects | Week 2 |
 | Claude Desktop | Running your MCP server in a real app | Week 5 |
-| One cloud provider (the toolkit's script uses Google Cloud Run) | The week 11 deploy | Week 11 |
+| One cloud provider (the toolkit's script uses Google Cloud Run) | The week 11 deploy, and the Terraform version in week 16 | Week 11 |
+| An embedding provider, optional (Anthropic points to Voyage AI) | Vector search in week 15; a local open model works instead | Week 15 |
 
 Every test in this repo runs without an API key, so you can start before your API account is ready.
 
@@ -31,7 +32,7 @@ On Windows, `make` isn't installed by default. Mython's README gives the uv comm
 
 Node 26 is an LTS release, the kind Node.js says to use in production ([Node.js releases](https://nodejs.org/en/about/previous-releases)); the TypeScript code needs 24.12 or newer because that's when running `.ts` files directly became stable ([Running TypeScript natively](https://nodejs.org/api/typescript.html)). Each TypeScript folder has a `.nvmrc` that says `26`, so a version manager such as nvm or fnm picks it up.
 
-You'll add Postgres (in Docker) and Synthea in week 6, and DuckDB in week 9. Those weeks' steps include the commands.
+You'll add Postgres (in Docker) and Synthea in week 6, DuckDB in week 9, and Terraform 1.7 or newer in week 16. Those weeks' steps include the commands.
 
 ## The folders the course assumes
 
@@ -40,7 +41,7 @@ You'll add Postgres (in Docker) and Synthea in week 6, and DuckDB in week 9. Tho
 | `~/code/FDE` | This repo | README step 2 |
 | `~/code/Mython` | Mython, for reading and running | README step 5 |
 | `~/code/mython-fresh` | A clean clone for the week 1 baseline and your week 2 changes | Week 1, step 4 |
-| `~/code/denials_eval`, `~/code/provider-lookup`, `~/code/patient_summaries`, `~/code/claims-agent` | One repo per project | Weeks 3, 5, 6 and 9 |
+| `~/code/denials_eval`, `~/code/provider-lookup`, `~/code/patient_summaries`, `~/code/claims-agent`, `~/code/policy_search` | One repo per project | Weeks 3, 5, 6, 9 and 15 |
 | `ts/` inside `denials_eval` and `provider-lookup`, `review/` inside `patient_summaries` | The TypeScript track's code, in the project it belongs to | Weeks 4, 5 and 8 |
 | `~/fde-notes` | Your private notes: self-assessment, field notes, baselines | README step 6 |
 
@@ -57,7 +58,7 @@ GitHub Actions won't run on an account whose billing or spending limit blocks it
 
 ## Spending
 
-Model calls and cloud services cost money. Before week 2, decide on a monthly budget for API calls and check the cost your runs print each week. Tear down cloud resources the day you finish with them; week 11's steps include the teardown.
+Model calls and cloud services cost money. Before week 2, decide on a monthly budget for API calls and check the cost your runs print each week. Tear down cloud resources the day you finish with them; weeks 11 and 16 include the teardown. Weeks 15 and 18 make a few small billed calls, and say so in the step.
 
 ## How a week page is laid out
 
