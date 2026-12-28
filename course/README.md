@@ -8,17 +8,17 @@ Eighteen weekly pages, planned from Dec 28, 2026 to May 2, 2027: a 12-week core,
 
 1. Finish the [setup steps](../README.md#start-here) once, before Dec 28.
 2. Open the week's page from the table below.
-3. Do its steps in order. Step 1 is always the lesson; most weeks have a **TypeScript track** block after the main build; the last regular step is always the wrap-up.
+3. Do its steps in order. Step 1 is always the lesson; most weeks have a **TypeScript track** block after the main build, then one **practice engagement** step; the last regular step is always the wrap-up.
 4. Click **Next** at the bottom when the week is done.
 
 ## The core: weeks 1 to 12
 
 | Week | Starts | Page | Project | TypeScript track | Interview rep (optional) |
 |---|---|---|---|---|---|
-| 1 | Dec 28 | [Baseline and a tour of Mython](week-01.md) | [1. Mython](../projects/01-mython-v0.1/README.md) | [TS1](typescript/ts1-for-python-developers.md), drill 1 | Coding 1, stages 1 and 2 |
-| 2 | Jan 4 | [Make Mython installable by someone else](week-02.md) | [1. Mython](../projects/01-mython-v0.1/README.md) | [TS2](typescript/ts2-typed-claude-client.md): `completeJson` | Coding 1, all stages |
-| 3 | Jan 11 | [Error analysis before metrics](week-03.md) | [2. Mython evals](../projects/02-mython-evals/README.md) | Drill 1, stages 3 and 4 (rep) | Coding 2 |
-| 4 | Jan 18 | [Checks, judges and proof](week-04.md) | [2. Mython evals](../projects/02-mython-evals/README.md) | [TS3](typescript/ts3-boundary-and-evals.md): project 2's eval in TypeScript | Coding 5, design drill 3 |
+| 1 | Dec 28 | [Baseline and a tour of the toolkit](week-01.md) | [1. Your starter kit](../projects/01-starter-kit/README.md) | [TS1](typescript/ts1-for-python-developers.md), drill 1 | Coding 1, stages 1 and 2 |
+| 2 | Jan 4 | [Your own starter kit, installable by someone else](week-02.md) | [1. Your starter kit](../projects/01-starter-kit/README.md) | [TS2](typescript/ts2-typed-claude-client.md): `completeJson` | Coding 1, all stages |
+| 3 | Jan 11 | [Error analysis before metrics](week-03.md) | [2. Denial-letter evals](../projects/02-denial-letter-evals/README.md) | Drill 1, stages 3 and 4 (rep) | Coding 2 |
+| 4 | Jan 18 | [Checks, judges and proof](week-04.md) | [2. Denial-letter evals](../projects/02-denial-letter-evals/README.md) | [TS3](typescript/ts3-boundary-and-evals.md): project 2's eval in TypeScript | Coding 5, design drill 3 |
 | 5 | Jan 25 | [Tools, agents and MCP](week-05.md) | [3. Provider lookup MCP server](../projects/03-provider-lookup-mcp-server/README.md) | [TS4](typescript/ts4-mcp-server.md): `get_provider` in TypeScript | Coding 3 |
 | 6 | Feb 1 | [Clinical data and scoping](week-06.md) | [4. Patient summaries](../projects/04-fhir-patient-summaries/README.md) | Drill 2 (rep) | Design drill 1 |
 | 7 | Feb 8 | [Grounded generation and ground truth](week-07.md) | [4. Patient summaries](../projects/04-fhir-patient-summaries/README.md) | Drill 3 (rep) | Coding 4, role-play 4 |
@@ -30,7 +30,7 @@ Eighteen weekly pages, planned from Dec 28, 2026 to May 2, 2027: a 12-week core,
 
 ## Unit 5: depth
 
-Six weeks after the core, one skill each. The [skills map](../docs/fde-plan.md#skills-map) asks for RAG and for deploys on a customer's cloud with observability, Palantir's reported technical screen includes SQL ([loop overview](../interview-prep/loop-overview.md#palantir)), healthcare standards are your edge, and in healthcare the security review is one of the longest lead items in an engagement ([risks checklist](../discovery/risks-and-data-access.md#4-security-review)). Each week has a lesson with sources, a tested coding problem or test suite, and a build on a project you already have.
+Six weeks after the core, one skill each. The [skills map](../docs/fde-plan.md#skills-map) asks for RAG and for deploys on a customer's cloud with observability, Palantir's reported technical screen includes SQL ([loop overview](../interview-prep/loop-overview.md#palantir)), healthcare standards set healthcare FDE work apart, and in healthcare the security review is one of the longest lead items in an engagement ([risks checklist](../discovery/risks-and-data-access.md#4-security-review)). Each week has a lesson with sources, a tested coding problem or test suite, and a build on a project you already have.
 
 | Week | Starts | Page | Builds on | TypeScript track | Interview rep (optional) |
 |---|---|---|---|---|---|
@@ -53,7 +53,7 @@ Coding problems [7 to 11](../interview-prep/coding/README.md) go with weeks 13, 
 | Part 2: build | Medium to long | Tests, a module, labeling or reading outputs |
 | Part 3: the main build | Long | The week's hardest milestone, such as a baseline or a deploy |
 | TypeScript track | Short to long | The week's TypeScript module and its build, in weeks 1, 2, 4, 5, 8, 11 and 12, and a short reading in weeks 16 to 18 |
-| At work | Varies | One step on your real deployment |
+| Practice engagement | Short to long | One step of a role-played engagement with [Kestrel Valley Health](../discovery/mock-customer/README.md), a fictional health system: discovery in weeks 1 to 4, a pilot's eval plan, security review and readout in weeks 5 to 12, and one depth question a week after that |
 | Wrap-up | Short | Self-check, a spaced-review question, field note, tick the boxes |
 | Interview rep | Optional | The week's exercise from the [interview prep schedule](../interview-prep/schedule.md) |
 

@@ -8,7 +8,7 @@
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/fde-starter` and `~/fde-notes`.
 
 ### Part 1: learn and start
 
@@ -43,10 +43,11 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   Write three new gold questions that need a window function, such as "each payer's denied dollars by month, with the change from the month before", "the top two denial reasons per provider, ties included", and "each payer's share of all denied dollars". Write the reference SQL yourself, check five rows of each answer by hand, then run the agent on them.  
   **Done when:** the three questions are in the gold set, and the README's eval table counts them, pass or fail.
 
-### At work
+### Practice engagement
 
-- [ ] **6. Read one slow query's plan at work.** In work hours, on a system you're allowed to query, pick a report or query people complain about and read its plan. Keep the plan and the data out of these repos.  
-  **Done when:** your field note says what the slowest step was, in a sentence.
+- [ ] **6. Ask Tom about the slow reports** (short)  
+  Role-play [Tom Okafor](../discovery/mock-customer/personas.md) with the [role-play prompt](../discovery/mock-customer/README.md#role-play-with-claude): ask how fresh the reporting data is, which report people complain about, and what it runs on. Use this week's lesson to plan what you'd look for in that query's plan.  
+  **Done when:** your field note names the slow report and the first thing you'd check in its plan, in a sentence each.
 
 ### Wrap-up
 

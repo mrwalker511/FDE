@@ -8,7 +8,7 @@
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/fde-starter` and `~/fde-notes`.
 
 ### Part 1: learn and start
 
@@ -22,10 +22,10 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
 ### Part 2: build
 
-- [ ] **3. Create the project from the toolkit** (short)
+- [ ] **3. Create the project from your starter kit** (short)
 
   ```bash
-  cd ~/code/FDE/toolkit && scripts/new-engagement.sh ~/code/provider-lookup "Referral clinic"
+  ~/code/fde-starter/scripts/new-engagement.sh ~/code/provider-lookup "Referral clinic"
   cd ~/code/provider-lookup && make install && make check
   ```
 
@@ -87,9 +87,11 @@ This week's module builds the same MCP tool in TypeScript, with the official SDK
   Add the TypeScript server to Claude Desktop with `"command": "node"` and the full path to `src/mcp/main.ts`, and ask it for a provider by NPI. Then run `npm run mcp:http` in one terminal and `scripts/smoke-mcp.sh` in another.  
   **Done when:** Claude Desktop calls the TypeScript `get_provider`, and the smoke test passes.
 
-### At work
+### Practice engagement
 
-- [ ] **14. Record the deployment's eval baseline,** with the date and the eval set version next to the number.
+- [ ] **14. Write the first eval cases for the slice** (medium)  
+  Turn your metrics worksheet into cases, the way you did for the denial letters. Write 10 short synthetic cases in `~/fde-notes/kestrel/eval-cases.jsonl`: each has an imaging order and a few lines of chart notes as `input`, and the documentation gaps a correct packet would flag as `expected`. Put at least three gaps in a scanned outside record, which is where Rosa's team misses them, and check the [handoff list](../discovery/workflow.md#handing-off-to-the-build).  
+  **Done when:** `load_cases` from your kit loads all 10, and each case's gaps match a criterion in your metrics worksheet.
 
 ### Wrap-up
 

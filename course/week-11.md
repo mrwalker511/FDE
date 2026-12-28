@@ -8,7 +8,7 @@
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/fde-starter` and `~/fde-notes`.
 
 ### Part 1: learn and start
 
@@ -17,7 +17,7 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   **Done when:** you can answer the four questions every deploy has to answer.
 
 - [ ] **2. Build the image and run it locally** (medium)  
-  Copy the toolkit's [Dockerfile](../toolkit/deploy/Dockerfile) into `~/code/patient_summaries/deploy/`, change the start command to your app, then:
+  The project already has your kit's Dockerfile in `deploy/` (the [toolkit's](../toolkit/deploy/Dockerfile), unless you've changed it). Change its start command to your app, then:
 
   ```bash
   docker build -f deploy/Dockerfile -t summaries .
@@ -71,9 +71,11 @@ This week's module ships the review screen next to the summaries service.
   Copy the toolkit-ts [deploy script](../toolkit-ts/deploy/deploy-cloud-run.sh) into `review/deploy/` and run it with `SERVICE=summaries-review`, `--dry-run` first. It deploys with `--no-allow-unauthenticated`. Open it through `gcloud run services proxy summaries-review --region us-central1`, which signs requests as you.  
   **Done when:** the page works through the proxy, a plain `curl` to the service URL gets a 403, and step 7's teardown includes this service.
 
-### At work
+### Practice engagement
 
-- [ ] **11. Record the deployment's final eval score** on the same eval set version as the week 5 baseline.
+- [ ] **11. Write the one-page exec readout for Dana** (medium)  
+  Open with the decision you want, as in [week 8](week-08.md#the-exec-readout): the slice, its one number, the eval targets, the top risks with owners, what it takes and by when, and the slices you didn't pick as the expansion story.  
+  **Done when:** it fits on one page and its first sentence is the decision.
 
 ### Wrap-up
 

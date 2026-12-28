@@ -8,7 +8,7 @@
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/fde-starter` and `~/fde-notes`.
 
 ### Part 1: learn and start
 
@@ -56,10 +56,11 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   The module only cares about the image. Point it at the review screen's image from week 11, with `service_name = "summaries-review"`, and run `terraform plan`.  
   **Done when:** the plan shows a second service with its own service account, and you can say why the two shouldn't share one.
 
-### At work
+### Practice engagement
 
-- [ ] **7. Find out how your team deploys.** In work hours, ask how infrastructure is changed and reviewed where you work: by hand in a console, by script, or as code with review. Keep the details out of these repos.  
-  **Done when:** your field note says which, and one risk it carries.
+- [ ] **7. Ask Priya how infrastructure changes are made** (short)  
+  Role-play [Priya Raman](../discovery/mock-customer/personas.md) and ask how a change to the cloud tenant gets made and reviewed, and what went wrong with the 2025 portal bot.  
+  **Done when:** your field note says how changes are made there, and one risk that your Terraform from this week removes.
 
 ### Wrap-up
 

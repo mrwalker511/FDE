@@ -8,7 +8,7 @@
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/fde-starter` and `~/fde-notes`.
 
 ### Part 1: learn and start
 
@@ -42,9 +42,11 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
 - [ ] **8. Draft write-up 3** (medium): where the agent beat one-shot SQL, and where it still fails.
 
-### At work
+### Practice engagement
 
-- [ ] **9. Run observed session 3 and write its map.** That's your third map, which meets the week 12 target.
+- [ ] **9. Run observed session 3 with Kevin and write map 3** (medium)  
+  Role-play [Kevin Park](../discovery/mock-customer/personas.md), seven months in, and ask how he learned the payer rules and to walk you through a packet from last week. That's your third map, which meets the week 12 target.  
+  **Done when:** map 3 is written, with one thing it changes in your scope.
 
 ### Wrap-up
 

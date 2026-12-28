@@ -8,7 +8,7 @@
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/fde-starter` and `~/fde-notes`.
 
 ### Part 1: learn and start
 
@@ -32,8 +32,8 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   Start a project for the [Kestrel Valley Health](../discovery/mock-customer/README.md) prior authorization team from [design drill 1](../interview-prep/system-design/01-payer-policy-rag.md):
 
   ```bash
-  cd ~/code && fde new "Policy Search" && cd policy_search
-  mkdir -p data/policies
+  ~/code/fde-starter/scripts/new-engagement.sh ~/code/policy_search "Kestrel Valley Health"
+  cd ~/code/policy_search && make install && mkdir -p data/policies
   ```
 
   Write about 40 short imaging policies for three fictional payers, as Markdown with headings: what each requires before an MRI or CT, by procedure code. Claude can draft them; you read and fix every one. Use real CPT code numbers where you need them, but make up every rule, and put a synthetic data banner at the top of the folder's README. Then chunk them with your [problem 4 chunker](../interview-prep/coding/04_chunker/README.md) so each chunk keeps its heading and exact offsets.  
@@ -53,10 +53,11 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   Try the idea behind Anthropic's [contextual retrieval](https://www.anthropic.com/engineering/contextual-retrieval): give each chunk the context it lost when it was cut out. Start with the cheap version, putting the payer, the policy title and the section heading in front of each chunk before it's indexed. If that helps, try Anthropic's version, where Claude writes one or two sentences of context per chunk; that's one small billed call per chunk, and the write-up uses prompt caching to keep it cheap. Measure each on the development set, pick the best, then run the 10 held-out questions once.  
   **Done when:** the README's table has a row for each version you tried, plus the held-out result for the one you picked, and says whether the held-out result matched the development set.
 
-### At work
+### Practice engagement
 
-- [ ] **7. Ask how people find documents.** In work hours, ask two teammates how they find a policy, runbook or spec when they need one, and what they do when search fails. Keep their answers out of these repos.  
-  **Done when:** your field note has both answers and one guess about what a better search would need.
+- [ ] **7. Ask Rosa how she finds a payer's rules** (short)  
+  Role-play [Rosa Delgado](../discovery/mock-customer/personas.md) and ask how she finds a payer's current policy for an imaging code, and what she does when that fails. Compare her answer with the policy search you built this week.  
+  **Done when:** your field note has her answer and one thing a better search would need.
 
 ### Wrap-up
 

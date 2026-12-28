@@ -24,7 +24,7 @@ mkdir -p "$target"
 tar -C "$src" \
   --exclude=.venv --exclude=runs --exclude=.pytest_cache --exclude=.mypy_cache \
   --exclude=.ruff_cache --exclude=__pycache__ --exclude=.coverage --exclude=eval-report.md \
-  --exclude=.env \
+  --exclude=.env --exclude=./exercises \
   -cf - . | tar -C "$target" -xf -
 
 mkdir -p "$target/docs"

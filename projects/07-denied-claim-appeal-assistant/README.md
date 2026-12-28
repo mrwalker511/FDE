@@ -28,7 +28,7 @@
 - [ ] Add the review queue and feed edits back into the evals
 - [ ] Deploy with the project 6 stack
 - [ ] Write the exec readout and the product feedback memo
-- [ ] Pull two pieces into Mython and get one teammate or peer using them
+- [ ] Pull two pieces into your starter kit and get one teammate or peer using them
 
 **Done when**
 

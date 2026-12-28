@@ -13,7 +13,7 @@
 - Tools: `search_providers` (name, city, state, specialty, limit), `get_provider` (NPI), and `validate_npi`, which runs the NPI check digit locally.
 - Typed inputs, tool descriptions written for the model, readable error messages, timeouts and a response cache.
 - Tests that use recorded API responses, so CI never calls the live registry.
-- An eval of 30 plain-English questions with known answers that checks both the tool call and the final answer. Mython's evals score the final text, so add a tool-call check to `fde.evals` or run the questions through the toolkit's harness with a target function that returns the tool calls too.
+- An eval of 30 plain-English questions with known answers that checks both the tool call and the final answer. Your kit's scorers read only the output, so have the target function return the tool calls with the final answer, and add a scorer that checks the calls.
 
 **Milestones**
 
@@ -37,4 +37,4 @@
 
 The 12-week course trims this to 20 eval questions with 18 passing, and leaves out HTTP and `uvx` packaging (HTTP comes back in week 17); see the [syllabus](../../docs/3-month-plan.md#what-was-cut-trimmed-or-moved).
 
-Previous: [2. Mython evals](../02-mython-evals/README.md) · Next: [4. Patient summaries](../04-fhir-patient-summaries/README.md)
+Previous: [2. Denial-letter evals](../02-denial-letter-evals/README.md) · Next: [4. Patient summaries](../04-fhir-patient-summaries/README.md)

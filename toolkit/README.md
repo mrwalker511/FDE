@@ -1,6 +1,6 @@
 # FDE toolkit
 
-*[Course home](../course/README.md) · Used in weeks 2 to 11 and 16 · Start with the [quickstart](#quickstart)*
+*[Course home](../course/README.md) · Used in weeks 1 to 11 and 16 · Start with the [quickstart](#quickstart)*
 
 A starter kit to copy at the start of every customer engagement, so evals, MCP servers and
 deploys don't start from scratch. Everything here is tested, runs without an API key, and uses
@@ -14,6 +14,7 @@ only synthetic data.
 | Deploy | Multi-stage Dockerfile, a Cloud Run deploy script and a CI workflow with the eval gate | `deploy/`, `../.github/workflows/toolkit.yml` |
 | Engagement templates | Scoping doc, success metrics sheet and readout | `templates/engagement/` |
 | Worked example | 16 synthetic payer denial letters with a keyword baseline and a Claude classifier | `examples/denials/` |
+| Course exercises | Settings, logs, the case loader and two eval checks to write yourself from tests, in weeks 2 to 4; `make exercises` checks the reference answers | [`exercises/`](exercises/README.md) |
 
 ## Quickstart
 
@@ -192,8 +193,8 @@ The GitHub Actions workflow runs on any change under `toolkit/`:
 
 | Week | Project | What to reuse |
 |---|---|---|
-| 1 to 2 | [Mython](../projects/01-mython-v0.1/README.md) | Mython already has its own LLM client and CI; compare them with `llm.py` (refusal fallbacks, cost per call) and borrow what's missing |
-| 3 to 4 | [Mython evals](../projects/02-mython-evals/README.md) | What Mython's evals module lacks: `load_cases` with splits, `json_valid` and `field_match`, the pass or fail `llm_judge`, `judge_alignment` and run traces. Plus the denial-letter example, grown to 100 letters |
+| 1 to 2 | [Your starter kit](../projects/01-starter-kit/README.md) | All of it: week 1 reads and traces it, week 2 copies it into your own `fde-starter` repo and adds settings and logs from the [exercises](exercises/README.md) |
+| 3 to 4 | [Denial-letter evals](../projects/02-denial-letter-evals/README.md) | The eval harness and the denial-letter example, grown to 100 letters. You write `load_cases`, `label_allowed` and `judge_alignment` once from the [exercises](exercises/README.md) first |
 | 5 | [Provider lookup MCP server](../projects/03-provider-lookup-mcp-server/README.md) | The server skeleton and `validate_npi`; add `search_providers` and `get_provider` |
 | 6 to 8 | [FHIR patient summaries](../projects/04-fhir-patient-summaries/README.md) | `field_match`, `llm_judge` and tag slices for recall and citation checks |
 | 9 to 10 | [Claims analytics agent](../projects/05-claims-analytics-agent/README.md) | The harness for gold SQL questions and refusal cases |

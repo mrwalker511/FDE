@@ -8,7 +8,7 @@
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/fde-starter` and `~/fde-notes`.
 
 ### Part 1: learn and start
 
@@ -58,10 +58,11 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   Read [`toolkit-ts/src/tracing.ts`](../toolkit-ts/src/tracing.ts) and its tests. The tests run the real SDK against a canned reply, so its real span appears with no network.  
   **Done when:** you can say what the context manager is for, and what would break without it.
 
-### At work
+### Practice engagement
 
-- [ ] **8. Find where your team's traces go.** In work hours, find out which tool your team uses for logs and traces, and whether anyone tracks the cost of model calls. Keep the details out of these repos.  
-  **Done when:** your field note names the tool and says who looks at it.
+- [ ] **8. Ask where logs and traces may go** (short)  
+  Role-play [Priya Raman](../discovery/mock-customer/personas.md) and ask where application logs and traces must go and what may never be in them. Then ask Claude, playing Dana, who would read a weekly cost-per-request report.  
+  **Done when:** your field note names where traces go, what must stay out of them, and who reads the cost report.
 
 ### Wrap-up and checkpoint
 

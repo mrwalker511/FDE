@@ -8,7 +8,7 @@
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/fde-starter` and `~/fde-notes`.
 
 ### Part 1: learn and start
 
@@ -53,10 +53,11 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   In your [project 5](../projects/05-claims-analytics-agent/README.md) repo, write a script that makes a synthetic 835 for 50 of its claims, with charges and payments from the claims data and adjustment reasons chosen from the codes in problem 8's `CARC` table. Say in that folder's README that the files are synthetic and their reason codes are made up. Parse each file with your problem 8 code, run `check()`, and load every adjustment into an `adjustments` table (claim ID, level, group code, reason code, amount).  
   **Done when:** every generated file balances, the table's totals match what the script generated, and two new gold questions ("denied dollars by reason code", "claims where the patient owes more than $100") run through the agent.
 
-### At work
+### Practice engagement
 
-- [ ] **6. List the standards your work touches.** In work hours, find out which of HL7 v2, FHIR and X12 the systems around your deployment use, if any. Keep names of customers and systems out of these repos.  
-  **Done when:** your field note lists them, or says none and what's used instead.
+- [ ] **6. Map Kestrel's standards with Tom** (short)  
+  Role-play [Tom Okafor](../discovery/mock-customer/personas.md) again and ask which of HL7 v2, FHIR and X12 his systems send and receive, and what the FHIR API does and doesn't expose. Add one row per interface to the standards map you made this week.  
+  **Done when:** your field note lists each standard Kestrel uses and one gap that would change the build.
 
 ### Wrap-up
 

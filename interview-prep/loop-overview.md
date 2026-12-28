@@ -50,7 +50,7 @@ A typical loop has a recruiter screen, one or two technical screens, then four t
 5. **Solution design:** architect a Claude deployment for an enterprise customer, scoping the problem yourself, naming failure modes and trade-offs. Customer discovery is part of the score. Reported prompts include security and compliance for a government contractor.
 6. **Behavioral and values:** described as the hardest stage. Reported prompts: building something against your values, giving and receiving hard feedback, critiques of Anthropic's approach, why Anthropic.
 
-**What that means for you (Inferred):** the values round rewards honest, specific reflection, so prepare real critique and real failures, not polish. The solution design round is where your healthcare background is most valuable: PHI, BAAs and minimum necessary are exactly the "security and compliance" questions it probes.
+**What that means for you (Inferred):** the values round rewards honest, specific reflection, so prepare real critique and real failures, not polish. The solution design round is where the course's healthcare work pays off: PHI, BAAs and minimum necessary are exactly the "security and compliance" questions it probes.
 
 ## OpenAI
 
@@ -96,19 +96,19 @@ From [First Round's article](https://review.firstround.com/so-you-want-to-hire-a
 
 From [Pragmatic Engineer](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers): Ramp names drive and work ethic as "the single best predictor they've had for FDE success," alongside engineering fundamentals, customer empathy and communication. Gergely Orosz, introducing a Palantir FDE's account, writes that "the ability to say 'no' is part of doing well in this position."
 
-## Where you stand against the loop
+## Where the course trains each round
 
-My read, from [your plan's](../docs/fde-plan.md#where-you-stand-today) strengths and gaps (Inferred):
+| Round | What it tests | Where the course trains it |
+|---|---|---|
+| Customer scenario, behavioral | Specific stories with numbers, and calm with a hard customer | The practice engagement, the [role-plays](role-plays/README.md) and the [story bank](behavioral/story-bank.md) |
+| Decomposition | Turning a vague problem into a data model and a first version | The [decomposition drills](system-design/decomposition.md) and each project's scoping doc |
+| LLM system design | Architecture, evals, failure modes and compliance | One [design drill](system-design/README.md) every two weeks, then building the same thing in a project |
+| Coding, debugging | Working code under time, and reading code you didn't write | The [coding set](coding/README.md), timed, from week 1 |
+| Take-home, deep dive | A finished project you can defend line by line | Projects 2 to 4, with eval tables, from week 8 |
 
-| Round | Likely today | Why | What moves it |
-|---|---|---|---|
-| Customer scenario, behavioral | Strong | Executive work, negotiation, military calm | Specific stories with numbers, practiced out loud |
-| Decomposition | Strong to medium | Scoping instincts are there; the data model habit needs reps | Two decomposition drills a month |
-| LLM system design | Medium | Healthcare constraints are your edge; production LLM depth is new | One drill every two weeks, then build the same thing in a project |
-| Coding, debugging | The gap | Shipped production Python is the plan's first gap | The coding set, timed, from week 1 |
-| Take-home, deep dive | The gap until week 8 | You need finished projects with eval tables to talk about | Projects 2 to 4 are your deep-dive material |
+Rate yourself 1 to 5 on each round in your self-assessment notes, and give the lowest one an extra rep each week.
 
-The [schedule](schedule.md) leans on coding early and system design and role-plays later, for this reason.
+The [schedule](schedule.md) leans on coding early and system design and role-plays later, because coding takes the most reps and the design rounds draw on projects you build later.
 
 ## Sources
 

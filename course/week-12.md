@@ -8,7 +8,7 @@
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/fde-starter` and `~/fde-notes`.
 
 ### Part 1: learn and start
 
@@ -16,7 +16,7 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   Read the [lesson](#lesson-show-the-number-tell-the-story) below.  
   **Done when:** you know the seven parts every README needs.
 
-- [ ] **2. Finish two READMEs** (medium): Mython and the provider lookup server. Use the [publishing checklist](../projects/README.md#publishing-your-work).  
+- [ ] **2. Finish two READMEs** (medium): the denial-letter eval, which links to the starter kit it's built on, and the provider lookup server. Use the [publishing checklist](../projects/README.md#publishing-your-work).  
   **Done when:** each has the eval table near the top and the synthetic data banner.
 
 ### Part 2: build
@@ -43,9 +43,11 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   In the provider lookup and patient summaries READMEs, add a short TypeScript section: what's in `ts/` or `review/`, how to run its tests, and the result (the ported tool passing its fixtures, the review screen and the labels it collected). In project 2's README, keep the line that says the Python and TypeScript evals agree.  
   **Done when:** each of the three READMEs has its TypeScript section, and every command in it runs from a fresh clone.
 
-### At work
+### Practice engagement
 
-- [ ] **8. Give the one-page exec readout.** Open with the decision, as in [week 8](week-08.md#the-exec-readout).
+- [ ] **8. Give the readout to Dana** (medium)  
+  Role-play [Dana Whitfield](../discovery/mock-customer/personas.md) with the [role-play prompt](../discovery/mock-customer/README.md#role-play-with-claude): you have ten minutes and you want a decision. Then do [role-play 5: the CFO readout](../interview-prep/role-plays/scenarios.md#5-the-cfo-readout) if you haven't.  
+  **Done when:** Dana made a decision, or you wrote down what she needs before she can.
 
 ### Wrap-up
 

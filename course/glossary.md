@@ -45,6 +45,7 @@ The terms this course uses, in plain words, with the week that teaches each one.
 | **Hybrid search** | Running keyword and vector search together and fusing their rankings. | [Week 15](week-15.md) |
 | **Infrastructure as code** | Cloud resources described in reviewable files, such as Terraform, instead of console clicks or scripts. | [Week 16](week-16.md) |
 | **Ingress (Cloud Run)** | The setting for which network traffic can reach a service at all. It's checked before IAM. | [Week 16](week-16.md) |
+| **Layered settings** | Config built from several sources, each overriding the one before: defaults, files, environment variables, then code. | [Week 2](week-02.md) |
 | **Least privilege** | Giving each person, service or token only the access its job needs. | [Week 16](week-16.md), [week 17](week-17.md) |
 | **LLM judge** | A model call that grades another model's output against one criterion. Must be checked against your labels. | [Week 4](week-04.md) |
 | **LTS** | Long-term support: a Node.js release line kept up for production use. The course uses Node 26. | [TS6](typescript/ts6-shipping-typescript.md) |
@@ -53,7 +54,6 @@ The terms this course uses, in plain words, with the week that teaches each one.
 | **Minimum necessary** | The HIPAA standard that limits use and disclosure of protected health information to what each purpose needs. | [Week 6](week-06.md), [week 8](week-08.md) |
 | **Mock provider** | A Terraform test stand-in for a cloud provider, so tests run with no account or credentials. | [Week 16](week-16.md) |
 | **MRR** | Mean reciprocal rank: the average of 1 over the rank of the first relevant result. | [Week 15](week-15.md) |
-| **Mython** | The learner's Python toolkit for FDE work (package `fde`, CLI `fde`), in its own repo. Hardened in weeks 1 and 2. | [Week 1](week-01.md) |
 | **NPI** | National Provider Identifier: a 10-digit ID for US healthcare providers, ending in a check digit. | [Week 5](week-05.md) |
 | **npm ci** | Install exactly what `package-lock.json` says, failing if it disagrees with `package.json`. The TypeScript version of `uv sync --frozen`. | [TS6](typescript/ts6-shipping-typescript.md) |
 | **Open coding** | Writing a free-form note about each output's problems, without sorting yet. | [Week 3](week-03.md) |
@@ -61,6 +61,7 @@ The terms this course uses, in plain words, with the week that teaches each one.
 | **Parse, don't validate** | Turn outside data into a typed value at the boundary, instead of checking it and carrying on with an unchecked value. | [TS3](typescript/ts3-boundary-and-evals.md) |
 | **Percentile (p50, p95)** | The value that a given share of requests come in at or under. p95 shows the slow tail that an average hides. | [Week 18](week-18.md) |
 | **PHI** | Protected health information: health data tied to an identifiable person, covered by HIPAA. | [Week 6](week-06.md) |
+| **Practice engagement** | The course's role-played engagement with Kestrel Valley Health, a fictional health system: one step a week, from first call to readout. | [Week 1](week-01.md) |
 | **Precision** | Of the items a system listed, the share that are correct. | [Week 7](week-07.md) |
 | **Prompt injection** | Input crafted to make a model do something it shouldn't (OWASP LLM01). | [Week 10](week-10.md) |
 | **Protected resource metadata** | A small JSON document (RFC 9728) where a server says which authorization server issues its tokens. | [Week 17](week-17.md) |
@@ -87,7 +88,9 @@ The terms this course uses, in plain words, with the week that teaches each one.
 | **Spaced review** | Coming back to earlier material after a gap. The wrap-up step asks one question each from earlier weeks. | [How this course teaches](how-this-course-teaches.md) |
 | **Span** | One step inside a trace, with a start, an end, a status, attributes and a parent. | [Week 18](week-18.md) |
 | **SSO** | Single sign-on: signing in once with a company's identity provider, which every app then trusts. | [Week 17](week-17.md) |
+| **Starter kit** | Your own copy of the course toolkit, `fde-starter`, which every project starts from and which grows as you reuse code. | [Week 2](week-02.md) |
 | **Structural typing** | Checking a value by its shape, not its declared name. TypeScript works this way, like Python's `Protocol`. | [TS1](typescript/ts1-for-python-developers.md) |
+| **Structured logs** | Logs written as one JSON object per line, so they can be searched and filtered. | [Week 2](week-02.md) |
 | **Synthea** | An open-source generator of synthetic patients with FHIR export. | [Week 6](week-06.md) |
 | **Terraform state** | Terraform's record of which real resources match your code. It can hold sensitive values, so keep it in a remote backend. | [Week 16](week-16.md) |
 | **Test set** | Cases scored only to report results, never looked at while improving. | [Week 3](week-03.md) |

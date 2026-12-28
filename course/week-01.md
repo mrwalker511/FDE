@@ -1,14 +1,14 @@
-# Week 1: Baseline and a tour of Mython
+# Week 1: Baseline and a tour of the toolkit
 
 *[Course home](README.md) · Unit 1: Foundations · Mon, Dec 28 to Sun, Jan 3 · [Setup details](00-before-you-start.md) · Next: [Week 2](week-02.md)*
 
-**Goal:** know where you stand, and know Mython well enough to explain it to a new teammate.
+**Goal:** know where you stand, and know the course toolkit well enough to explain it to a new teammate. Next week it becomes your own starter kit.
 
 **Pace:** about a week, at your own pace. Each step is tagged short, medium or long so you can plan; there is no time limit.
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE` and `~/fde-notes`.
 
 ### Part 1: learn and start
 
@@ -34,34 +34,36 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
 ### Part 2: build
 
-- [ ] **4. Record Mython's baseline from a fresh clone** (medium)  
-  Clone into a new folder, the way a new teammate would, and save the output:
+- [ ] **4. Record the toolkit's baseline from a fresh copy** (medium)  
+  Copy the toolkit into a new folder, the way a teammate would get it, and save the output:
 
   ```bash
-  cd ~/code && git clone https://github.com/mrwalker511/Mython.git mython-fresh
-  cd mython-fresh && make dev
-  make check 2>&1 | tee ~/fde-notes/mython-baseline.txt
+  mkdir -p ~/code/toolkit-fresh
+  git -C ~/code/FDE archive HEAD:toolkit | tar -x -C ~/code/toolkit-fresh
+  cd ~/code/toolkit-fresh && make install
+  make check 2>&1 | tee ~/fde-notes/toolkit-baseline.txt
   ```
 
-  **Done when:** `mython-baseline.txt` holds the test count, any failures, and the `TOTAL` coverage line, and you've written at the top of it any step that needed a manual fix.
+  `git archive` copies only the files in Git, so nothing from your own setup comes along.  
+  **Done when:** `toolkit-baseline.txt` holds the test count, any failures, and the `TOTAL` coverage line, and you've written at the top of it any step that needed a manual fix.
 
-- [ ] **5. Read the tests for config, the LLM client and evals** (medium)  
-  Open `tests/test_config/`, `tests/test_llm/` and `tests/test_evals/` in `mython-fresh`.  
+- [ ] **5. Read the tests for the Claude client, the dataset and the scorers** (medium)  
+  Open `tests/test_llm.py`, `tests/test_dataset.py` and `tests/test_scorers.py` in `toolkit-fresh`.  
   **Done when:** you've written three things the tests taught you about how each module is meant to be used.
 
 ### Part 3: the main build
 
-- [ ] **6. Trace `fde eval run` through the code** (medium)  
-  Follow the [worked example](#worked-example-tracing-fde-eval-run-through-mython) with each file open.  
-  **Done when:** you can draw the five steps (command, suite, run, scoring, gate) from memory.
+- [ ] **6. Trace `fdekit eval run` through the code** (medium)  
+  Follow the [worked example](#worked-example-tracing-fdekit-eval-run-through-the-toolkit) with each file open.  
+  **Done when:** you can draw the five steps (command, cases, run, scoring, gate) from memory.
 
-- [ ] **7. Trace config loading and one LLM call** (long)  
-  Config: `src/fde/config/loader.py` and `settings.py`. LLM: `src/fde/llm/client.py`, starting at `complete()`.  
-  **Done when:** your notes say, for each path, which files it touches and in what order.
+- [ ] **7. Trace one Claude call and one MCP tool call** (long)  
+  Claude: `src/fdekit/llm.py`, starting at `ClaudeClient.complete()`. MCP: `src/fdekit/mcp_server/server.py`, from `main()` to the `validate_npi` tool in `npi.py`.  
+  **Done when:** your notes say, for each path, which files and functions it touches and in what order, and where the cost of a Claude call is worked out.
 
-- [ ] **8. Write "how Mython works"** (long)  
-  In `~/fde-notes/how-mython-works.md`, write one short paragraph per core module (config, observability, llm, evals): what it does, how to run it, and one thing you'd change.  
-  **Done when:** it fits on one page, and a teammate could install Mython and run its tests using only this note.
+- [ ] **8. Write "how the toolkit works"** (long)  
+  In `~/fde-notes/how-the-toolkit-works.md`, write one short paragraph per piece (evals, the Claude client, the MCP server, deploy, the engagement templates): what it does, how to run it, and one thing you'd change.  
+  **Done when:** it fits on one page, and a teammate could copy the toolkit and run its tests using only this note.
 
 ### TypeScript track
 
@@ -89,11 +91,13 @@ The [TypeScript track](typescript/README.md) runs alongside the Python work. Thi
 
   **Done when:** both stages pass and `npm run typecheck` is clean.
 
-### At work
+### Practice engagement
 
-- [ ] **12. Pick the workflow for your deployment and book observed session 1.**  
-  Prepare with the [observed session questions](../discovery/interview-guide.md#2-end-users-the-people-who-do-the-work).  
-  **Done when:** the session is on the calendar.
+Every week has one step of a practice engagement with [Kestrel Valley Health](../discovery/mock-customer/README.md), a fictional health system, so you rehearse the customer half of the job alongside the builds. You play the forward deployed engineer; Claude, or a friend, plays the customer. Keep your engagement notes in `~/fde-notes/kestrel/`. If you have a real deployment at work, you can run these steps there instead, keeping its details out of every repo.
+
+- [ ] **12. Read the brief and the first three conversations** (medium)  
+  Read the [brief and the cast](../discovery/mock-customer/README.md), write your one-sentence hypothesis (the problem, what it costs, the fix) in `~/fde-notes/kestrel/hypothesis.md`, then read the [session notes](../discovery/mock-customer/session-notes.md) from Dana, Rosa and Kevin, and Priya. Don't open the worked example yet.  
+  **Done when:** your hypothesis is saved, with one line under it on what the session notes changed.
 
 ### Wrap-up
 
@@ -121,10 +125,10 @@ Top FDE teams want a production-grade engineer who can run discovery, ship an LL
 
 | Part of the job | Where the course trains it |
 |---|---|
-| Run discovery | Your deployment at work, every week, with the [discovery kit](../discovery/README.md) |
+| Run discovery | The practice engagement, every week, with the [discovery kit](../discovery/README.md) |
 | Ship an LLM system | Every project, ending with a deploy in week 11 |
 | Prove it works with evals | Weeks 3 and 4, then every project after |
-| Make the one-off reusable | Mython, which every project imports and grows |
+| Make the one-off reusable | Your starter kit, which every project starts from and grows |
 
 The Pragmatic Engineer's report on FDE teams puts the evals point bluntly: OpenAI's head of forward deployed engineering counts a project as delivered when it's in production and holding its eval scores ([Pragmatic Engineer](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers)). Keep that definition of done in mind all 12 weeks.
 
@@ -136,32 +140,32 @@ You'll re-score your two lowest areas at each checkpoint (Jan 24, Feb 21, Mar 21
 
 ### Reading an unfamiliar codebase
 
-On a customer engagement, your first week is mostly reading: their pipelines, their APIs, their half-finished scripts. Mython is a safe place to practice, because it's yours and because it's grown since you last looked at it closely. As of its last update on Nov 18, 2026, it has configuration, logging and tracing, a multi-provider LLM client, an evals module, an MCP server, data connectors, a pipeline engine, an API framework and the `fde new` project generator.
+On a customer engagement, your first week is mostly reading: their pipelines, their APIs, their half-finished scripts. The course [toolkit](../toolkit/README.md) is a safe place to practice, because it's small, tested and someone else wrote it. It has an eval harness, a Claude client, an MCP server skeleton, deploy pieces, engagement templates and a worked example. Next week you copy it into a repo of your own, and every project after that starts from your copy.
 
 Use the same four steps on any codebase:
 
 1. **Run it before you read it.** Install it and run the tests. What passes tells you what the authors trusted; what fails tells you where to look first. Record the numbers, because they're your baseline.
 2. **Read the tests before the code.** Tests are executable examples. They show how each module is meant to be called and which edge cases someone cared about.
 3. **Trace one real path end to end.** Pick one command and follow it through every file it touches. You'll learn more from one full path than from skimming twenty files.
-4. **Write it down for someone else.** If you can't explain a module in three sentences, you don't understand it yet. The note you write this week is also the start of Mython's onboarding docs.
+4. **Write it down for someone else.** If you can't explain a module in three sentences, you don't understand it yet. The note you write this week is also the start of your starter kit's onboarding docs.
 
-### Worked example: tracing `fde eval run` through Mython
+### Worked example: tracing `fdekit eval run` through the toolkit
 
-Here is step 3 done once, on the path that matters most for weeks 3 and 4. Open these files in Mython as you read.
+Here is step 3 done once, on the path that matters most for weeks 3 and 4. Open these files in `toolkit-fresh` as you read.
 
-1. **The command.** `fde eval run myproject.evals:SUITE --threshold 0.8` is defined in `src/fde/utils/cli.py` as `eval_run`. It splits the argument on the colon, imports `myproject.evals`, and checks that `SUITE` is an `EvalSuite`.
-2. **The suite.** `src/fde/evals/case.py` defines `EvalCase` (an input, an optional expected output, metadata and an ID) and `EvalSuite` (a name, a list of cases and an optional system prompt). Cases live in Python code, not in a data file.
-3. **The run.** `EvalRunner.run` in `src/fde/evals/runner.py` sends every case to the LLM client, at most five at a time, and times each call.
-4. **The scoring.** Each scorer in `src/fde/evals/scorers.py` returns a number from 0.0 to 1.0. The built-in ones are `ExactMatch`, `Contains`, `Regex` and `LLMJudge`. A case passes when the average of its scores is at or above the threshold.
-5. **The gate.** The CLI prints a table and exits with code 1 when the pass rate is below the threshold, which is what lets CI block a bad change.
+1. **The command.** `pyproject.toml` maps the `fdekit` command to `main` in `src/fdekit/cli.py`. For `fdekit eval run --dataset ... --target file.py:func --scorer exact_match --threshold 0.8`, `main` hands the arguments to `_eval_run`, which loads the cases, the target and the scorers. A bad argument stops here with exit code 2.
+2. **The cases.** `load_cases` in `src/fdekit/evals/dataset.py` reads a JSONL file, one case per line, into `Case` objects (an ID, an input, an expected output, tags and a split). `--split test` keeps only the held-out cases. The target is any Python function that takes a case's input and returns an output; `load_target` in `cli.py` imports it from the file.
+3. **The run.** `run_eval` in `src/fdekit/evals/runner.py` calls the target on every case, four at a time by default, and times each call. A target that raises becomes a failed case with its error saved, not a crashed run. Every result is written to `runs/<timestamp>-<name>.jsonl`.
+4. **The scoring.** Each scorer in `src/fdekit/evals/scorers.py` returns a `Score`: a name, pass or fail, and a short reason. A case passes only when the target ran and every scorer passed.
+5. **The gate.** `build_report` in `src/fdekit/evals/report.py` counts the pass rate, the pass rate per scorer and per tag, cost and median latency. The CLI prints the table and exits with code 1 when the pass rate is below the threshold, which is what lets CI block a bad change.
 
-Three things to notice for later, because week 4 builds on them:
+Three things to notice for later, because weeks 3 and 4 build on them:
 
-- The CLI only offers the `contains` and `exact` scorers; `Regex` and `LLMJudge` are used from Python.
-- `LLMJudge` asks for a graded score from 0.0 to 1.0, and returns 0.5 when it can't read the reply.
-- There's no loader for a JSONL file of cases, and no check of the judge against your own labels.
+- Scores are pass or fail, never averaged, so the report can say which check failed and how often.
+- `llm_judge` asks a model for PASS or FAIL on one criterion, and counts a reply it can't read as a fail.
+- `judge_alignment` exists to check a judge against your own labels, but nothing yet makes a confusion matrix or checks that a label is one of the allowed values.
 
-None of these are bugs. They're the gaps between a general eval framework and the proof a billing manager will want, and closing them is project 2.
+In week 3 you write `load_cases` yourself from its tests, and in week 4 you write a label check and `judge_alignment`, then add the confusion matrix. Writing each piece once is how you'll know what to change when a customer's data doesn't fit it.
 
 ## Self-check
 
@@ -175,7 +179,7 @@ Try each question before you open the answer.
 
     </details>
 
-2. Why run Mython's tests before reading its code?
+2. Why run the toolkit's tests before reading its code?
 
     <details><summary>Answer</summary>
 
@@ -183,15 +187,15 @@ Try each question before you open the answer.
 
     </details>
 
-3. In Mython's evals, a case has two scorers: `Contains` returns 1.0 and `LLMJudge` returns 0.5. With a threshold of 0.8, does the case pass?
+3. A case has two scorers: `field_match:label` passes and `llm_judge` fails. Does the case pass, and what does the report show?
 
     <details><summary>Answer</summary>
 
-    No. The runner averages the scores: (1.0 + 0.5) / 2 = 0.75, which is below 0.8. Notice that 0.5 is also what the judge returns when it can't parse its own reply, which is one reason week 4 moves to binary checks reported one by one.
+    No. A case passes only when every scorer passes. The report still shows each scorer's own pass rate, so you can see that the label was right and the explanation failed the judge. An average would have hidden which one broke.
 
     </details>
 
-4. What makes `fde eval run` usable as a CI gate?
+4. What makes `fdekit eval run` usable as a CI gate?
 
     <details><summary>Answer</summary>
 
@@ -207,4 +211,4 @@ Try each question before you open the answer.
 
     </details>
 
-Next: [Week 2: make Mython installable by someone else](week-02.md)
+Next: [Week 2: your own starter kit, installable by someone else](week-02.md)

@@ -9,7 +9,7 @@
 **Spec**
 
 - Generate about 1,000 synthetic patients as FHIR R4 bundles with [Synthea](https://github.com/synthetichealth/synthea/wiki).
-- A Mython pipeline that flattens Patient, Condition, MedicationRequest, Observation and Encounter resources into Postgres, so your SQL strength does the heavy lifting.
+- A loader that flattens Patient, Condition, MedicationRequest, Observation and Encounter resources into Postgres, so SQL does the heavy lifting.
 - Retrieval that pulls each patient's facts with SQL, plus search over resource text for anything SQL can't reach.
 - A summary writer where every line carries the FHIR resource IDs it came from.
 - HIPAA-style controls: roles (clinician sees everything, front desk sees demographics only), minimum necessary fields per role, and an audit table that logs every read.
