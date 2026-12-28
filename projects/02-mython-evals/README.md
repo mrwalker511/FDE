@@ -19,7 +19,7 @@
 
 **Spec**
 
-- A synthetic dataset of 150 denial letters: generate them from a grid of reason, payer type and specialty, then read and label each one yourself. Hold out 50.
+- A synthetic dataset of 150 denial letters: generate them from a grid of reason, payer type, specialty and letter style, then read and label each one yourself. Hold out 50.
 - The additions to `fde.evals` in the table above, each with tests.
 - A trace of every run that saves its input, output, prompt version, model, cost and latency. Mython's LLM trace store records tokens and cost per call when tracing is on; the run file ties them to each case and its scores.
 - One command reruns everything.

@@ -23,7 +23,7 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 ### Part 2: build
 
 - [ ] **3. Add the audit log** (long)  
-  An append-only table: who, role, patient, fields, when. Give the app's database user insert rights only. Test one row per read, and that updates and deletes are refused.  
+  An append-only table: who, role, patient, fields, when. Give the app's database user insert rights only, and don't let that user own the table, because in Postgres a table's owner can always grant itself the rights back. Test one row per read, and that updates and deletes are refused.  
   **Done when:** all three tests pass.
 
 ### Part 3: the main build
@@ -162,7 +162,7 @@ The second one may be true, but it makes the executive dig for the decision.
 
     <details><summary>Answer</summary>
 
-    Give the application's database user insert rights but not update or delete rights on the audit table, and write a test that tries an update and a delete and expects both to be refused.
+    Give the application's database user insert rights but not update or delete rights on the audit table (and make sure that user doesn't own it), and write a test that tries an update and a delete and expects both to be refused.
 
     </details>
 

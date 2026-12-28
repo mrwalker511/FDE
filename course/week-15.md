@@ -46,7 +46,7 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 ### Part 3: the main build
 
 - [ ] **5. Build hybrid search and measure it** (long)  
-  Build BM25 and vector search over the chunks, fuse them with reciprocal rank fusion, and report recall@5 and MRR for each method on the 20 development questions. For embeddings, Anthropic points to Voyage AI's models ([Embeddings](https://platform.claude.com/docs/en/build-with-claude/embeddings)), which need a Voyage account and are billed per token. If you'd rather not, use a small open embedding model that runs locally, and say which in the README.  
+  Build BM25 and vector search over the chunks, fuse them with reciprocal rank fusion, and report recall@5 and MRR for each method on the 20 development questions. For embeddings, Anthropic points to Voyage AI's models ([Embeddings](https://platform.claude.com/docs/en/build-with-claude/embeddings)). Voyage AI is now part of MongoDB, so its API needs a MongoDB Atlas account and model API key, and it bills per token after a free allowance ([Voyage pricing](https://www.mongodb.com/docs/voyageai/management/billing/)). If you'd rather not, use a small open embedding model that runs locally, such as Voyage's open-weight `voyage-4-nano`, and say which in the README.  
   **Done when:** the README has one row each for BM25, vectors and hybrid, with recall@5 and MRR, and one line on what the hybrid fixed and what it didn't.
 
 - [ ] **6. Add context to each chunk, then run the held-out set** (medium)  
@@ -93,7 +93,7 @@ A chunk is the unit you retrieve. Two choices matter most. Keep each chunk an ex
 
 ### What Anthropic measured
 
-Anthropic's contextual retrieval write-up reports, on its own test sets, the share of queries where a relevant chunk was missing from the top 20 ([Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval)):
+Anthropic's contextual retrieval write-up reports, on its own test sets, the share of relevant chunks missing from the top 20 results, which is 1 minus recall@20 ([Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval)):
 
 | Setup, as reported | Failed retrievals in the top 20 |
 |---|---|

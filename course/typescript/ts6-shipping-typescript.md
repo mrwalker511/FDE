@@ -32,7 +32,7 @@ That page also warns that "Node.js was not designed to run as PID 1", the first 
 
 ### Secrets and dependencies
 
-Secrets come from the runtime, as in week 11's lesson: Secret Manager mounted as environment variables, never baked into the image or the repo. And every package you install is code you run. Keep the list short, read what a new dependency pulls in (`npm ls --all`), and run `npm audit` before a release.
+Secrets come from the runtime, as in week 11's lesson: Secret Manager secrets exposed as environment variables, never baked into the image or the repo. And every package you install is code you run. Keep the list short, read what a new dependency pulls in (`npm ls --all`), and run `npm audit` before a release.
 
 ## Worked example: what the `SIGTERM` handler buys you
 

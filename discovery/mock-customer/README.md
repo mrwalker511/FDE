@@ -88,6 +88,6 @@ Give yourself a point for each one your artifacts got right. 10 or more is a str
 - [ ] You found that a new vendor security review takes about 13 weeks, and that building inside Kestrel's tenant on the already-approved model service avoids most of it.
 - [ ] You found that your own company needs a BAA before you see PHI, and you planned to build on synthetic data while it's signed.
 - [ ] You found that the FHIR API doesn't expose documents, and that notes come from the nightly reporting extract.
-- [ ] You found the substance use treatment records that must be excluded under 42 CFR Part 2.
+- [ ] You found the substance use treatment records (42 CFR Part 2) that Kestrel requires you to exclude.
 - [ ] Your risk log puts data access, the BAA and the security review at the top, each with an owner and a date.
 - [ ] You wrote down the slices you didn't pick, as the expansion story.

@@ -10,7 +10,7 @@ Six 45-minute drills, each a prompt an FDE interviewer could plausibly give, wit
 |---|---|---|---|
 | 1 | [Payer policy retrieval for prior auth](01-payer-policy-rag.md) | RAG over messy documents, citations, freshness | OpenAI: a retrieval layer over a customer's private knowledge base |
 | 2 | [A denial appeal agent](02-appeal-agent.md) | Tool-using agents, when not to use one, human approval | Anthropic: MCP tooling and output reliability |
-| 3 | [Evals for clinical summaries](03-evals-clinical-summaries.md) | Designing an eval suite from error analysis, judges, gates | OpenAI and Anthropic: evaluation design |
+| 3 | [Evals for clinical summaries](03-evals-clinical-summaries.md) | Designing an eval suite from error analysis, judges, gates | OpenAI: evaluation design (Anthropic's job post asks for eval frameworks) |
 | 4 | [Claude inside a hospital's cloud tenant](04-deploy-in-customer-tenant.md) | Deployment in the customer's environment, PHI, security review | Anthropic: security and compliance for a regulated customer |
 | 5 | [10x traffic overnight](05-scale-latency-cost.md) | Throughput, latency, cost, batching, idempotency | OpenAI: batching LLM queries; a 10x traffic jump |
 | 6 | [A long-running task over a huge document](06-long-running-context.md) | Context management, checkpointing, timeouts | Anthropic: a long-running task that risks timing out; context on a large document |

@@ -25,7 +25,7 @@ Every test in this repo runs without an API key, so you can start before your AP
 | Python | 3.12 or newer (Mython needs 3.12; uv installs it for you) | `uv python list` |
 | Docker | Any recent | `docker run --rm hello-world` |
 | make | Any | `make --version` |
-| Node.js | 26, the current LTS line (24.12 or newer works) | `node --version` |
+| Node.js | 26, the newest LTS line (24.12 or newer works) | `node --version` |
 | npm | The one that comes with Node | `npm --version` |
 
 On Windows, `make` isn't installed by default. Mython's README gives the uv commands that do the same thing.

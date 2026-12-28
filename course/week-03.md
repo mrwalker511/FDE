@@ -28,14 +28,14 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 ### Part 2: build
 
 - [ ] **3. Generate 100 synthetic letters** (long)  
-  Build the grid from the lesson (reason, payer type, specialty, letter style) and have Claude write one letter per grid cell. Save one JSON object per line in `data/letters.jsonl`:
+  Build the grid from the lesson (reason, payer type, specialty, letter style). It has 288 cells, so pick 100 combinations that use every value of every dimension several times, and have Claude write one letter per combination. Save one JSON object per line in `data/letters.jsonl`:
 
   ```json
   {"id": "d-001", "input": "<the letter>", "expected": "out_of_network", "tags": ["cardiology", "medicaid"], "split": "dev"}
   ```
 
   Mark 70 letters `"split": "dev"` and 30 `"split": "test"`, spread across reasons.  
-  **Done when:** `wc -l data/letters.jsonl` prints 100 and `grep -c '"test"' data/letters.jsonl` prints 30.
+  **Done when:** `wc -l data/letters.jsonl` prints 100 and `grep -c '"split": "test"' data/letters.jsonl` prints 30.
 
 ### Part 3: the main build
 
@@ -62,7 +62,8 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
 ### Wrap-up
 
-- [ ] **9. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes. Then, for [spaced review](how-this-course-teaches.md#2-spaced-review), answer one question from [week 2](week-02.md#self-check) without looking.
+- [ ] **9. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes. Then, for [spaced review](how-this-course-teaches.md#2-spaced-review), answer one question from [week 2](week-02.md#self-check) without looking.  
+  **Done when:** you got at least 4 of 5 self-check questions right, or reread the parts you missed.
 
 ### Optional: interview rep
 

@@ -40,7 +40,7 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   **Done when:** recall, precision and the citation rate are in the README as the baseline.
 
 - [ ] **7. Read the misses and make one improvement** (long)  
-  Group the misses into categories. Fix retrieval problems in SQL and instruction problems in the prompt.  
+  Run the ground truth queries for a batch of dev patients (any not in the held-out 100), score them, and group their misses into categories. Leave the held-out patients unread until week 8's final score. Fix retrieval problems in SQL and instruction problems in the prompt.  
   **Done when:** at least one change raised the score.
 
 ### At work
@@ -86,7 +86,7 @@ The project's starting targets are recall of at least 98% and precision of at le
 
 ### Worked example: scoring one patient, then all of them
 
-Ground truth for patient 77 lists four active medications: lisinopril, metformin, atorvastatin, albuterol. The summary lists lisinopril, metformin, atorvastatin and ibuprofen, each with a cited ID. The ibuprofen line cites a `MedicationRequest` whose latest status is `stopped`.
+Ground truth for patient 77 lists four active medications: lisinopril, metformin, atorvastatin, albuterol. The summary lists lisinopril, metformin, atorvastatin and ibuprofen, each with a cited ID. The ibuprofen line cites a `MedicationRequest` with status `completed`, which is how Synthea marks a prescription that has ended.
 
 - True positives: 3 (lisinopril, metformin, atorvastatin)
 - Missed (false negatives): 1 (albuterol)
@@ -103,7 +103,7 @@ Across all 100 held-out patients, add up the counts before dividing (this is cal
 
 Recall = 412 / (412 + 21) = **95.2%**. Precision = 412 / (412 + 9) = **97.9%**. Precision is above the starting target; recall is below it.
 
-Now do week 3 again on the 21 misses: read them and group them. Say 14 are inhalers and other as-needed drugs the prompt treated as unimportant. That's one prompt sentence ("list every active medication, including as-needed ones"), one rerun, and probably most of your gap. The ibuprofen-style errors tell you something different: the retrieval passed a stopped prescription into the prompt. Fix that in the SQL, not the prompt.
+Now do week 3 again, on dev patients so the held-out 100 stay a fair test: score a batch of dev patients the same way, read their misses and group them. Say most are inhalers and other as-needed drugs the prompt treated as unimportant. That's one prompt sentence ("list every active medication, including as-needed ones"), one rerun, and probably most of your gap. The ibuprofen-style errors tell you something different: the retrieval passed an ended prescription into the prompt. Fix that in the SQL, not the prompt.
 
 ## Self-check
 

@@ -81,4 +81,4 @@ An estimate. The readout replaces it with measured numbers.
 
 ## 8. Decision rule
 
-At the readout, Dana expands to the rest of advanced imaging, then to cardiology and sleep studies, if on held-out real packets gap recall reaches 95%, citations resolve 100% and criterion status reaches 90%; if in the four-week pilot the median packet takes 20 minutes or less and 80% of gaps reach the clinic within one business day; and if no guardrail is broken. The denial rate is reported as an early signal, not a pass or fail.
+At the readout, Dana expands to the rest of advanced imaging, then to cardiology and sleep studies, if on held-out real packets gap recall reaches 95%, citations resolve 100% and criterion status reaches 90%; if in the three-week pilot the median packet takes 20 minutes or less and 80% of gaps reach the clinic within one business day; and if no guardrail is broken. The denial rate is reported as an early signal, not a pass or fail.

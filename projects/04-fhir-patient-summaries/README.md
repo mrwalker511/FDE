@@ -37,4 +37,6 @@
 
 **Publish it:** the repo, an architecture diagram, and a write-up on grading clinical summaries against the record. Put a banner at the top: synthetic data, not for clinical use.
 
+The 12-week course trims this to 300 patients with 100 held out, a judge checked on 20 summaries, and no stretch goals beyond the week 8 review screen; see the [syllabus](../../docs/3-month-plan.md#what-was-cut-trimmed-or-moved).
+
 Previous: [3. Provider lookup MCP server](../03-provider-lookup-mcp-server/README.md) · Next: [5. Claims agent](../05-claims-analytics-agent/README.md)

@@ -36,7 +36,7 @@ See the [success metrics](success-metrics.md) and the [metrics worksheet](metric
 | 4 to 6 | Build and improve on synthetic data | Synthetic held-out scores meet the eval targets; architecture review passed; BAA signed |
 | 7 | Deploy in Kestrel's tenant; label real historical packets | Real held-out baseline recorded |
 | 8 | Improve on real data | Real held-out scores meet the eval targets |
-| 9 to 11 | Pilot with three specialists and one nurse | Pilot users finish real packets with it for four weeks |
+| 9 to 11 | Pilot with three specialists and one nurse | Pilot users finish real packets with it for three weeks |
 | 12 | Readout | Dana decides to expand, change or stop |
 
 ## Risks and open questions

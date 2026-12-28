@@ -18,9 +18,9 @@ Because the types are gone at runtime, **a type can't protect you from data you 
 
 | Python | TypeScript | Note |
 |---|---|---|
-| `uv`, `pyproject.toml`, `uv.lock` | `npm`, `package.json`, `package-lock.json` | `npm ci` installs exactly the lockfile, like `uv sync --frozen` |
-| `mypy --strict` | `"strict": true` in `tsconfig.json`, checked by `tsc --noEmit` | Strict mode turns on the checks that catch most bugs ([TSConfig: strict](https://www.typescriptlang.org/tsconfig/#strict)) |
-| `pytest` | `vitest` | Same shape: `describe`, `it`, `expect` |
+| `uv`, `pyproject.toml`, `uv.lock` | `npm`, `package.json`, `package-lock.json` | `npm ci` installs exactly the lockfile and fails if it's out of date, like `uv sync --locked` |
+| `mypy --strict` | `"strict": true` in `tsconfig.json`, checked by `tsc --noEmit` | Strict mode turns on a family of stricter checks, such as null checks ([TSConfig: strict](https://www.typescriptlang.org/tsconfig/#strict)) |
+| `pytest` | `vitest` | Tests are `it(...)` blocks grouped in `describe(...)`, and `expect(x).toBe(y)` takes the place of `assert` |
 | `@dataclass(frozen=True)` | `interface` or `type` with `readonly` fields | Only a type, no class needed |
 | `typing.Protocol` | `interface` | Both are structural: anything with the right shape fits |
 | `str \| None` | `string \| undefined` (or `\| null`) | Strict mode makes you handle the missing case |
@@ -45,7 +45,7 @@ A union such as `string | number` or `{ kind: "ok" } | { kind: "error" }` says a
 In Python, calling an `async def` function only creates a coroutine; it doesn't run until you await it or schedule it ([Coroutines and Tasks](https://docs.python.org/3/library/asyncio-task.html#coroutines)). In JavaScript, calling an `async` function starts it right away and returns a Promise ([Using promises, MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises)). Two things follow:
 
 - `const a = fetchA(); const b = fetchB(); await a; await b;` runs both at the same time. Often that's what you want.
-- A Promise you never await can fail with nobody listening. Drill [ts-04](../../interview-prep/coding-ts/04_debug_async/README.md) is three bugs of exactly this kind.
+- A Promise you never await can fail with nobody listening. Drill [ts-04](../../interview-prep/coding-ts/04_debug_async/README.md) has four bugs, and three of them come from how Promises behave.
 
 ## Worked example: turning untrusted JSON into a typed value
 
@@ -65,8 +65,10 @@ function parseEvent(raw: unknown): ClaimEvent {
   // 3. Switch on the discriminant, and check each member's own fields.
   switch (obj.kind) {
     case "submitted":
-      if (!Number.isInteger(obj.amountCents)) throw new Error("amountCents must be an integer");
-      return { kind: "submitted", claimId: obj.claimId, amountCents: obj.amountCents as number };
+      if (typeof obj.amountCents !== "number" || !Number.isInteger(obj.amountCents)) {
+        throw new Error("amountCents must be an integer");
+      }
+      return { kind: "submitted", claimId: obj.claimId, amountCents: obj.amountCents };
     case "denied":
       if (typeof obj.reason !== "string") throw new Error("reason must be a string");
       return { kind: "denied", claimId: obj.claimId, reason: obj.reason };
@@ -78,9 +80,9 @@ function parseEvent(raw: unknown): ClaimEvent {
 
 Three things to notice:
 
-1. **The only cast is `as Record<string, unknown>`,** and it's safe, because step 1 proved `raw` is a non-null object. Every field is still `unknown` until it's checked.
+1. **The only cast is `as Record<string, unknown>`,** and it's safe, because step 1 proved `raw` is a non-null object. Every field is still `unknown` until it's checked. `Number.isInteger` alone doesn't narrow the type, which is why the `typeof` check comes first.
 2. **The return type does the rest.** If you return `{ kind: "denied", claimId }` and forget `reason`, `tsc` reports it.
-3. **Money is in integer cents.** JavaScript has one number type, a 64-bit float, so `0.1 + 0.2` isn't `0.3`. Keep money as integer cents, as the drill does.
+3. **Money is in integer cents.** JavaScript's `number` is a 64-bit float, so `0.1 + 0.2` isn't `0.3`. Keep money as integer cents, as the drill does.
 
 By TS3 you'll write this with zod in five lines. Doing it by hand once shows you what zod does for you.
 
@@ -90,7 +92,7 @@ By TS3 you'll write this with zod in five lines. Doing it by hand once shows you
 
     <details><summary>Answer</summary>
 
-    The type check. Node only strips the types and runs what's left; it never checks them. The error is real and will show up as a bug at some point.
+    The type check. Node only strips the types and runs what's left; it never checks them. Treat the error as real: it marks code that can misbehave at runtime, and Node won't warn you.
 
     </details>
 
@@ -106,7 +108,7 @@ By TS3 you'll write this with zod in five lines. Doing it by hand once shows you
 
     <details><summary>Answer</summary>
 
-    TypeScript is structurally typed. Both have a `complete` method with the same signature, so both fit the `LLMClient` interface. It's the same idea as Python's `Protocol`.
+    TypeScript is structurally typed. Both have a `complete` method that fits the `LLMClient` signature (`FakeClient`'s ignores the options argument, and a method with fewer parameters still fits), so both satisfy the interface. It's the same idea as Python's `Protocol`.
 
     </details>
 

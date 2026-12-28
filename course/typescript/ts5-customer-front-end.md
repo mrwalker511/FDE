@@ -8,7 +8,7 @@
 
 ### Why an FDE builds screens
 
-Your readout this week tells an executive what the patient summaries do. The people who will use them every day, nurses and care coordinators, decide whether they trust them, and they decide by looking. A screen that shows each summary line next to the record it came from turns "trust us, the eval says 92%" into "check any line in two seconds". The OpenAI and Palantir posts in the [track overview](README.md#why-typescript-and-how-much) ask for full-stack work for this reason. The aim here is a clear, honest screen, not a polished product.
+Your readout this week tells an executive what the patient summaries do. The people who will use them every day, nurses and care coordinators, decide whether they trust them, and they decide by looking. A screen that shows each summary line next to the record it came from turns "trust us, the eval says 92%" into "check any line in two seconds". Screens like this are part of the full-stack work the OpenAI and Palantir posts in the [track overview](README.md#why-typescript-and-how-much) ask for. The aim here is a clear, honest screen, not a polished product.
 
 ### One contract, both ends
 
@@ -22,7 +22,7 @@ React builds a page from components, functions that return markup from their pro
 
 Model the result as a discriminated union, `{ kind: "ok"; data } | { kind: "error"; message }`, as [`web/src/api.ts`](../../toolkit-ts/web/src/api.ts) does. The screen then renders by switching on `kind`, and TypeScript won't let it read `data` on an error.
 
-[Vite](https://vite.dev/guide/) is the build tool: "a dev server and a build command". In development it serves the page and forwards `/api` to the demo server; `npm run web:build` writes static files to `web/dist`, which the demo server then serves.
+[Vite](https://vite.dev/guide/) is the build tool. It has two parts, a dev server and a build command. In development it serves the page and forwards `/api` to the demo server; `npm run web:build` writes static files to `web/dist`, which the demo server then serves.
 
 ### Accessible by default
 

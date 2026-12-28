@@ -29,12 +29,12 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 ### Part 3: the main build
 
 - [ ] **4. Grade 30 explanations yourself** (medium)  
-  Mark each pass or fail in `data/judge_labels.jsonl`. Include at least 10 failures. Use 10 to tune the judge prompt and keep 20 aside.  
+  Mark each pass or fail in `data/judge_labels.jsonl`. Use 10 to tune the judge prompt (your train and dev labels, in the lesson's terms) and keep 20 aside as test labels. Put at least 10 failures in those 20, since TPR is measured on them; grade outputs from a weaker prompt if you need more failures.  
   **Done when:** 30 labels saved, 20 of them untouched.
 
 - [ ] **5. Measure the judge** (medium)  
   Port the toolkit's `judge_alignment` into Mython and run it on the 20 labels you kept aside.  
-  **Done when:** TPR and TNR are both at least 90%. If not, read the misses, tighten the prompt using the 10 tuning labels, and measure again.
+  **Done when:** TPR and TNR are both at least 90%. If not, tighten the prompt using only the 10 tuning labels and measure again. If you read the judge's misses among the 20, those labels are no longer unseen: move them to tuning and grade replacements.
 
 - [ ] **6. Record the baseline** (short)  
   Run all checks and the judge on the 30 test letters once.  
@@ -76,7 +76,7 @@ This week's module checks data at the boundary and runs project 2's eval in Type
 
   ```bash
   cd ~/code/denials_eval/ts
-  node src/evals/cli.ts --dataset ../data/cases.jsonl --split test --replay ../runs/<your trace>.jsonl \
+  node src/evals/cli.ts --dataset ../data/letters.jsonl --split test --replay ../runs/<your trace>.jsonl \
     --scorer json_valid --scorer label_allowed --scorer field_match:label
   ```
 
@@ -89,7 +89,8 @@ This week's module checks data at the boundary and runs project 2's eval in Type
 
 ### Wrap-up and checkpoint
 
-- [ ] **15. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes. Then, for [spaced review](how-this-course-teaches.md#2-spaced-review), answer one question from [week 3](week-03.md#self-check) and [week 1](week-01.md#self-check) without looking.
+- [ ] **15. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes. Then, for [spaced review](how-this-course-teaches.md#2-spaced-review), answer one question from [week 3](week-03.md#self-check) and one from [week 1](week-01.md#self-check) without looking.  
+  **Done when:** you got at least 4 of 5 self-check questions right, or reread the parts you missed.
 - [ ] **16. Checkpoint, Sunday Jan 24:** re-score your two focus areas in `~/fde-notes/self-assessment.md` with evidence.
 
 ### Optional: interview rep

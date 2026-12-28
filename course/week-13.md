@@ -29,7 +29,7 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 ### Part 2: build
 
 - [ ] **3. Read the plans of the claims agent's slowest questions** (medium)  
-  In your [project 5](../projects/05-claims-analytics-agent/README.md) repo, time each gold question's reference SQL and pick the three slowest. Run each under `EXPLAIN ANALYZE` and save the plans to `docs/plans/`. In Postgres, add `BUFFERS` too. Write one line per plan: the step that took the most time, and whether its estimated rows were close to the actual rows.  
+  In your [project 5](../projects/05-claims-analytics-agent/README.md) repo, time each gold question's reference SQL and pick the three slowest. Run each under `EXPLAIN ANALYZE` and save the plans to `docs/plans/`. In Postgres 17 or older, write `EXPLAIN (ANALYZE, BUFFERS)`; Postgres 18 and later include buffers with `ANALYZE` on their own. Write one line per plan: the step that took the most time, and whether its estimated rows were close to the actual rows.  
   **Done when:** three plans are saved, each with its one-line reading.
 
 ### Part 3: the main build
@@ -83,7 +83,7 @@ The trap is the default frame. With an `ORDER BY` and no frame clause, SQLite an
 
 ### Reading a plan
 
-A query plan is the database's recipe for your query. `EXPLAIN` shows the plan it would use, with the planner's estimates: in Postgres, the estimated cost, the estimated number of rows, and their average width ([Postgres: Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)). `EXPLAIN ANALYZE` runs the query and adds what really happened: actual time, actual rows and the number of loops. Because it runs the statement, wrap an `INSERT`, `UPDATE` or `DELETE` in `BEGIN` and `ROLLBACK` before you analyze it, as the same page says. `BUFFERS` adds how much data came from memory and how much from disk. DuckDB's `EXPLAIN ANALYZE` also runs the query, and shows each operator's time with its estimated and actual row counts ([DuckDB](https://duckdb.org/docs/1.5/guides/meta/explain_analyze)).
+A query plan is the database's recipe for your query. `EXPLAIN` shows the plan it would use, with the planner's estimates: in Postgres, the estimated cost, the estimated number of rows, and their average width ([Postgres: Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)). `EXPLAIN ANALYZE` runs the query and adds what really happened: actual time, actual rows and the number of loops. Because it runs the statement, wrap an `INSERT`, `UPDATE` or `DELETE` in `BEGIN` and `ROLLBACK` before you analyze it, as the same page says. `BUFFERS` adds how many data blocks were found in Postgres's cache (hit) and how many had to be read from outside it; since Postgres 18 it comes with `ANALYZE` by default ([Postgres: EXPLAIN](https://www.postgresql.org/docs/current/sql-explain.html)). DuckDB's `EXPLAIN ANALYZE` also runs the query, and shows each operator's time with its estimated and actual row counts ([DuckDB](https://duckdb.org/docs/1.5/guides/meta/explain_analyze)).
 
 Three things to look for, in order:
 

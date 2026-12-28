@@ -39,7 +39,7 @@ When you bind to `127.0.0.1` for local testing, the SDK's `localhostHostValidati
 
 A tool that calls an outside API, like project 3's NPI Registry lookup, has three jobs beyond the call itself:
 
-1. **A timeout.** `fetch` has none by default. Pass `signal: AbortSignal.timeout(10_000)`, so a slow registry fails in 10 seconds instead of hanging the model's turn.
+1. **A timeout.** Node's `fetch` has no overall timeout, and its built-in waits for headers and between body chunks are 5 minutes each ([undici](https://undici.nodejs.org/GettingStarted)). Pass `signal: AbortSignal.timeout(10_000)`, so a slow registry fails in 10 seconds instead of hanging the model's turn.
 2. **A schema for the response.** The registry is outside data, so parse it (TS3). Describe only the fields you use: zod drops the rest, and a new field the registry adds won't break you.
 3. **Errors the model can act on.** The NPI Registry answers some bad requests with HTTP 200 and an `Errors` list, for example `{"Errors":[{"description":"Field state requires additional search criteria",...}]}`. The spec separates protocol errors (an unknown tool, a malformed request) from tool execution errors, which go back as a normal result with `isError: true` so "language models can use [them] to self-correct and retry" ([MCP spec, Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)). So the tool handler catches the error from the call and returns it as text with `isError: true`, rather than letting it escape.
 
@@ -133,7 +133,7 @@ Check every field name against your own recorded fixtures, not against this page
 
     <details><summary>Answer</summary>
 
-    Without it, `fetch` waits as long as the connection stays open, and the model's turn hangs. With it, the call fails after the timeout with an error the tool can report, and the model can tell the user or try again.
+    Without it, `fetch` can wait minutes for a registry that's slow to answer, and the model's turn hangs. With it, the call fails after the timeout with an error the tool can report, and the model can tell the user or try again.
 
     </details>
 

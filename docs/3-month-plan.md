@@ -50,7 +50,7 @@ You also finish with three discovery maps, twelve field notes entries, a re-scor
 
 ## What was cut, trimmed or moved
 
-Five projects stay in a smaller form, the production project shrinks to one week, and the capstone moves to months 4 to 6. The rule was simple: keep whatever closes the plan's four gaps (shipped Python, evals, agents and MCP, public work), and move whatever depends on having that record first.
+Five projects stay in a smaller form, the production project shrinks to one week, and the capstone moves to after week 18. The rule was simple: keep whatever closes the plan's four gaps (shipped Python, evals, agents and MCP, public work), and move whatever depends on having that record first.
 
 | Original | In the 12 weeks | Why |
 |---|---|---|
@@ -60,7 +60,7 @@ Five projects stay in a smaller form, the production project shrinks to one week
 | [4. FHIR patient summaries](../projects/04-fhir-patient-summaries/README.md) | Kept. 300 patients instead of 1,000, 100 held out instead of 200, judge checked on 20, no stretch goals | Your healthcare showpiece and clearest edge, so it gets the most time |
 | [5. Claims analytics agent](../projects/05-claims-analytics-agent/README.md) | Kept. 30 gold questions instead of 60, no MCP wrapper or charts | It is the only true tool-using agent before the capstone |
 | [6. Production deploy](../projects/06-patient-summaries-production/README.md) | Cut to one week in the core: Docker, one managed cloud service, and the eval gate in CI. Weeks 16 and 18 add infrastructure as code and tracing | Dashboards, alerts and the game day need weeks of their own, so they come after week 18. The TypeScript review screen is built in week 8 and deployed in week 11 |
-| [7. Appeal assistant capstone](../projects/07-denied-claim-appeal-assistant/README.md) | Moved to months 4 to 6 | It assembles projects 2 to 6 and runs a full engagement, which can't be done well in what's left |
+| [7. Appeal assistant capstone](../projects/07-denied-claim-appeal-assistant/README.md) | Moved to after week 18 (May to July) | It assembles projects 2 to 6 and runs a full engagement, which can't be done well in what's left |
 
 **From the plan itself**
 

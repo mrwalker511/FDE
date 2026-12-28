@@ -36,10 +36,11 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 ### Part 3: the main build
 
 - [ ] **4. Deploy** (long)  
-  One managed container service, managed Postgres, and the API key in a secrets manager. On Google Cloud, start from the toolkit's [deploy script](../toolkit/deploy/deploy-cloud-run.sh) and run it with `--dry-run` first:
+  One managed container service, managed Postgres, and the API key in a secrets manager. On Google Cloud, copy the toolkit's [deploy script](../toolkit/deploy/deploy-cloud-run.sh) into `deploy/`, create the secret as its header shows, and run it with `--dry-run` first. `SECRETS` mounts the key as an environment variable, pinned to a version:
 
   ```bash
-  PROJECT_ID=your-project REGION=us-central1 SERVICE=summaries deploy/deploy-cloud-run.sh --dry-run
+  PROJECT_ID=your-project REGION=us-central1 SERVICE=summaries \
+    SECRETS=ANTHROPIC_API_KEY=anthropic-api-key:1 deploy/deploy-cloud-run.sh --dry-run
   ```
 
   **Done when:** the deployed service returns a summary, and the key is nowhere in the image or repo.

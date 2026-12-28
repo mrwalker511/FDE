@@ -34,4 +34,6 @@
 
 **Publish it:** the repo and a write-up on where the agent beat one-shot SQL and where it still fails. Say in it that DE-SynPUF is synthetic and, as CMS warns, has very limited value for conclusions about real Medicare beneficiaries, so the findings show the agent works, not what drove real costs.
 
+The 12-week course trims this to 30 gold questions with 10 held out, and leaves out the MCP wrapper and `make_chart`; see the [syllabus](../../docs/3-month-plan.md#what-was-cut-trimmed-or-moved).
+
 Previous: [4. Patient summaries](../04-fhir-patient-summaries/README.md) · Next: [6. Production deploy](../06-patient-summaries-production/README.md)

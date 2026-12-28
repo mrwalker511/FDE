@@ -35,7 +35,7 @@ Two facts from outside job posts:
 | [TS5. A front end a customer can use](ts5-customer-front-end.md) | 8 | A review screen for project 4's summaries, with citations | [`src/demo/`, `web/`](../../toolkit-ts/src/demo/) |
 | [TS6. Shipping TypeScript](ts6-shipping-typescript.md) | 11 | The review screen in a container, deployed next to the summaries | [`deploy/Dockerfile`](../../toolkit-ts/deploy/Dockerfile) |
 
-Weeks 3, 6, 7, 9, 10 and 12 have no TypeScript build. Their optional interview reps include a [TypeScript drill](../../interview-prep/coding-ts/README.md) instead, so the language stays in use between modules, which is [spaced practice](../how-this-course-teaches.md#2-spaced-review).
+Weeks 3, 6, 7, 9, 10 and 12 have no TypeScript build. Their optional interview reps include a [TypeScript drill](../../interview-prep/coding-ts/README.md) instead, so the language stays in use between modules, which is [spaced practice](../how-this-course-teaches.md#2-spaced-review). In the depth unit, weeks 16 to 18 each add one short TypeScript step that reuses this track's code.
 
 ## How each module works
 

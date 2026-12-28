@@ -13,7 +13,7 @@ One guide for every discovery conversation, with a section for each stakeholder 
 5. **Write down their words.** Quote the nouns and verbs they use. Those words become your data model, your prompts and your eval labels.
 6. **Leave every call with a next step and a name.** A document, an introduction, an access request, a date.
 
-These are the [Mom Test](https://mtlynch.io/book-reports/the-mom-test/) rules from the [FDE plan](../docs/fde-plan.md), plus observation.
+Rules 1 to 3 are the three [Mom Test](https://mtlynch.io/book-reports/the-mom-test/) rules from the [FDE plan](../docs/fde-plan.md), and rule 6 is the book's advice to end each meeting with a commitment or next step. Rules 4 and 5 add observation and note-taking.
 
 ## Questions that go wrong, and better ones
 

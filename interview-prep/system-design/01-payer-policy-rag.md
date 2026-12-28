@@ -14,14 +14,14 @@ Use these only after you've asked. If you didn't ask, that's a scoping miss.
 
 | If you ask | The interviewer says |
 |---|---|
-| Which payers and services? | Start with MRI and CT for Payers A, B and C. That's about 1,270 orders a month and 68% of imaging volume. |
+| Which payers and services? | Start with MRI and CT for Payers A, B and C. They're 68% of imaging volume: about 860 of the 1,270 imaging orders a month. |
 | How many policy documents? | About 140 PDFs and pages across the three payers, 5 to 60 pages each. Some are scans. Each payer updates some policies every quarter. |
 | Who uses the answer? | Nine specialists and Rosa, the lead. They need to see the exact policy text. Rosa reviews any change to the criteria. |
 | What does a wrong answer cost? | A missed requirement means a denial, about 50 minutes of rework and a rescheduled scan. An extra requirement wastes a specialist's time but doesn't cause a denial. |
 | Does it need patient data? | Not for this part. Policies are public or payer-provided. Matching the criteria to a chart is a separate system. |
 | Where does it run? | Kestrel's cloud tenant. The model service there is approved. |
 | Latency? | A specialist looks up a policy while working an order. Under five seconds is fine. |
-| Do payers have an API for this? | Payer C (Medicare Advantage) is covered by the CMS prior authorization rule (CMS-0057-F), which requires a Prior Authorization API by Jan 1, 2027. Nobody knows yet whether Payer C's will be live on time or cover imaging documentation rules. Payers A and B are commercial and aren't covered. |
+| Do payers have an API for this? | Payer C (Medicare Advantage) is covered by the CMS prior authorization rule (CMS-0057-F), which requires a Prior Authorization API by Jan 1, 2027. Nobody knows yet whether Payer C's will be live on time or cover imaging documentation rules. Payers A and B are commercial employer plans, which the rule doesn't cover (it covers Medicare Advantage, Medicaid and CHIP, and plans sold on the federal exchanges). |
 
 ## Worked answer
 
@@ -32,7 +32,7 @@ The real product is a correct, current, cited list of criteria per payer and pro
 ### 2. Numbers
 
 - About 140 documents, say 3,000 pages. At roughly 600 tokens a page that's under 2 million tokens. Small. Re-processing everything costs little, so I can afford to re-extract whenever a document changes.
-- Lookups: 1,270 orders a month is about 60 a working day. Load is not the problem. Correctness and freshness are.
+- Lookups: about 860 orders a month is about 40 a working day. Load is not the problem. Correctness and freshness are.
 
 ### 3. The simplest version that works
 

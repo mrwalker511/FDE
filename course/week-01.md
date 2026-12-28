@@ -71,7 +71,8 @@ The [TypeScript track](typescript/README.md) runs alongside the Python work. Thi
   Read [TS1: TypeScript for Python developers](typescript/ts1-for-python-developers.md), including its worked example.  
   **Done when:** you can name the four differences it covers (types are erased, `unknown` over `any`, structural typing, Promises start at once) and answer its self-check.
 
-- [ ] **10. Check that the TypeScript toolkit runs** (short)
+- [ ] **10. Check that the TypeScript toolkit runs** (short)  
+  This is [setup step 4](../README.md#start-here); if it passed this week, tick this box. Otherwise run:
 
   ```bash
   cd ~/code/FDE/toolkit-ts && npm ci && npm run check && npm run eval
@@ -125,13 +126,13 @@ Top FDE teams want a production-grade engineer who can run discovery, ship an LL
 | Prove it works with evals | Weeks 3 and 4, then every project after |
 | Make the one-off reusable | Mython, which every project imports and grows |
 
-The Pragmatic Engineer's report on FDE teams puts the evals point bluntly: OpenAI calls a project successful when it's in production and holding its eval scores ([Pragmatic Engineer](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers)). Keep that definition of done in mind all 12 weeks.
+The Pragmatic Engineer's report on FDE teams puts the evals point bluntly: OpenAI's head of forward deployed engineering counts a project as delivered when it's in production and holding its eval scores ([Pragmatic Engineer](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers)). Keep that definition of done in mind all 12 weeks.
 
 ### Evidence, not feelings
 
 A self-assessment is only useful if it's honest. The plan's rule is simple: no evidence means the score is a 2 at most. "I know SQL" is a feeling. "I built the claims dashboard my VP uses every Monday" is evidence. Write the evidence first, then pick the score that it supports.
 
-You'll re-score your two lowest areas at each checkpoint (Jan 24, Feb 21, Mar 21). Picking two areas, not five, keeps your effort focused.
+You'll re-score your two lowest areas at each checkpoint (Jan 24, Feb 21, Mar 21 and May 2). Picking two areas, not five, keeps your effort focused.
 
 ### Reading an unfamiliar codebase
 
