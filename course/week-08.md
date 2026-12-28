@@ -8,7 +8,7 @@
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/fde-starter` and `~/fde-notes`.
 
 ### Part 1: learn and start
 
@@ -58,9 +58,11 @@ This week's module builds the screen a clinician would use to check the summarie
   Make `~/code/patient_summaries/review` with `new-ts-project.sh`, keep `src/demo/` and `web/` as your start, and replace the letter form. Put the shape of `review.json` in `contract.ts` as a zod schema. The screen lists a patient's lines, opens the cited resource for any line, and records agree or disagree for the line, which the server appends to `data/review_labels.jsonl`. Bind to `127.0.0.1` only, and put the synthetic-data banner on every page. Test the API handler and the contract, as the demo's tests do.  
   **Done when:** the tests and `npm run check` pass, and you've recorded at least 10 agree or disagree labels with it. Next time you grade summaries for the judge, as in step 5, grade them here.
 
-### At work
+### Practice engagement
 
-- [ ] **11. Keep improving against the eval, and confirm the deploy path and its approvals for week 9.** Check nothing on the [security review list](../discovery/risks-and-data-access.md#4-security-review) is still open.
+- [ ] **11. Get the pilot through security review** (medium)  
+  Role-play [Priya Raman](../discovery/mock-customer/personas.md) with the [role-play prompt](../discovery/mock-customer/README.md#role-play-with-claude) and ask what she needs to approve a pilot. Draw what she asks for: an architecture diagram, a data flow that shows where PHI goes, and the list of services. Check nothing on the [security review list](../discovery/risks-and-data-access.md#4-security-review) is still open.  
+  **Done when:** the three pieces are in `~/fde-notes/kestrel/`, and every open item on the list has an owner in your risk log.
 
 ### Wrap-up and checkpoint
 

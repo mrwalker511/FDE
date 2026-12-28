@@ -8,7 +8,7 @@
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/fde-starter` and `~/fde-notes`.
 
 ### Part 1: learn and start
 
@@ -52,10 +52,11 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   Read [`toolkit-ts/src/mcp/auth.ts`](../toolkit-ts/src/mcp/auth.ts) and its tests, and compare it with your Python verifier. In both languages the SDK does the HTTP side (`requireBearerAuth` in TypeScript, `AuthSettings` and your `TokenVerifier` in Python); you only write the check.  
   **Done when:** you can name one check your Python version does that the TypeScript one doesn't, or the other way round.
 
-### At work
+### Practice engagement
 
-- [ ] **8. Find out how your company does single sign-on.** In work hours, find out which identity provider your company uses and whether the apps you build sign people in with OpenID Connect or SAML. Keep the details out of these repos.  
-  **Done when:** your field note says which, and who approves a new app.
+- [ ] **8. Ask Priya how people and services sign in** (short)  
+  Role-play [Priya Raman](../discovery/mock-customer/personas.md) and ask which identity provider Kestrel uses, whether apps sign people in with OpenID Connect or SAML, how services get credentials, and who approves a new app.  
+  **Done when:** your field note answers each question, and says which of this week's token checks would change for Kestrel.
 
 ### Wrap-up
 
@@ -122,7 +123,7 @@ TOKEN=$(node -e '
 const { createHmac } = require("node:crypto");
 const b64 = (v) => Buffer.from(JSON.stringify(v)).toString("base64url");
 const body = `${b64({ alg: "HS256", typ: "JWT" })}.${b64({ iss: "https://auth.example.test",
-  aud: "http://127.0.0.1:8765/mcp", sub: "matt-test", scope: "npi:read",
+  aud: "http://127.0.0.1:8765/mcp", sub: "learner-test", scope: "npi:read",
   exp: Math.floor(Date.now() / 1000) + 600 })}`;
 console.log(`${body}.${createHmac("sha256", "local-test-secret").update(body).digest("base64url")}`);
 ')
@@ -157,7 +158,7 @@ With the token, which is signed by the same secret, for audience `http://127.0.0
 
 ```json
 {"audit":{"time":"2027-04-19T15:02:11.204Z","method":"tools/call","name":"validate_npi","subject":null,"client":null,"allowed":false,"status":401}}
-{"audit":{"time":"2027-04-19T15:02:14.871Z","method":"tools/call","name":"validate_npi","subject":"matt-test","client":"matt-test","allowed":true,"status":200}}
+{"audit":{"time":"2027-04-19T15:02:14.871Z","method":"tools/call","name":"validate_npi","subject":"learner-test","client":"learner-test","allowed":true,"status":200}}
 ```
 
 The tests in `toolkit-ts/tests/auth.test.ts` make the other refusals: another service's token, an expired one, one with no expiry, another issuer, a forged signature, an unsigned token, and a token without the scope.

@@ -8,7 +8,7 @@
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/fde-starter` and `~/fde-notes`.
 
 ### Part 1: learn and start
 
@@ -43,9 +43,11 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   Run the ground truth queries for a batch of dev patients (any not in the held-out 100), score them, and group their misses into categories. Leave the held-out patients unread until week 8's final score. Fix retrieval problems in SQL and instruction problems in the prompt.  
   **Done when:** at least one change raised the score.
 
-### At work
+### Practice engagement
 
-- [ ] **8. Improve against the eval and send the first weekly status note:** done, next, risks, decisions needed, in five lines.
+- [ ] **8. Send the first weekly status note to Dana** (short)  
+  Write it as if two weeks into a pilot built on your scope: done, next, risks, decisions needed, in five lines. Then ask Claude, playing Dana, to reply to it, and fix anything she had to ask about.  
+  **Done when:** the note is five lines and Dana's reply asked no question the note should have answered.
 
 ### Wrap-up
 

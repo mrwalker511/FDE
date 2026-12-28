@@ -2,13 +2,13 @@
 
 *[Course home](README.md) · Unit 1: Foundations · Mon, Jan 11 to Sun, Jan 17 · Previous: [Week 2](week-02.md) · Next: [Week 4](week-04.md)*
 
-**Goal:** 100 labeled denial letters, a written list of how the classifier fails, and Mython's evals reading cases from a file.
+**Goal:** 100 labeled denial letters, a written list of how the classifier fails, and a case loader you wrote yourself.
 
 **Pace:** about a week, at your own pace. Each step is tagged short, medium or long so you can plan; there is no time limit.
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/fde-starter` and `~/fde-notes`.
 
 ### Part 1: learn and start
 
@@ -16,11 +16,12 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   Read the [lesson](#lesson-look-at-the-data-first) below, then the [AI evals FAQ](https://hamel.dev/blog/posts/evals-faq/).  
   **Done when:** you can explain open coding, axial coding and saturation in one sentence each.
 
-- [ ] **2. Create the project** (short)  
-  Use Mython's own generator, which you fixed last week:
+- [ ] **2. Create the project from your starter kit** (short)  
+  Use the script you tested last week:
 
   ```bash
-  cd ~/code && fde new "Denials Eval" && cd denials_eval && make check
+  ~/code/fde-starter/scripts/new-engagement.sh ~/code/denials_eval "Specialty clinic billing"
+  cd ~/code/denials_eval && make install && make check
   ```
 
   **Done when:** `make check` passes in `denials_eval`.
@@ -44,21 +45,36 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   **Done when:** you've read all 100 and fixed every label the generator got wrong.
 
 - [ ] **5. Run the classifier and read the outputs** (long)  
-  Run a first prompt on the dev set only. Write a one-line note on each wrong or odd output (open coding), then group the notes into named categories with counts (axial coding) in `notes/error-analysis.md`. Keep reading past 30 until new outputs stop showing new failures.  
+  Copy `claude_classify` from `examples/denials/target.py` into `classifier.py` at the top of the project, and change it to return the model's whole JSON reply: the label and an explanation that quotes the letter. Run it on the dev set only:
+
+  ```bash
+  uv run fdekit eval run --dataset data/letters.jsonl --target classifier.py:claude_classify \
+    --scorer json_valid --scorer field_match:label --split dev --name dev-v1
+  ```
+
+  Every output is in the newest file in `runs/`. Write a one-line note on each wrong or odd output (open coding), then group the notes into named categories with counts (axial coding) in `notes/error-analysis.md`. Keep reading past 30 until new outputs stop showing new failures.  
   **Done when:** you have a table of failure categories with counts, like the [worked example](#worked-example-from-notes-to-a-taxonomy).
 
 - [ ] **6. Fix the obvious prompt gaps** (short)  
   For categories caused by a missing instruction, fix the prompt now.  
   **Done when:** each category is marked "fixed in prompt", "needs a check" or "question for the customer".
 
-- [ ] **7. Add a JSONL loader to Mython's evals** (medium)  
-  In Mython, port the toolkit's [`load_cases`](../toolkit/src/fdekit/evals/dataset.py) into `src/fde/evals/`, with tests, and run `make check`.  
-  **Done when:** loading `data/letters.jsonl` with the dev split returns 70 cases and with the test split returns 30.
+- [ ] **7. Write the case loader yourself** (medium)  
+  Open the [load_cases exercise](../toolkit/exercises/load_cases/load_cases.py), read its docstring, and write `load_cases` until its tests pass. Then compare it with the kit's own [`load_cases`](../toolkit/src/fdekit/evals/dataset.py), which your project uses, and check your data with it:
 
-### At work
+  ```bash
+  cd ~/code/FDE/toolkit && uv run pytest exercises/load_cases
+  cd ~/code/denials_eval
+  uv run python -c "from fdekit.evals import load_cases as l; print(len(l('data/letters.jsonl', split='dev')), len(l('data/letters.jsonl', split='test')))"
+  ```
 
-- [ ] **8. Get the scoping doc agreed and start the prototype.** Use [workflow steps 7 to 10](../discovery/workflow.md#7-pick-the-slice) and the [metrics worksheet](../discovery/templates/metrics-worksheet.md).  
-  **Done when:** the sponsor has agreed the scope in writing.
+  **Done when:** all 10 tests pass, the last command prints `70 30`, and your field notes say one thing the kit's version does that yours didn't, or the other way round.
+
+### Practice engagement
+
+- [ ] **8. Finish the interviews and get the scope agreed** (long)  
+  Run the two remaining interviews as role-plays, [Tom Okafor](../discovery/mock-customer/personas.md) (data owner) and [Janet Liu](../discovery/mock-customer/personas.md) (privacy officer), and add what you learn to map 1 and the risk log. Pick the slice with [workflow steps 7 to 10](../discovery/workflow.md#7-pick-the-slice), then draft the [metrics worksheet](../discovery/templates/metrics-worksheet.md) and a one-page [scoping doc](../toolkit/templates/engagement/scoping.md). Last, role-play Dana Whitfield reviewing the scope: paste the role-play prompt with Dana's name, and tell Claude you're there to get her sign-off on the attached scope.  
+  **Done when:** the scoping doc is in `~/fde-notes/kestrel/`, with Dana's agreement or a note on what she pushed back on and how you changed the scope.
 
 ### Wrap-up
 

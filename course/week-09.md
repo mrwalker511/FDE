@@ -8,7 +8,7 @@
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/fde-starter` and `~/fde-notes`.
 
 ### Part 1: learn and start
 
@@ -20,7 +20,7 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   Download all eight zip files of one DE-SynPUF sample from the [CMS page](https://cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf) and unzip them into `data/raw/`, then:
 
   ```bash
-  cd ~/code/FDE/toolkit && scripts/new-engagement.sh ~/code/claims-agent "Health plan revenue cycle"
+  ~/code/fde-starter/scripts/new-engagement.sh ~/code/claims-agent "Health plan revenue cycle"
   cd ~/code/claims-agent
   uv run --with duckdb python -c "import duckdb; c = duckdb.connect('claims.duckdb'); c.sql(\"CREATE TABLE inpatient AS SELECT * FROM read_csv_auto('data/raw/<inpatient file>.csv')\")"
   ```
@@ -52,9 +52,11 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   Read only the failures on the 20 dev questions, so the held-out 10 stay a fair test for next week.  
   **Done when:** each failure is marked "a loop could fix this" or "it couldn't", which is your prediction for next week.
 
-### At work
+### Practice engagement
 
-- [ ] **8. Deploy with logs, cost tracking and a rollback plan.** Write the rollback steps down and try them once.
+- [ ] **8. Write the pilot's rollout and rollback plan** (medium)  
+  Who uses it first, what you watch each day (logs, cost, the leading metrics from your worksheet), what makes you stop, and the exact steps to turn it off and go back to the old way. Then walk through it with Claude playing Priya, who asks what happens when it goes wrong.  
+  **Done when:** the plan fits on one page and you answered each of Priya's what-ifs from it.
 
 ### Wrap-up
 

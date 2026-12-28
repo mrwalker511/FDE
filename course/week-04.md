@@ -8,7 +8,7 @@
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/fde-starter` and `~/fde-notes`.
 
 ### Part 1: learn and start
 
@@ -16,15 +16,31 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   Read the [lesson](#lesson-binary-checks-judges-you-can-trust-and-numbers-that-hold-up) below.  
   **Done when:** you can compute TPR and TNR from a 2-by-2 table without looking.
 
-- [ ] **2. Add the code checks to Mython's evals** (medium)  
-  Add three binary checks, with tests: the output is valid JSON, the label is one of the six allowed values, and the label matches `expected`. Port from the toolkit's `json_valid` and `field_match` [scorers](../toolkit/src/fdekit/evals/scorers.py).  
-  **Done when:** `make check` passes in Mython with the new tests.
+- [ ] **2. Write the label check and add it to the project** (medium)  
+  You need three code checks: the output is valid JSON, the label is one of the six allowed values, and the label matches `expected`. The kit's [scorers](../toolkit/src/fdekit/evals/scorers.py) already have `json_valid` and `field_match`. Write the third in the [checks exercise](../toolkit/exercises/checks/checks.py):
+
+  ```bash
+  cd ~/code/FDE/toolkit && uv run pytest exercises/checks -k label
+  ```
+
+  Then add your `label_allowed` to `src/fdekit/evals/scorers.py` in `~/code/denials_eval`, register it under the name `label_allowed` by adding `"label_allowed": label_allowed(REASONS)` to `_SIMPLE`, with `REASONS` the six labels, and copy its tests into `tests/`.  
+  **Done when:** the 10 label tests pass, and `make check` passes in `denials_eval` with the check and its tests.
 
 ### Part 2: build
 
-- [ ] **3. Add a pass or fail judge** (long)  
-  Port the toolkit's `llm_judge` into Mython and write a judge prompt for one criterion: "the explanation quotes the denial reason from the letter." Define pass and fail, and include one example of each.  
-  **Done when:** the judge returns pass or fail on five sample outputs.
+- [ ] **3. Write a pass or fail judge** (long)  
+  The kit's `llm_judge` takes a client and one criterion, and puts the criterion straight into its prompt. Write the criterion for "the explanation quotes the denial reason from the letter": define pass and fail, and include one example of each. Save it as `CRITERION` in `judge.py` at the top of the project, then try it:
+
+  ```python
+  from fdekit.evals import llm_judge
+  from fdekit.llm import ClaudeClient
+  from judge import CRITERION
+
+  judge = llm_judge(ClaudeClient(effort="low"), CRITERION, name="quotes_reason")
+  # judge(case, output) returns a Score with passed and a one-sentence reason
+  ```
+
+  **Done when:** the judge returns pass or fail, with a reason, on five sample outputs.
 
 ### Part 3: the main build
 
@@ -33,8 +49,8 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   **Done when:** 30 labels saved, 20 of them untouched.
 
 - [ ] **5. Measure the judge** (medium)  
-  Port the toolkit's `judge_alignment` into Mython and run it on the 20 labels you kept aside.  
-  **Done when:** TPR and TNR are both at least 90%. If not, tighten the prompt using only the 10 tuning labels and measure again. If you read the judge's misses among the 20, those labels are no longer unseen: move them to tuning and grade replacements.
+  Write `judge_alignment` in the [checks exercise](../toolkit/exercises/checks/checks.py) (`uv run pytest exercises/checks -k alignment`), compare it with the kit's, then run the kit's `fdekit.evals.judge_alignment` on the 20 labels you kept aside.  
+  **Done when:** the 4 alignment tests pass, and TPR and TNR are both at least 90%. If not, tighten the prompt using only the 10 tuning labels and measure again. If you read the judge's misses among the 20, those labels are no longer unseen: move them to tuning and grade replacements.
 
 - [ ] **6. Record the baseline** (short)  
   Run all checks and the judge on the 30 test letters once.  
@@ -45,7 +61,7 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   **Done when:** your last few changes stopped helping.
 
 - [ ] **8. Final score, one command, release** (short)  
-  Score the test set once, make one command (such as `make eval`) rebuild every number, and tag a Mython release.  
+  Score the test set once, make one command (such as `make eval`) rebuild every number, add the confusion matrix to the report, and tag a release of the project. If you improved a piece of the kit along the way, such as `label_allowed`, copy it back to `~/code/fde-starter` and tag a new kit release too.  
   **Done when:** the README shows baseline and final scores, the confusion matrix and cost per 100 letters, all rebuilt by one command.
 
 - [ ] **9. Draft write-up 1** (medium): how you'd prove a classifier is ready for a billing team.
@@ -83,9 +99,11 @@ This week's module checks data at the boundary and runs project 2's eval in Type
   Use your own paths for the dataset and the trace.  
   **Done when:** every case passes or fails the same way in both reports, and the README says so. If one differs, find the scorer bug and add that case to its tests.
 
-### At work
+### Practice engagement
 
-- [ ] **14. Get the prototype in front of users and start its eval set.** Read outputs before writing checks, as you did this week.
+- [ ] **14. Compare with the worked example and score yourself** (medium)  
+  Now open the [worked example](../discovery/mock-customer/worked-example/README.md) and set it beside your map, risk log, metrics worksheet and scoping doc. Score the [self-check](../discovery/mock-customer/README.md#self-check).  
+  **Done when:** your score is written in `~/fde-notes/kestrel/`, with one fix to your scoping doc for each point you missed.
 
 ### Wrap-up and checkpoint
 
@@ -107,7 +125,7 @@ Each failure category from week 3 becomes one check that returns pass or fail. T
 
 Write **code checks** first, for anything a program can decide: the output is valid JSON, the label is one of the six allowed values, the label matches the expected one. They're free, fast and never wrong about what they test.
 
-Use an **LLM judge** only for what code can't decide, such as "the explanation quotes the denial reason from the letter." Give the judge one criterion, a definition of pass and fail, and a few labeled examples, and ask for a pass or fail answer. Mython's existing `LLMJudge` asks for a graded score from 0.0 to 1.0; this week you add a one-criterion pass or fail judge next to it, ported from the toolkit's [`llm_judge`](../toolkit/src/fdekit/evals/scorers.py).
+Use an **LLM judge** only for what code can't decide, such as "the explanation quotes the denial reason from the letter." Give the judge one criterion, a definition of pass and fail, and a few labeled examples, and ask for a pass or fail answer. The kit's [`llm_judge`](../toolkit/src/fdekit/evals/scorers.py) does exactly this: it asks for PASS or FAIL on the first line, then one sentence of reasoning, and counts any other reply as a fail, so a broken judge can't quietly pass outputs.
 
 ### A judge is a model, so test it
 

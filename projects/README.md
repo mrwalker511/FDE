@@ -1,27 +1,25 @@
 # FDE practice projects
 
-2026-12-24 · Matt Walker · Updated 2026-12-26
-
 *[Course home](../course/README.md) · [Syllabus](../docs/3-month-plan.md) · Used in weeks 1 to 11*
 
 The course's weekly lessons tell you which project to work on and which milestones to finish each week. Come here for the full spec of each project. The phase dates on this page come from the long-term [FDE plan](../docs/fde-plan.md); the 12-week course trims some projects and moves others, as its [syllabus](../docs/3-month-plan.md#what-was-cut-trimmed-or-moved) explains.
 
 ## How to use this doc
 
-Seven projects, each a simulated customer engagement, take you from a one-week Python release to a full multi-agent deployment. They follow the phases in [Becoming a top forward deployed engineer](../docs/fde-plan.md) and close its four gaps: shipped production Python, evals, agents and MCP servers, and public work you can point to.
+Seven projects, each a simulated customer engagement, take you from your own starter kit to a full multi-agent deployment. They follow the phases in [Becoming a top forward deployed engineer](../docs/fde-plan.md) and close its four gaps: shipped production Python, evals, agents and MCP servers, and public work you can point to.
 
 - **Build them in order.** Each project reuses code from the ones before it, so by the capstone you are assembling parts you already trust.
-- **Run each one like an engagement.** Write a one-page scoping doc before you code and a one-page readout when you finish. That keeps your strengths in scoping and exec communication sharp while you build the gaps.
-- **Use only public or synthetic data.** Every dataset named here is synthetic or public. Never put Intermedia or customer data, code or prompts in these repos.
-- **Grow Mython as you go.** Put each project in Mython or in a repo that imports it, and pull anything you reuse twice into Mython.
+- **Run each one like an engagement.** Write a one-page scoping doc before you code and a one-page readout when you finish, so the customer half of the job gets practice alongside the build.
+- **Use only public or synthetic data.** Every dataset named here is synthetic or public. Never put employer or customer data, code or prompts in these repos.
+- **Grow your starter kit as you go.** Start each project from your kit's `scripts/new-engagement.sh`, and pull anything you reuse twice back into the kit.
 - **Count a project done only when every Done when line is true**, with the numbers in its README.
-- **Healthcare is your edge.** Four of the seven use synthetic clinical or claims data, because that is your strongest vertical, and Anthropic's post names healthcare among the backgrounds that are a plus.
+- **Healthcare gives you depth.** Four of the seven use synthetic clinical or claims data, because a vertical makes the work concrete, and Anthropic's post names healthcare among the backgrounds that are a plus.
 
 ```mermaid
 flowchart LR
   subgraph P1["Phase 1, by Jan 23"]
-    A["1. Mython<br/>hardened, released"]
-    B["2. Mython evals<br/>denial classifier"]
+    A["1. Starter kit<br/>your copy, released"]
+    B["2. Denial-letter evals<br/>classifier, proven"]
     C["3. MCP server<br/>provider lookup"]
   end
   subgraph P2["Phase 2, by Mar 24"]
@@ -42,7 +40,7 @@ flowchart LR
   F --> G
 ```
 
-*Each phase builds on the last, and all seven meet in the capstone. Mython holds the reusable code that every project imports.*
+*Each phase builds on the last, and all seven meet in the capstone. Your starter kit holds the reusable code that every project starts from.*
 
 The evals module feeds the FHIR summaries, the MCP patterns feed the claims agent, and the capstone reuses the claims agent and the production stack.
 
@@ -50,15 +48,15 @@ The evals module feeds the FHIR summaries, the MCP patterns feed the claims agen
 
 ### Phase 1: foundations, by Jan 23, 2027
 
-Three small builds give you shipped, tested Python, an evals module proven on a real problem, and your first MCP server, which is the plan's 30-day goal. Aim for about a week each.
+Three small builds give you shipped, tested Python, an eval harness proven on a real problem, and your first MCP server, which is the plan's 30-day goal. Aim for about a week each.
 
-1. [Mython: a starter kit a team can install](01-mython-v0.1/README.md)
-2. [Mython evals: prove a denial-letter classifier is ready](02-mython-evals/README.md)
+1. [Your starter kit: one a team can install](01-starter-kit/README.md)
+2. [Denial-letter evals: prove a classifier is ready](02-denial-letter-evals/README.md)
 3. [Provider lookup MCP server](03-provider-lookup-mcp-server/README.md)
 
 ### Phase 2: measured builds, by Mar 24, 2027
 
-Two healthcare builds rehearse the plan's 90-day arc: scope, build evals and hill-climb, then deliver with a readout. Project 4 is the plan's FHIR side project. Aim for three to four weeks each, alongside your real deployment.
+Two healthcare builds rehearse the plan's 90-day arc: scope, build evals and hill-climb, then deliver with a readout. Project 4 is the plan's FHIR side project. Aim for three to four weeks each.
 
 4. [Pre-visit patient summaries over FHIR records](04-fhir-patient-summaries/README.md)
 5. [Claims analytics agent over synthetic Medicare claims](05-claims-analytics-agent/README.md)
@@ -77,7 +75,7 @@ The capstone joins projects 2 to 6 into one multi-agent system and runs a full e
 
 ## Publishing your work
 
-Each project ends as a public repo and a short write-up with numbers, which gives you seven or more public pieces by the end of 2027 against the plan's target of 8. Posting anything is your call, and checking Intermedia's policy comes first.
+Each project ends as a public repo and a short write-up with numbers, which gives you seven or more public pieces by the end of 2027 against the plan's target of 8. Posting anything is your call; if you have an employer, check its policy first.
 
 **Every README has the same parts**
 
@@ -93,8 +91,8 @@ Each project ends as a public repo and a short write-up with numbers, which give
 
 | Project | Public piece | Write-up angle |
 |---|---|---|
-| 1. Mython | Repo and package | What goes in an FDE starter kit |
-| 2. Mython evals | Repo and results table | Proving a classifier is ready for a billing team |
+| 1. Starter kit | Repo and tagged release | What goes in an FDE starter kit |
+| 2. Denial-letter evals | Repo and results table | Proving a classifier is ready for a billing team |
 | 3. Provider lookup MCP server | Repo and recording | What moved the tool-call score |
 | 4. Patient summaries | Repo and diagram | Grading clinical summaries against the record |
 | 5. Claims agent | Repo and eval report | Where the agent beat one-shot SQL |
@@ -109,7 +107,7 @@ Each project ends as a public repo and a short write-up with numbers, which give
 
 ## Sources
 
-- [Becoming a top forward deployed engineer](../docs/fde-plan.md), your plan, for phases, gaps and scorecard targets
+- [Becoming a top forward deployed engineer](../docs/fde-plan.md), the course's long-term plan, for phases, gaps and scorecard targets
 - [AI evals FAQ](https://hamel.dev/blog/posts/evals-faq/) by Hamel Husain and Shreya Shankar, for binary checks and error analysis first
 - [Build an MCP server](https://modelcontextprotocol.io/docs/develop/build-server), the official tutorial for project 3
 - [NPPES NPI Registry API](https://npiregistry.cms.hhs.gov/registry/help-api), public provider data for project 3

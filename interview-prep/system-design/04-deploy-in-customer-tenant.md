@@ -2,7 +2,7 @@
 
 *Part of the [system design drills](README.md)* · 45 minutes · Customer: [Kestrel Valley Health](../../discovery/mock-customer/README.md) (fictional)
 
-Resembles the reported Anthropic solution design prompt on security and compliance for a regulated customer. This is the drill where your healthcare background should show most.
+Resembles the reported Anthropic solution design prompt on security and compliance for a regulated customer. This is the drill where the course's healthcare material should show most.
 
 ## The prompt
 

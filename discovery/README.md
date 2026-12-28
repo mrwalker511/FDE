@@ -1,6 +1,6 @@
 # FDE discovery kit
 
-*[Course home](../course/README.md) · Used in your deployment at work, weeks 1 to 12 · Start with the [interview guide](interview-guide.md)*
+*[Course home](../course/README.md) · Used in the practice engagement every week · Start with the [interview guide](interview-guide.md)*
 
 Everything you need to go from a vague customer ask to a signed, measurable scope: an interview guide for each stakeholder, a ten-day workflow, a metrics and eval-target worksheet, a risks and data access checklist with healthcare concerns built in, and a fictional health system to practice on.
 
@@ -46,19 +46,27 @@ flowchart LR
 
 ## Practice before you need it
 
-Work through the [Kestrel Valley Health case](mock-customer/README.md) once before your first real discovery, and again a month later. It takes about four hours: read the brief and notes, run three role-played interviews, build the artifacts, then compare with the worked example and score yourself.
+The course runs the [Kestrel Valley Health case](mock-customer/README.md) as its practice engagement, one step a week. On its own, the discovery part takes about four hours: read the brief and notes, run three role-played interviews, build the artifacts, then compare with the worked example and score yourself. Do it again a month later with the personas played differently.
 
-## How it maps to the 12-week plan
+## How it maps to the course
 
-| When | Plan item | What to use |
+Each week page has one practice engagement step. The first twelve weeks take Kestrel from the brief to a readout:
+
+| Weeks | Practice engagement step | What to use |
 |---|---|---|
-| Weeks 1 and 2 | At work: book and run observed session 1, write its nouns and verbs map, draft a one-page scoping doc | [Observed session questions](interview-guide.md#2-end-users-the-people-who-do-the-work), [discovery map](templates/discovery-map.md), [workflow](workflow.md) |
-| Weeks 1 to 2 | At work: get the scoping doc agreed | [Workflow steps 7 to 10](workflow.md#7-pick-the-slice), [metrics worksheet](templates/metrics-worksheet.md), [risk log](templates/risk-log.md) |
-| Jan 8, Feb 5, Mar 5 | Discovery maps 1, 2 and 3 | [Discovery map template](templates/discovery-map.md); the [worked map](mock-customer/worked-example/discovery-map.md) shows the level of detail |
+| 1 | The brief, your hypothesis, and the first three session notes | [Practice case](mock-customer/README.md), [session notes](mock-customer/session-notes.md) |
+| 2 | The observed session with Marcus, map 1 and the risk log | [Observed session questions](interview-guide.md#2-end-users-the-people-who-do-the-work), [discovery map](templates/discovery-map.md), [risk log](templates/risk-log.md), [risks checklist](risks-and-data-access.md) |
+| 3 | Tom and Janet, the slice, the metrics worksheet, and a scope Dana agrees | [Workflow steps 7 to 10](workflow.md#7-pick-the-slice), [metrics worksheet](templates/metrics-worksheet.md), the toolkit's [scoping doc](../toolkit/templates/engagement/scoping.md) |
+| 4 | Compare with the worked example and score yourself | [Worked example](mock-customer/worked-example/README.md), [self-check](mock-customer/README.md#self-check) |
+| 5 | The first 10 eval cases for the slice | [Handing off to the build](workflow.md#handing-off-to-the-build) |
+| 6 and 10 | Observed sessions 2 and 3, with Rosa and Kevin, and maps 2 and 3 | [Discovery map template](templates/discovery-map.md); the [worked map](mock-customer/worked-example/discovery-map.md) shows the level of detail |
+| 7 to 9 | A weekly status note, the security review pack, and the rollout and rollback plan | [Security review list](risks-and-data-access.md#4-security-review) |
+| 11 and 12 | The exec readout, written and then given to Dana | [The exec readout](../course/week-08.md#the-exec-readout) |
+| 13 to 18 | One interview a week on that week's skill | The [role-play prompt](mock-customer/README.md#role-play-with-claude) |
 | Any week | The three Mom Test rules on every call | [Rules for every call](interview-guide.md#the-rules-for-every-call) |
 | Capstone | Project 7's role-played discovery and risk log | The [role-play prompt](mock-customer/README.md#role-play-with-claude) with your own persona cards |
 
-The plan's dates are in the [syllabus](../docs/3-month-plan.md), and each [weekly lesson](../course/README.md) names the page to use that week.
+The plan's dates are in the [syllabus](../docs/3-month-plan.md). If you have a real deployment at work, you can run the same steps there instead, using the section above.
 
 ## Rules
 

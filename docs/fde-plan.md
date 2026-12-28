@@ -1,7 +1,5 @@
 # Becoming a top forward deployed engineer
 
-2026-12-24 · Matt Walker · Updated 2026-12-26
-
 *[Course home](../course/README.md) · [Syllabus](3-month-plan.md) · Used in week 1 and at each checkpoint*
 
 This is the long-term, 12-month plan behind the course. You use its [self-assessment](#self-assessment) in week 1 and at each checkpoint, and its later sections after week 12. The weekly work is in the [course](../course/README.md).
@@ -32,7 +30,7 @@ What the role is converging on:
 - **Evals are the definition of done.** OpenAI calls a project successful when it is in production and holding its eval scores; its phases are scoping, validation (build evals and hill-climb), then delivery ([Pragmatic Engineer](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers)).
 - **Reuse beats heroics.** Vinoo Ganesh, who trained about 250 Palantir engineers as FDEs, says repeated workarounds across customers are product signals, and temporary fixes should be thrown away on purpose ([Latent Space](https://latent.space/p/forward-deployed-engineer-best-practices/)).
 - **Discovery is observed, not asked.** Map the customer's "nouns and verbs" by watching real workflows; one FDE watched a data quality engineer work, and the tool that came out of it cut a pipeline from about 17 hours to 2 (same source).
-- **Vertical depth is a plus.** Anthropic's post calls a background in financial services, healthcare and life sciences, or another enterprise vertical "a plus." Your health informatics and clinical systems history fits, though it's a bonus, not a requirement.
+- **Vertical depth is a plus.** Anthropic's post calls a background in financial services, healthcare and life sciences, or another enterprise vertical "a plus." This course builds healthcare depth on synthetic data, but a vertical is a bonus, not a requirement.
 
 ## Skills map
 
@@ -78,46 +76,30 @@ Rate each row 1 to 5 and write one line of evidence. No evidence means the score
 | Delivery | Risk-first sequencing and status updates |  |  | 5 |
 | Vertical | Healthcare data (HL7, FHIR, Epic, HIPAA) |  |  | 4 |
 
-## Where you stand today
+## Find where you stand
 
-Your edge is the customer half of the job; your biggest gap is visible proof of production LLM work. This is my read from your resume, your career path doc and your Mython chat, so correct it in the self-assessment.
+Most people moving into FDE work start strong in one half of the job and new to the other: either the customer half (discovery, scoping, executive communication) or the engineering half (production code, evals, deploys). Your self-assessment shows which.
 
-What I looked at: the resume in your Drive (last edited March 2025), your Fulfilling Career Path Search doc (December 2026), and the Mython project chat from February 2026 where you designed your Python FDE toolkit.
-
-**Correction, Dec 26, 2026:** the first version of this read said Mython was only a plan and had no evals module, because it was based on the February design chat. The Mython repo itself (last updated Nov 18, 2026) already has tested config, logging, LLM, evals, MCP, API, connector and pipeline modules and the `fde` CLI. The strengths, gaps and 30-day goals below are updated to match.
-
-**Likely strengths**
-
-- **Executive and stakeholder communication.** Years of daily work with C-level leaders and the CTO at Intermedia, plus vendor management for Microsoft's Windows Devices Group.
-- **Scoping and negotiation.** Contract negotiation is the same muscle as scoping an engagement and saying no to scope creep.
-- **Data fluency.** SQL and Power BI dashboards used for real decisions.
-- **Healthcare domain.** Navy hospital corpsman, health informatics study, and Epic experience. Anthropic's post names healthcare and life sciences among the vertical backgrounds that are a plus.
-- **Calm under pressure.** Military service is a real signal for "model calm and judgment when the stakes are high" (OpenAI's wording).
-- **Systems thinking.** Mython (uv, Pydantic settings, connectors, FastAPI, observability, an LLM module, evals) is a sound FDE toolkit, and it's built and tested, not just designed.
-
-**Likely gaps to close**
-
-- **Production Python track record.** Mython is built and tested, but nobody else has installed it yet and no deployment runs on it. The next step is a release a teammate can install, and projects that run on it.
-- **Evals.** Mython has an evals module (cases, a runner, code scorers, an LLM judge and a CLI gate), but it hasn't yet proven a real system on a labeled dataset, and its judge hasn't been checked against your own labels. Top teams treat evals as the definition of done.
-- **Agents and MCP.** Anthropic's post names MCP servers, sub-agents and agent skills as core deliverables.
-- **Public proof of work.** First Round's hiring managers look for "compulsive builders" with things to show.
+1. **Find your edge.** Your two or three highest rows with real evidence. Those are the stories you'll lead with in interviews.
+2. **Find your gaps.** Your two lowest areas become the 90-day focus. For most learners the gaps include visible proof of production LLM work, which is what the projects build: shipped Python, evals on a labeled dataset, agents and MCP servers, and public write-ups.
+3. **Write one line for each** at the top of `~/fde-notes/self-assessment.md`, and re-read it at each checkpoint.
 
 ## First 30 days: foundations and baseline
 
-Goal by Jan 23, 2027: an honest baseline, Mython released so a teammate can install it, its evals module proven on a labeled dataset, and your first MCP server working in Claude.
+Goal by Jan 23, 2027: an honest baseline, your own starter kit released so a teammate can install it, its eval harness proven on a labeled dataset, and your first MCP server working in Claude.
 
 - [ ] Fill in the self-assessment above with evidence, and pick your two lowest areas as the 90-day focus.
-- [ ] Release Mython so a teammate can install it: a clean install from Git, `fde new` working end to end, Claude as the LLM provider, and checks that pass on every push.
-- [ ] Extend Mython's `evals` module and use it on a labeled dataset: cases loaded from files, binary pass or fail checks, and an LLM judge you check against your own labels ([evals FAQ](https://hamel.dev/blog/posts/evals-faq/)).
+- [ ] Release your own starter kit so a teammate can install it: a clean install from a fresh clone, new projects starting from it, Claude as the model, and checks that pass on every push.
+- [ ] Use the kit's eval harness on a labeled dataset: cases loaded from files, binary pass or fail checks, and an LLM judge you check against your own labels ([evals FAQ](https://hamel.dev/blog/posts/evals-faq/)).
 - [ ] Build one Python MCP server for a real need, starting from the [official tutorial](https://modelcontextprotocol.io/docs/develop/build-server). Use synthetic or public data, not customer data.
-- [ ] Run three observed-workflow sessions with Intermedia users. Write a one-page "nouns and verbs" map for each ([Latent Space](https://latent.space/p/forward-deployed-engineer-best-practices/)).
+- [ ] Run three observed-workflow sessions, with real users if you have them or in the course's role-played practice engagement. Write a one-page "nouns and verbs" map for each ([Latent Space](https://latent.space/p/forward-deployed-engineer-best-practices/)).
 - [ ] Practice the three [Mom Test](https://mtlynch.io/book-reports/the-mom-test/) rules in every discovery call: their life not your idea, past specifics not future opinions, listen more.
 - [ ] Start a field notes log: one entry a week on what broke, what the customer really needed, and what could be reused.
 - [ ] Read [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) and Hamel Husain's [field guide](https://hamel.dev/blog/posts/field-guide/).
 
-## Days 31 to 90: one real deployment, measured
+## Days 31 to 90: one deployment, measured
 
-Goal by Mar 24, 2027: one LLM system in production for a real Intermedia customer or internal team, with an eval score that went up and a write-up you can show.
+Goal by Mar 24, 2027: one LLM system in production for real users, with an eval score that went up and a write-up you can show. The users can be a team at your job, a nonprofit, a small business or an open-source project; the course's patient summaries project is the practice version, deployed in week 11.
 
 - [ ] Scope it in a one-page doc: the workflow, the users, what "done" means, the eval you'll hold it to, and the risks, sequenced riskiest first.
 - [ ] Ship a working prototype within one week of scoping. Paraform notes that at a startup a proof of concept "might need to land in a week" ([Paraform](https://www.paraform.com/blog/forward-deployed-engineer-palantir-runway-greptile)).
@@ -126,7 +108,7 @@ Goal by Mar 24, 2027: one LLM system in production for a real Intermedia custome
 - [ ] Send a short weekly status note: done, next, risks, decisions needed.
 - [ ] Close with an exec readout of one page: the outcome in business terms, the eval result, and what you'd do next.
 - [ ] Build a healthcare side project: an agent or RAG system over synthetic patient records in [FHIR](https://www.hl7.org/fhir/overview.html) format, designed with HIPAA-style access controls. Publish the repo and a write-up.
-- [ ] Pull two pieces of the deployment into Mython as reusable modules, and get one teammate using them.
+- [ ] Pull two pieces of the deployment into your starter kit as reusable modules, and get one teammate or peer using them.
 - [ ] Read Chip Huyen's [AI Engineering](https://www.oreilly.com/library/view/ai-engineering/9781098166298/), especially evaluation and cost.
 - [ ] Once a month, practice a Palantir-style open-ended scenario out loud: the data you'd need, the questions you'd ask, what you'd build first ([First Round](https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/)).
 
@@ -143,13 +125,13 @@ Goal by Dec 24, 2027: three or more eval-backed production deployments, one patt
 **Leverage (months 7 to 9)**
 
 - [ ] Write a product feedback memo from your field notes: three repeated customer workarounds and the platform change each one points to ([Latent Space](https://latent.space/p/forward-deployed-engineer-best-practices/)). Track whether any ships.
-- [ ] Turn your best Mython modules into an internal playbook or starter kit others use. Check Intermedia's policy before open-sourcing anything built on the job.
+- [ ] Turn your best starter kit modules into a playbook others use. If you build on the job, check your employer's policy before open-sourcing anything.
 - [ ] Mentor one newer teammate through a scoping and a prototype.
 
 **Visibility (months 10 to 12)**
 
 - [ ] Publish 6 to 10 short write-ups over the year: case studies with numbers, eval lessons, healthcare AI patterns.
-- [ ] Give one talk at an Austin AI or Python meetup.
+- [ ] Give one talk at a local AI or Python meetup.
 - [ ] Run two mock FDE interview loops with a peer: a coding round, an open-ended scenario, and a "walk me through a problem you solved" story.
 - [ ] Re-score the self-assessment and set next year's targets.
 
@@ -164,7 +146,7 @@ Check these monthly. Each is countable, so progress is a fact, not a feeling.
 | Measured eval improvement on a deployment (points) | Baseline set | +15 | +15 on each |
 | MCP servers or agents in real use | 1 | 2 | 4+ |
 | Discovery maps written | 3 | 6 | 15+ |
-| Mython modules reused in your projects | 3 | 6 | 10+ |
+| Starter kit modules reused in your projects | 3 | 6 | 10+ |
 | Teammates using something you built | 0 | 1 | 3+ |
 | Public write-ups or talks | 0 | 2 | 8+ |
 | Areas rated 4 or higher in the self-assessment | Baseline | +1 | All 5 |

@@ -8,7 +8,7 @@
 
 ## Steps
 
-Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/Mython` and `~/fde-notes`.
+Do the steps in order. Tick a box when its **Done when** line is true. Commands assume the folders from [setup](../README.md#start-here): `~/code/FDE`, `~/code/fde-starter` and `~/fde-notes`.
 
 ### Part 1: learn and start
 
@@ -17,14 +17,14 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   **Done when:** you can name the five FHIR resources this project uses and what each holds.
 
 - [ ] **2. Write the scoping doc** (medium)  
-  Create the project and copy the template:
+  Create the project from your starter kit, which puts the scoping template in `docs/scoping.md`:
 
   ```bash
-  cd ~/code && fde new "Patient Summaries" && cd patient_summaries
-  mkdir -p docs && cp ~/code/FDE/toolkit/templates/engagement/scoping.md docs/scoping.md
+  ~/code/fde-starter/scripts/new-engagement.sh ~/code/patient_summaries "Primary care clinic"
+  cd ~/code/patient_summaries && make install
   ```
 
-  Fill it in as if for the clinic.  
+  Fill in `docs/scoping.md` as if for the clinic.  
   **Done when:** it defines "active" for medications and problems and "recent" for labs, in one sentence each.
 
 ### Part 2: build
@@ -42,7 +42,7 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 ### Part 3: the main build
 
 - [ ] **4. Load the five resources into Postgres** (long)  
-  One table each for Patient, Condition, MedicationRequest, Observation and Encounter, keeping each resource's `id`. Mython's `fde.pipeline` gives you retries and caching.  
+  One table each for Patient, Condition, MedicationRequest, Observation and Encounter, keeping each resource's `id`.  
   **Done when:** row counts look sane and every row keeps its resource ID.
 
 - [ ] **5. Write the ground truth SQL** (medium)  
@@ -53,9 +53,10 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   Read five bundles and compare with the ground truth file.  
   **Done when:** all five match, or you've fixed the query or the definition.
 
-### At work
+### Practice engagement
 
-- [ ] **7. Run observed session 2 and write its map.** Compare it with map 1.  
+- [ ] **7. Run observed session 2 with Rosa and write map 2** (medium)  
+  Role-play [Rosa Delgado](../discovery/mock-customer/personas.md) with the [role-play prompt](../discovery/mock-customer/README.md#role-play-with-claude), and ask her to show you how she checks a packet before it goes out and what happened with the last denial. Write map 2 and compare it with map 1.  
   **Done when:** map 2 is written, with one thing you got wrong in map 1.
 
 ### Wrap-up

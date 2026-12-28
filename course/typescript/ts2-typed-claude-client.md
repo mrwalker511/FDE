@@ -6,7 +6,7 @@
 
 ## Lesson
 
-This week you point Mython at Claude in Python. The TypeScript client in [`toolkit-ts/src/llm.ts`](../../toolkit-ts/src/llm.ts) does the same job, on the official SDK, `@anthropic-ai/sdk`. Read it next to [`toolkit/src/fdekit/llm.py`](../../toolkit/src/fdekit/llm.py): the two are written to match, so the differences you see are differences in the languages.
+This week you call Claude from the Python toolkit. The TypeScript client in [`toolkit-ts/src/llm.ts`](../../toolkit-ts/src/llm.ts) does the same job, on the official SDK, `@anthropic-ai/sdk`. Read it next to [`toolkit/src/fdekit/llm.py`](../../toolkit/src/fdekit/llm.py): the two are written to match, so the differences you see are differences in the languages.
 
 ### One interface, two implementations
 

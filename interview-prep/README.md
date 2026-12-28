@@ -45,10 +45,10 @@ npm run test:solutions                     # TypeScript drills: 49 pass on the r
 | When | Plan item | What to use |
 |---|---|---|
 | Weeks 1 to 5 | Shipped Python, the plan's first gap | [Coding problems 1, 2, 3 and 5](coding/README.md) |
-| Week 4 | Mython's evals, proven | [Design drill 3: evals for clinical summaries](system-design/03-evals-clinical-summaries.md) |
+| Week 4 | The classifier's evals, proven | [Design drill 3: evals for clinical summaries](system-design/03-evals-clinical-summaries.md) |
 | Weeks 6 to 8 | Patient summaries over FHIR | [Design drills 1 and 4](system-design/README.md), [role-plays 3 and 4](role-plays/README.md) |
 | Weeks 9 and 10 | Claims analytics agent | [Coding problem 6: SQL](coding/06_claims_sql/README.md), [design drill 2: appeal agent](system-design/02-appeal-agent.md) |
-| Week 11 | At work: prepare the readout | [Role-play 5: the CFO readout](role-plays/scenarios.md#5-the-cfo-readout) |
+| Week 11 | Practice engagement: prepare the readout | [Role-play 5: the CFO readout](role-plays/scenarios.md#5-the-cfo-readout) |
 | Week 12 | "Run one mock FDE interview loop with a peer" | The [mock loop](schedule.md#the-week-12-mock-loop) |
 | Weeks 13 to 18 | The depth unit | [Coding problems 7 to 11](coding/README.md), one a week except week 16 |
 | After week 18 | The capstone months | The [take-home](take-home/README.md), the rest of the decomposition drills, redo your weakest round |
