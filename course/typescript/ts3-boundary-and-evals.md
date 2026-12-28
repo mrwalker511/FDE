@@ -27,7 +27,7 @@ const CaseSchema = z.object({
   id: z.coerce.string(),
   input: z.unknown(),
   expected: z.unknown().optional(),
-  tags: z.array(z.string()).default([]),
+  tags: z.array(z.coerce.string()).default([]),
   split: z.string().default("dev"),
 });
 type Case = z.infer<typeof CaseSchema>; // the type comes from the schema, so they can't drift
@@ -39,7 +39,7 @@ result.data.tags; // string[], with the default filled in
 
 `safeParse` returns a discriminated union, `{ success: true, data }` or `{ success: false, error }`, so the checker makes you handle the failure. Use `.parse()` only where a throw is what you want.
 
-That is exactly [`src/evals/dataset.ts`](../../toolkit-ts/src/evals/dataset.ts): every line of a JSONL file is parsed into a `Case`, and a bad line becomes an error with the file name and line number.
+[`src/evals/dataset.ts`](../../toolkit-ts/src/evals/dataset.ts) uses this schema, plus a `metadata` field: every line of a JSONL file is parsed into a `Case`, and a bad line becomes an error with the file name and line number.
 
 ### Concurrency without a thread pool
 

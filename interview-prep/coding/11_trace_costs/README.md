@@ -17,7 +17,7 @@ Two facts about the SDK's token attributes matter for cost:
 - **`gen_ai.usage.input_tokens` already includes cache reads and writes.** The span reference says so. Subtract them to get the tokens billed at the normal input price, or you'll count them twice.
 - **`gen_ai.response.model` is the model that answered.** It can differ from `gen_ai.request.model`, for example when a fallback model answers, and a fallback is billed at the fallback model's prices.
 
-Cache reads cost a fraction of normal input and cache writes cost more: 1.25 times for a 5-minute write and 2 times for a 1-hour write, with reads at 0.05 or 0.1 times depending on the model ([pricing](https://platform.claude.com/docs/en/about-claude/pricing)). The `PRICES` table in `traces.py` copies those numbers as read in December 2026. Check the page before you quote a cost to anyone.
+Cache reads cost a fraction of normal input and cache writes cost more: 1.25 times for a 5-minute write and 2 times for a 1-hour write, with reads at 0.025 to 0.1 times depending on the model (0.05 or 0.1 for the models in this problem) ([pricing](https://platform.claude.com/docs/en/about-claude/pricing)). The `PRICES` table in `traces.py` copies those numbers as read in December 2026. Check the page before you quote a cost to anyone.
 
 ## Stages
 

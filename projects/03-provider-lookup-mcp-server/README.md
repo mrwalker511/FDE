@@ -35,4 +35,6 @@
 
 **Publish it:** the repo, a two-minute screen recording, and a post on what changed your tool-call score the most.
 
+The 12-week course trims this to 20 eval questions with 18 passing, and leaves out HTTP and `uvx` packaging (HTTP comes back in week 17); see the [syllabus](../../docs/3-month-plan.md#what-was-cut-trimmed-or-moved).
+
 Previous: [2. Mython evals](../02-mython-evals/README.md) · Next: [4. Patient summaries](../04-fhir-patient-summaries/README.md)

@@ -34,7 +34,7 @@ The SDK throws classes such as `Anthropic.RateLimitError` and `Anthropic.Authent
 
 The model can return JSON that doesn't match what you asked for. Two layers protect you:
 
-1. **Ask the API to enforce a schema.** With `output_config.format` set from a zod schema (`zodOutputFormat` from `@anthropic-ai/sdk/helpers/zod`) and `client.messages.parse()`, the API constrains the reply to the schema ([Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)). Still check `stop_reason` first: a reply that stopped early is not a complete object.
+1. **Ask the API to enforce a schema.** With `output_config.format` set from a zod schema (`zodOutputFormat` from `@anthropic-ai/sdk/helpers/zod`) and `client.messages.parse()`, the API constrains the reply to the schema ([Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)). Still check `stop_reason` first: a reply cut short by a refusal or the token limit is not a complete object, and on the newest models a reply that missed the schema says so with `stop_reason: "schema_enforcement_failed"`.
 2. **Check it yourself anyway.** A fake client, another provider or a cached reply doesn't go through the API's enforcement, and a schema can encode rules the API can't, such as "the quote must be a sentence from the letter". So `completeJson`, this week's build, parses and validates the reply on your side whatever produced it.
 
 ## Worked example: one call through `ClaudeClient.complete`
@@ -72,7 +72,7 @@ Hints, in the order you'll need them:
 
     <details><summary>Answer</summary>
 
-    The SDK already retries rate limits and transient errors, so retries multiply: five of theirs times three of the SDK's. It also retries errors that will never succeed, such as a bad key or a refusal. Set `maxRetries` on the client instead, and handle refusals by type.
+    The SDK already retries rate limits and transient errors, so retries multiply: each of their attempts already makes up to four inside the SDK, because the client sets `maxRetries: 3`. It also retries errors that will never succeed, such as a bad key or a refusal. Set `maxRetries` on the client instead, and handle refusals by type.
 
     </details>
 

@@ -26,7 +26,7 @@ pytest 07_sql_windows
 
 ## What each question teaches
 
-- **Question 1 is about the frame.** With `ORDER BY` and no frame clause, the default frame is `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` ([SQLite](https://www.sqlite.org/windowfunctions.html)), so rows that tie on the order key are added together. Here no payer has two claims on one day, so the default happens to work, but say `ROWS` out loud and explain why.
+- **Question 1 is about the frame.** With `ORDER BY` and no frame clause, the default frame is `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` ([SQLite](https://www.sqlite.org/windowfunctions.html)), so rows that tie on the order key are added together. Here the order key ends with the unique `claim_id`, so no rows tie and the default happens to work, but say `ROWS` out loud and explain why.
 - **Question 2 is about ties.** Riverside Family Medicine has three $150 claims. `RANK()` leaves a gap after a tie and `DENSE_RANK()` doesn't. Interviewers ask which one a "top 2 per group" question wants, and the answer depends on what the business means.
 - **Question 3 is the classic "window over an aggregate."** Window functions run after `GROUP BY`, so `SUM(SUM(amount)) OVER ()` is the total of the grouped sums.
 - **Question 4 is a moving window:** `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW`.

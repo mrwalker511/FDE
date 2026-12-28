@@ -30,7 +30,7 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 ### Part 2: build
 
 - [ ] **3. Generate 300 patients and start Postgres** (long)  
-  Synthea needs Java. Download `synthea-with-dependencies.jar` from the [Synthea wiki](https://github.com/synthetichealth/synthea/wiki), then:
+  Synthea needs Java 17 or newer (the JDK). Download `synthea-with-dependencies.jar` as the Synthea wiki's [Basic Setup and Running](https://github.com/synthetichealth/synthea/wiki/Basic-Setup-and-Running) page shows, then:
 
   ```bash
   java -jar synthea-with-dependencies.jar -p 300
@@ -46,7 +46,7 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   **Done when:** row counts look sane and every row keeps its resource ID.
 
 - [ ] **5. Write the ground truth SQL** (medium)  
-  Turn your scoping definitions into queries, like the [worked example](#worked-example-from-definition-to-sql). Pick 100 patients as the held-out set and save their ground truth to a file.  
+  Turn your scoping definitions into queries, like the [worked example](#worked-example-from-definition-to-sql). Pick 100 patients as the held-out set and save their ground truth to a file. Keep the queries reusable: week 7 runs them on dev patients too.  
   **Done when:** the file lists each held-out patient's active medications and problems with source IDs.
 
 - [ ] **6. Spot-check five patients by hand** (medium)  
@@ -60,7 +60,8 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
 ### Wrap-up
 
-- [ ] **8. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes. Then, for [spaced review](how-this-course-teaches.md#2-spaced-review), answer one question from [week 5](week-05.md#self-check) and [week 3](week-03.md#self-check) without looking.
+- [ ] **8. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes. Then, for [spaced review](how-this-course-teaches.md#2-spaced-review), answer one question from [week 5](week-05.md#self-check) and one from [week 3](week-03.md#self-check) without looking.  
+  **Done when:** you got at least 4 of 5 self-check questions right, or reread the parts you missed.
 
 ### Optional: interview rep
 
@@ -118,12 +119,12 @@ Write your answers into the scoping doc as if the clinic's medical director agre
 Everything in this course is synthetic, so none of it is protected health information (PHI). On a real engagement, three rules from the discovery kit's [risks and data access checklist](../discovery/risks-and-data-access.md#2-phi-and-hipaa) apply from day one:
 
 - PHI only flows to vendors that have signed a business associate agreement (BAA).
-- HIPAA's **minimum necessary** standard: HHS guidance asks covered entities to "take reasonable steps to limit the use or disclosure of" PHI to what's needed for the purpose, including deciding which roles need which categories of data ([HHS](https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/minimum-necessary-requirement/index.html)). It doesn't apply to disclosures to a provider for treatment, which is why week 8 lets the clinician role see everything while limiting the front desk.
+- HIPAA's **minimum necessary** standard: HHS guidance asks covered entities to "take reasonable steps to limit the use or disclosure of" PHI to what's needed for the purpose, including deciding which roles need which categories of data ([HHS](https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/minimum-necessary-requirement/index.html)). The same guidance says those role-based policies may let "doctors, nurses, or others involved in treatment" see the entire record as needed, and the standard doesn't apply at all to disclosures to a provider for treatment. That's why week 8 lets the clinician role see everything while limiting the front desk.
 - Data access and security reviews take weeks, so you file them first.
 
 ### Worked example: from definition to SQL
 
-Scoping decision, written for the clinic: *A medication is active if its most recent `MedicationRequest` for that medication has `status = 'active'`. On-hold and stopped don't count.*
+Scoping decision, written for the clinic: *A medication is active if its most recent `MedicationRequest` for that medication has `status = 'active'`. On-hold, completed and stopped don't count (Synthea marks an ended prescription `completed`).*
 
 After flattening, a `medication_requests` table has `id`, `patient_id`, `medication_text`, `status` and `authored_on`. The ground truth query:
 
@@ -172,7 +173,7 @@ Run it for the 100 held-out patients and save the result as a file. Spot-check f
 
     <details><summary>Answer</summary>
 
-    The standard limits use and disclosure of PHI to what each role needs, but it doesn't apply to disclosures to a provider for treatment. The front desk's job needs only demographics.
+    The standard limits use and disclosure of PHI to what each role needs. HHS guidance lets role-based policies give people involved in treatment the entire record as needed, and the standard doesn't apply to disclosures to a provider for treatment. The front desk's job needs only demographics.
 
     </details>
 

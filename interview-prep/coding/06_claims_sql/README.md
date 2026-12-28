@@ -30,7 +30,7 @@ Do them in order. Each takes 5 to 10 minutes.
 
 - Did you look at the data before writing queries? (A quick `SELECT * ... LIMIT 5` counts.)
 - Did you ask what counts as a denial rate: per claim, per line, per dollar? Here it's per claim.
-- For question 3, did you notice a resubmission can itself be denied, and that one in this data was resubmitted after more than 30 days?
+- For question 3, did you notice a resubmission can itself be denied, and that two in this data were paid only after more than 30 days?
 - For question 5, could you explain why a minimum of 5 claims matters?
 - Could you say how you'd check the query is right if there were no tests?
 

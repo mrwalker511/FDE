@@ -2,7 +2,7 @@
 
 *Part of the [system design drills](README.md)* · 45 minutes · Customer: [Kestrel Valley Health](../../discovery/mock-customer/README.md) (fictional)
 
-Resembles two reported questions from Anthropic's technical use-case screen: "How would you build a reliable Claude workflow for a long-running task that risks timing out?" and "How would you manage the context window when working from a large document?"
+Resembles two reported questions from Anthropic's technical use-case screen: "How would you build a reliable Claude workflow for a long-running task that risks timing out?" and "How would you manage the context window and memory when working from a large document?"
 
 ## The prompt
 
@@ -52,7 +52,7 @@ Even when a model can take a very long input, one huge request is slow, costly t
 
 ### 4. Numbers
 
-900 pages at about 500 tokens each is roughly 450,000 tokens of raw text. After classification, maybe half goes to extraction, in about 50 to 90 chunks. Each chunk call is quick and independent, so they run in parallel within rate limits, and the whole job finishes in minutes. 40 packets a month is small, so the batch API fits well here if a few hours is acceptable.
+900 pages at about 500 tokens each is roughly 450,000 tokens of raw text. After classification, maybe half goes to extraction, in about 50 to 90 chunks. Each chunk call is quick and independent, so they run in parallel within rate limits, and the whole job finishes in minutes. 40 packets a month is small, so a batch API would fit if a few hours is acceptable, but only if the BAA covers it: these pages are PHI, and Anthropic lists its own Message Batches API as not HIPAA eligible ([data retention docs](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)). Check the tenant's managed model service the same way.
 
 ### 5. Evals
 
@@ -79,7 +79,7 @@ Build three synthetic packets of 300 pages with known timelines, so there's an e
 ## Follow-ups the interviewer adds
 
 1. **"Nurses also want to ask free-text questions about the packet."** Index the page text per job so a question retrieves pages, then answers with page citations. The timeline stays the primary view.
-2. **"Some packets are for patients whose records include substance use treatment."** Those pages must be excluded under 42 CFR Part 2 unless Kestrel's privacy officer says otherwise. Add a classifier label for it, test it, and drop those pages before extraction.
+2. **"Some packets are for patients whose records include substance use treatment."** Those are 42 CFR Part 2 records, and Kestrel's policy excludes them unless its privacy officer says otherwise. Add a classifier label for it, test it, and drop those pages before extraction.
 3. **"A job is stuck at 80% for an hour."** Look at the job record for the failing chunk, its retries and its error. Add a dead-letter state so one bad chunk can't block the job; finish the rest and flag the gap.
 
 ## Common mistakes

@@ -49,7 +49,7 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 ### TypeScript track
 
 - [ ] **7. Read the TypeScript version** (short)  
-  Read [`toolkit-ts/src/mcp/auth.ts`](../toolkit-ts/src/mcp/auth.ts) and its tests, and compare it with your Python verifier. The SDK's `requireBearerAuth` does the HTTP side in both languages; you only write the check.  
+  Read [`toolkit-ts/src/mcp/auth.ts`](../toolkit-ts/src/mcp/auth.ts) and its tests, and compare it with your Python verifier. In both languages the SDK does the HTTP side (`requireBearerAuth` in TypeScript, `AuthSettings` and your `TokenVerifier` in Python); you only write the check.  
   **Done when:** you can name one check your Python version does that the TypeScript one doesn't, or the other way round.
 
 ### At work
@@ -93,7 +93,7 @@ Most access tokens you'll meet are JWTs. The JWT best practices RFC lists the ch
 4. **Check expiry,** with a small allowance for clock skew.
 5. **Check the scope** for this operation, split on spaces.
 
-A bad or missing token gets 401 `invalid_token`; a good token without the scope gets 403 `insufficient_scope` ([RFC 6750](https://www.rfc-editor.org/rfc/rfc6750#section-3.1)). The difference tells the client what to do next: sign in again, or ask for more access.
+A missing or bad token gets 401: a token that fails a check gets the error code `invalid_token`, while for a request with no token at all the RFC says to leave the error code out. A good token without the scope gets 403 `insufficient_scope` ([RFC 6750](https://www.rfc-editor.org/rfc/rfc6750#section-3.1)). The difference tells the client what to do next: sign in again, or ask for more access.
 
 ### Least privilege, in scopes
 
@@ -115,6 +115,27 @@ FDEKIT_MCP_TRANSPORT=http PORT=8765 FDEKIT_MCP_AUTH=hs256 \
   node src/mcp/main.ts
 ```
 
+In a second terminal, make a practice token and a small function that sends one `validate_npi` call, with the same headers the toolkit's CI smoke test uses:
+
+```bash
+TOKEN=$(node -e '
+const { createHmac } = require("node:crypto");
+const b64 = (v) => Buffer.from(JSON.stringify(v)).toString("base64url");
+const body = `${b64({ alg: "HS256", typ: "JWT" })}.${b64({ iss: "https://auth.example.test",
+  aud: "http://127.0.0.1:8765/mcp", sub: "matt-test", scope: "npi:read",
+  exp: Math.floor(Date.now() / 1000) + 600 })}`;
+console.log(`${body}.${createHmac("sha256", "local-test-secret").update(body).digest("base64url")}`);
+')
+call() {
+  curl -s -i -X POST http://127.0.0.1:8765/mcp \
+    -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+    -H 'mcp-protocol-version: 2026-07-28' -H 'mcp-method: tools/call' -H 'mcp-name: validate_npi' \
+    "$@" -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"validate_npi","arguments":{"npi":"1234567893"},"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}}}}'
+}
+call                                      # no token
+call -H "Authorization: Bearer $TOKEN"    # with the token
+```
+
 Without a token, the server refuses and says where to find out how to get one:
 
 ```text
@@ -123,6 +144,8 @@ www-authenticate: Bearer error="invalid_token", error_description="Missing Autho
   scope="npi:read", resource_metadata="http://127.0.0.1:8765/.well-known/oauth-protected-resource/mcp"
 ```
 
+The SDK adds `invalid_token` even when no token was sent; RFC 6750 says it should leave the code out there, but doesn't forbid it.
+
 That metadata URL returns the server's protected resource metadata, which names the authorization server a client should ask:
 
 ```json
@@ -130,11 +153,11 @@ That metadata URL returns the server's protected resource metadata, which names 
  "scopes_supported":["npi:read"],"bearer_methods_supported":["header"]}
 ```
 
-With a token signed by the same secret, for audience `http://127.0.0.1:8765/mcp` and scope `npi:read`, the same `validate_npi` call returns the tool's answer. The server's log has one line per request, and neither line holds the token:
+With the token, which is signed by the same secret, for audience `http://127.0.0.1:8765/mcp` and scope `npi:read`, the same `validate_npi` call returns the tool's answer. The server's log (stderr) has one line per request, and neither line holds the token. The token has no `client_id` claim, so the client falls back to the subject:
 
 ```json
-{"audit":{"method":"tools/call","name":"validate_npi","subject":null,"client":null,"allowed":false,"status":401}}
-{"audit":{"method":"tools/call","name":"validate_npi","subject":"matt-test","client":"matt-test","allowed":true,"status":200}}
+{"audit":{"time":"2027-04-19T15:02:11.204Z","method":"tools/call","name":"validate_npi","subject":null,"client":null,"allowed":false,"status":401}}
+{"audit":{"time":"2027-04-19T15:02:14.871Z","method":"tools/call","name":"validate_npi","subject":"matt-test","client":"matt-test","allowed":true,"status":200}}
 ```
 
 The tests in `toolkit-ts/tests/auth.test.ts` make the other refusals: another service's token, an expired one, one with no expiry, another issuer, a forged signature, an unsigned token, and a token without the scope.

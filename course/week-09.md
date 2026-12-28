@@ -17,7 +17,7 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   **Done when:** you can say why SQL is scored by comparing results, not query text.
 
 - [ ] **2. Create the project and load the data** (medium)  
-  Download one DE-SynPUF sample from the [CMS page](https://cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf) into `data/raw/`, then:
+  Download all eight zip files of one DE-SynPUF sample from the [CMS page](https://cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf) and unzip them into `data/raw/`, then:
 
   ```bash
   cd ~/code/FDE/toolkit && scripts/new-engagement.sh ~/code/claims-agent "Health plan revenue cycle"
@@ -25,7 +25,7 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   uv run --with duckdb python -c "import duckdb; c = duckdb.connect('claims.duckdb'); c.sql(\"CREATE TABLE inpatient AS SELECT * FROM read_csv_auto('data/raw/<inpatient file>.csv')\")"
   ```
 
-  Repeat the last line for the beneficiary, outpatient, carrier and prescription drug files.  
+  Repeat the last line for the outpatient and prescription drug files. The beneficiary summary comes as three files, one per year, and the carrier claims as two (A and B), so load each set into one table by passing a list: `read_csv_auto(['<2008 file>.csv', '<2009 file>.csv', '<2010 file>.csv'], filename=true)`. The `filename` column tells you which year a beneficiary row came from.  
   **Done when:** all five tables exist and their row counts are written down.
 
 ### Part 2: build
@@ -46,9 +46,10 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
 - [ ] **6. Record the one-shot baseline** (medium)  
   One Claude call per question with the data dictionary in the prompt, no tools, and score it with the result-set comparison in the [worked example](#worked-example-a-gold-question-and-a-result-set-check).  
-  **Done when:** the baseline score is in the README.
+  **Done when:** the baseline score on the 10 held-out questions, and on all 30, is in the README.
 
 - [ ] **7. Read the baseline's failures** (medium)  
+  Read only the failures on the 20 dev questions, so the held-out 10 stay a fair test for next week.  
   **Done when:** each failure is marked "a loop could fix this" or "it couldn't", which is your prediction for next week.
 
 ### At work
@@ -100,12 +101,15 @@ You write the gold SQL against your documented views, run it, check two rows by 
 The comparison function the eval uses:
 
 ```python
+from decimal import Decimal
+
 def normalize(rows, ordered=False, places=2):
     """Turn a result set into something comparable."""
-    out = [
-        tuple(round(v, places) if isinstance(v, float) else v for v in row)
-        for row in rows
-    ]
+    def norm(v):
+        if isinstance(v, (int, float, Decimal)) and not isinstance(v, bool):
+            return round(float(v), places)  # 5, 5.0 and Decimal("5.00") all match
+        return v
+    out = [tuple(norm(v) for v in row) for row in rows]
     return out if ordered else sorted(out, key=repr)
 
 def results_match(expected, actual, ordered=False):
@@ -114,7 +118,7 @@ def results_match(expected, actual, ordered=False):
 
 For question 12, pass `ordered=True`, because "top five" has an order. For "how many beneficiaries had a stroke diagnosis in 2009?", the result is one number and order doesn't matter.
 
-Say the baseline scores 17 of 30 (57%). Read its 13 failures before building anything: if most use the wrong date column, that's a dictionary fix that will help the agent too. Write down which failures a loop could fix (it could see a SQL error and retry; it could look at a column's values first) and which it couldn't (an ambiguous question). That list is your prediction for next week.
+Say the baseline scores 17 of 30 (57%), 5 of them on the 10 held-out questions. Read its 8 failures on the dev questions before building anything: if most use the wrong date column, that's a dictionary fix that will help the agent too. Write down which failures a loop could fix (it could see a SQL error and retry; it could look at a column's values first) and which it couldn't (an ambiguous question). That list is your prediction for next week.
 
 ## Self-check
 

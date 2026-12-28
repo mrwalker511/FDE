@@ -93,7 +93,8 @@ This week's module builds the same MCP tool in TypeScript, with the official SDK
 
 ### Wrap-up
 
-- [ ] **15. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes. Then, for [spaced review](how-this-course-teaches.md#2-spaced-review), answer one question from [week 4](week-04.md#self-check) and [week 2](week-02.md#self-check) without looking.
+- [ ] **15. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes. Then, for [spaced review](how-this-course-teaches.md#2-spaced-review), answer one question from [week 4](week-04.md#self-check) and one from [week 2](week-02.md#self-check) without looking.  
+  **Done when:** you got at least 4 of 5 self-check questions right, or reread the parts you missed.
 
 ### Optional: interview rep
 

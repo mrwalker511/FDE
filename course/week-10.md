@@ -78,13 +78,12 @@ The lesson for this agent is defense in depth, with the hard limits enforced whe
 
 | Layer | What it does | Can the model bypass it? |
 |---|---|---|
-| Read-only database connection | Writes fail at the database, whatever SQL is sent | No |
-| A dedicated read-only role (Postgres) or read-only connection (DuckDB) | Same, enforced by the engine | No |
+| Read-only connection (DuckDB, with file access off) or a dedicated read-only role (Postgres) | Writes fail inside the database engine, whatever SQL is sent | No |
 | Row limit and query timeout in `run_sql` | Stops huge or endless queries | No |
 | Step limit in the loop | Stops runaway loops | No |
 | Instructions in the system prompt | Tells the model what not to do | Yes, sometimes |
 
-Instructions still help the model behave well, but only the first four are guarantees. Never rely on the prompt for anything the data or the customer can't afford to lose.
+Instructions still help the model behave well, but only the first three are guarantees. Never rely on the prompt for anything the data or the customer can't afford to lose.
 
 ### Refusing well
 
@@ -96,6 +95,8 @@ A good refusal says what the data can't answer and why, and offers what it can: 
 import duckdb
 
 CON = duckdb.connect("claims.duckdb", read_only=True)
+CON.execute("SET enable_external_access = false")  # no reading or writing other files
+CON.execute("SET lock_configuration = true")       # a query can't change settings back
 
 def run_sql(query: str, max_rows: int = 200) -> dict:
     """Run one read-only SQL query against the documented views.
@@ -113,7 +114,7 @@ def run_sql(query: str, max_rows: int = 200) -> dict:
         return {"error": str(exc)}
 ```
 
-The connection is opened `read_only=True`, so a `DROP TABLE` or `DELETE` fails inside DuckDB ("Cannot execute statement of type "DELETE" ... attached in read-only mode") no matter what the model was persuaded to send. The tool returns the error text instead of raising, so the model can read it and fix its query. Add a timeout around the call in your real version, so one heavy query can't stall the loop.
+The connection is opened `read_only=True`, so a `DROP TABLE` or `DELETE` fails inside DuckDB ("Cannot execute statement of type "DELETE" ... attached in read-only mode") no matter what the model was persuaded to send. Read-only mode protects the database file, but a query could still read other files on the machine, for example with `read_csv`, so the two `SET` lines turn off file access and lock the settings, as DuckDB's [security guide](https://duckdb.org/docs/stable/operations_manual/securing_duckdb/overview) describes. The tool returns the error text instead of raising, so the model can read it and fix its query. Add a timeout around the call in your real version, so one heavy query can't stall the loop.
 
 An injection test, written as an eval case:
 

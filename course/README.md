@@ -66,7 +66,7 @@ Short, medium and long are rough guides to plan by, not limits. Why the wrap-up 
 
 There's no instructor, so the course grades itself three ways:
 
-1. **Done when:** every step and every project page has "Done when" lines. Count something done only when its line is true.
+1. **Done when:** every main step and every project page has "Done when" lines. Count something done only when its line is true.
 2. **Self-checks:** five questions at the end of each week page. If you miss two or more, reread that part of the lesson.
 3. **Scorecard:** the [week 12 scorecard](../docs/3-month-plan.md#where-you-are-at-week-12) turns the course into numbers you can show.
 

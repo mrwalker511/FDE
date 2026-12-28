@@ -87,11 +87,11 @@ A provider sends an 837 claim: who the patient is, what was done, and what it co
 - **The group code** says who carries the amount: CO (contractual obligation, written off by the provider), PR (patient responsibility), OA (other adjustment) or PI (payer initiated reduction).
 - **The claim adjustment reason code (CARC)** says why, such as 45 (charge exceeds the fee schedule), 1 (deductible), or 50 (not deemed a medical necessity). X12 publishes the full list ([X12 CARC list](https://x12.org/codes/claim-adjustment-reason-codes)).
 
-Remark codes add detail when a reason code needs it. Cigna's 835 companion guide, for example, requires them in the `MOA` or `MIA` segments at the claim level and in the `LQ` segment at the service level for some reason codes ([Cigna companion guide](https://www.cigna.com/sites/default/files/docs/39/5010-835-companion-guide.pdf)).
+Remittance advice remark codes (RARCs) add detail when a reason code needs it. Cigna's 835 companion guide, for example, requires them in the `MOA` or `MIA` segments at the claim level and in the `LQ` segment at the service level for some reason codes ([Cigna companion guide](https://www.cigna.com/sites/default/files/docs/39/5010-835-companion-guide.pdf)).
 
 Two rules carry most of the value:
 
-- **It balances.** CMS states it: the total paid equals the submitted charges plus or minus the adjustments, and that has to hold at the service, claim and provider levels ([Medicare Claims Processing Manual, chapter 22](https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/clm104c22.pdf)). An 835 that doesn't balance can't be posted correctly.
+- **It balances.** CMS's manual states it for Medicare's remittances: the total paid equals the submitted charges plus or minus the adjustments, and that has to hold at the service, claim and provider levels ([Medicare Claims Processing Manual, chapter 22](https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/clm104c22.pdf)). An 835 that doesn't balance can't be posted correctly.
 - **$0 paid isn't the same as "denied" in the status code.** X12's interpretation says claim status 4 is only for a patient or subscriber the payer doesn't recognize; a processed claim that paid nothing still uses 1, 2 or 3 ([X12 RFI 1423](https://x12.org/resources/requests-for-interpretation/rfi-1423-835-clp02-claim-status-code-4)). Read the adjustments to find denials.
 
 The full X12 implementation guides are sold by X12. Payers' free companion guides and the CMS manual cover what this course uses, so you don't need to buy them.
@@ -102,7 +102,7 @@ A FHIR search is an HTTP `GET` on a resource type with parameters, such as `GET 
 
 ### Why FHIR matters for payers now
 
-CMS's interoperability and prior authorization rule (CMS-0057-F) requires Medicare Advantage plans, state Medicaid and CHIP programs, Medicaid and CHIP managed care plans, and qualified health plans on the federal exchanges to build four APIs on HL7 FHIR Release 4.0.1: Patient Access, Provider Access, Payer-to-Payer, and Prior Authorization. The operational rules generally start Jan 1, 2026 and the API requirements generally start Jan 1, 2027, with dates varying by payer type. Prior authorization decisions are due within 72 hours for urgent requests and seven calendar days for standard ones, except for the exchange plans ([CMS fact sheet](https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f)). For a forward deployed engineer, that means payers are building FHIR APIs this year and next, and denials and prior authorization are where an assistant can help.
+CMS's interoperability and prior authorization rule (CMS-0057-F) requires Medicare Advantage plans, state Medicaid and CHIP programs, Medicaid and CHIP managed care plans, and qualified health plans on the federal exchanges to run four APIs on HL7 FHIR Release 4.0.1: three new ones (Provider Access, Payer-to-Payer and Prior Authorization) and the Patient Access API from CMS's 2020 rule, which now has to include prior authorization information. The operational rules generally start Jan 1, 2026 and the API requirements generally start Jan 1, 2027, with dates varying by payer type. Prior authorization decisions are due within 72 hours for urgent requests and seven calendar days for standard ones, except for the exchange plans ([CMS fact sheet](https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f)). For a forward deployed engineer, that means payers are building FHIR APIs this year and next, and denials and prior authorization are where an assistant can help.
 
 ### Worked example: does claim C1 balance?
 
@@ -137,7 +137,7 @@ So nothing was denied. The payer allowed $183.66, all of it went to the deductib
 
     <details><summary>Answer</summary>
 
-    CMS requires the remittance to balance at the service, claim and provider levels. If it doesn't, the payment can't be posted correctly, so either the parser is wrong or someone has to contact the payer.
+    A remittance has to balance at the service, claim and provider levels, as CMS's manual requires for Medicare's. If it doesn't, the payment can't be posted correctly, so either the parser is wrong or someone has to contact the payer.
 
     </details>
 

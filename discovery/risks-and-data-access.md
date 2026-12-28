@@ -42,7 +42,7 @@ A business associate agreement (BAA) is the contract a covered entity needs befo
 - [ ] You've drawn the data flow and listed every vendor PHI passes through: your company, the cloud host, the model provider, logging and monitoring tools, any third-party API.
 - [ ] Each one has a BAA in place, or you know who is getting one and by when.
 - [ ] For the model provider, you know which products, endpoints and settings the BAA covers, such as zero data retention. A BAA for one product may not cover another.
-    - **Example, the Claude API:** PHI needs a signed BAA and a HIPAA-enabled organization, and the signed BAA is the source of truth for covered features. Per Anthropic's [data retention docs](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention), beta features are generally not covered unless listed, some features (Managed Agents, message threads, the MCP connector, code execution) aren't HIPAA eligible, and a request that succeeds is not proof of coverage. Some models, such as Claude Opus 5.6, require 30-day retention, so check it against a BAA that covers PHI only under zero data retention.
+    - **Example, the Claude API:** PHI needs a signed BAA and a HIPAA-enabled organization, and the signed BAA is the source of truth for covered features. Per Anthropic's [data retention docs](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention), beta features are generally not covered unless listed, some features (Managed Agents, message threads, the MCP connector, code execution, batch processing, the Files API) aren't HIPAA eligible, and a request that succeeds is not proof of coverage. Some models, such as Claude Opus 5.6, require 30-day retention, so check it against a BAA that covers PHI only under zero data retention.
 - [ ] Data isn't used to train models, and that's in writing.
 - [ ] You know the data residency requirement, if any, and the region each service runs in.
 - [ ] If the customer already has a BAA with a cloud or AI service, you've checked whether building on it avoids a new vendor review.
@@ -59,7 +59,7 @@ A business associate agreement (BAA) is the contract a covered entity needs befo
 
 ## 5. Special categories of records
 
-- [ ] **Substance use disorder treatment records** from federally assisted programs fall under 42 CFR Part 2, which adds restrictions beyond HIPAA. Know whether any are in scope and how they're flagged.
+- [ ] **Substance use disorder treatment records** from federally assisted programs fall under 42 CFR Part 2, which adds restrictions beyond HIPAA. Its 2024 final rule (compliance date February 16, 2026) allows a single patient consent for treatment, payment and operations and aligns more of it with HIPAA, but consent and the limits on use in proceedings against the patient remain ([HHS fact sheet](https://www.hhs.gov/hipaa/for-professionals/regulatory-initiatives/fact-sheet-42-cfr-part-2-final-rule/index.html)). Know whether any are in scope, how they're flagged, and whether the customer's policy is to exclude them.
 - [ ] **Behavioral health, HIV, genetic and reproductive health records** may have extra protections under state law. Ask compliance which apply.
 - [ ] **Minors, employees who are patients and VIP records** often have restricted access in the EHR. Know how the restriction shows up in the data.
 - [ ] **State law** may be stricter than HIPAA. Ask which states' laws apply.

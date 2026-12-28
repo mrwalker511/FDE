@@ -27,7 +27,7 @@ cd interview-prep/coding
 uv run --with pytest pytest -k stage1      # or: pip install pytest && pytest -k stage1
 ```
 
-Your code goes in each problem's own file (`01_lru_cache/lru_cache.py` and so on), which starts as stubs, so every test fails until you write it. To check the tests themselves against the reference answers:
+Your code goes in each problem's own file (`01_lru_cache/lru_cache.py` and so on), which starts as stubs, so its tests fail until you write it. Problem 5 starts as buggy code instead, so two of its tests already pass. To check the tests themselves against the reference answers:
 
 ```bash
 uv run --with pytest pytest --solutions    # all 129 should pass

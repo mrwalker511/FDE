@@ -20,7 +20,7 @@ Top teams want a production-grade engineer who can run discovery, ship an LLM sy
 
 | Company | What they ask for | Bar to note |
 |---|---|---|
-| [Anthropic](https://www.anthropic.com/careers/jobs/4985877008) | Build production apps with Claude inside customer systems; ship MCP servers, sub-agents and agent skills; codify repeatable patterns for Product | 4+ yrs customer-facing technical work; production LLM experience incl. agents and eval frameworks; Python plus one more language; 25 to 50% travel |
+| [Anthropic](https://www.anthropic.com/careers/jobs/4985877008) | Build production apps with Claude inside customer systems; ship MCP servers, sub-agents and agent skills; codify repeatable patterns for Product | 4+ yrs customer-facing technical work; production LLM experience incl. agents and eval frameworks; Python, ideally plus another language; 25 to 50% travel |
 | [OpenAI](https://openai.com/careers/forward-deployed-engineer-(fde)-sf/) | Own delivery from first prototype to stable production; trade off scope, speed and quality; share field feedback with Research and Product | 5+ yrs; production code across frontend and backend; has built or deployed LLM-powered systems; calm judgment under pressure |
 | [Palantir](https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37) | Embed with customers, build custom apps on large datasets, drive projects from idea to deployment | 1+ yr; strong coding in Python, Java, C++ or TypeScript; up to 25% travel |
 | Ramp, via [Pragmatic Engineer](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers) | "Always Be Scoping"; generalize work instead of per-customer code; "we win when our customers win" | Drive and work ethic are its best predictor; 6 of about 15 FDEs were founders |

@@ -66,7 +66,7 @@ A typical loop has a recruiter screen, one or two technical screens, then four t
 6. **Project deep dive:** ownership, design justification, eval rigor.
 7. **Behavioral:** explaining a complex idea to a non-technical customer, disagreeing with a customer, the exact words you used when pushing back.
 
-The guide reports that hiring managers ask: "Can I trust this person in front of a customer, and can I trust them to build out the solution necessary?"
+The guide quotes a recent candidate's summary of what the hiring manager needs to know: "Can I trust this person in front of a customer, and can I trust them to build out the solution necessary?"
 
 ## Palantir
 

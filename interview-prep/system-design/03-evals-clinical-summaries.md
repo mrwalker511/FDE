@@ -2,7 +2,7 @@
 
 *Part of the [system design drills](README.md)* · 45 minutes · Customer: Alder Creek Primary Care (fictional)
 
-Resembles the reported eval design questions in OpenAI's and Anthropic's loops. It's also the core of [project 4](../../projects/04-fhir-patient-summaries/README.md), so after you build that project, this drill becomes a story you can tell.
+Resembles the reported eval design questions in OpenAI's loop, and the eval frameworks Anthropic's job post asks for. It's also the core of [project 4](../../projects/04-fhir-patient-summaries/README.md), so after you build that project, this drill becomes a story you can tell.
 
 ## The prompt
 
@@ -12,7 +12,7 @@ Resembles the reported eval design questions in OpenAI's and Anthropic's loops. 
 
 | If you ask | The interviewer says |
 |---|---|
-| What's in the record? | FHIR R4 resources: Patient, Condition, MedicationRequest, Observation, Encounter, plus free-text notes. |
+| What's in the record? | FHIR R4 resources: Patient, Condition, MedicationRequest, AllergyIntolerance, Observation, Encounter, plus free-text notes. |
 | Volume? | About 400 visits a day across 30 doctors. Summaries are generated the night before. |
 | What's the worst thing it could do? | Leave out an active medication or allergy, list a stopped medication as active, or invent something. |
 | Who can label? | Two physicians can give about four hours each a month. A nurse informaticist can give more. |

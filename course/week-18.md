@@ -39,7 +39,7 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
   **Done when:** your `summarize` reads the file and reports one row per request, with 0 Claude calls each.
 
 - [ ] **4. Trace real Claude calls** (medium)  
-  Run the demo again with `DEMO_USE_CLAUDE=1` and your API key, and send it 20 synthetic letters from `examples/denials/cases.jsonl`. This makes 20 small billed calls. Summarize the traces with your problem 11 code.  
+  Run the demo again with `DEMO_USE_CLAUDE=1` and your API key, and send it the 16 synthetic letters in `examples/denials/cases.jsonl`. This makes 16 small billed calls. Summarize the traces with your problem 11 code.  
   **Done when:** your note has cost per request, p50 and p95 latency, and one sentence on where the time goes.
 
 ### Part 3: the main build
@@ -79,7 +79,7 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
 A trace is one request. Each step inside it is a span: a name, a start and end time, a status, attributes, and a link to its parent span. Your web handler's span is the root, and the Claude call sits under it, so you can see how much of a slow request was the model and how much was your code.
 
-[OpenTelemetry](https://opentelemetry.io/) is the open standard for this. Its conventions for generative AI attributes, the `gen_ai.*` names, live in their own repository ([semantic conventions for GenAI](https://github.com/open-telemetry/semantic-conventions-genai)) and are still young, so expect names to change.
+[OpenTelemetry](https://opentelemetry.io/) is the open standard for this. Its conventions for generative AI attributes, the `gen_ai.*` names, live in their own repository ([semantic conventions for GenAI](https://github.com/open-telemetry/semantic-conventions-genai)), where every attribute is still marked "development", not stable, so expect names to change.
 
 ### What the Anthropic SDK records
 
@@ -101,7 +101,7 @@ cost = (input - cache reads - cache writes) x input price
      + output x output price
 ```
 
-Anthropic's pricing page lists cache writes at 1.25 times the input price for five minutes and 2 times for an hour, and cache reads at 0.05 or 0.1 times depending on the model ([pricing](https://platform.claude.com/docs/en/about-claude/pricing)). Prices change, so read the page before you quote a number to a customer.
+Anthropic's pricing page lists cache writes at 1.25 times the input price for five minutes and 2 times for an hour, and cache reads at between 0.025 and 0.1 times depending on the model ([pricing](https://platform.claude.com/docs/en/about-claude/pricing)). Prices change, so read the page before you quote a number to a customer.
 
 ### Percentiles, not averages
 

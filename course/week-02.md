@@ -81,7 +81,7 @@ This week's module reads the TypeScript Claude client, then adds a method that o
   **Done when:** all 5 tests pass. Then compare with `solution.ts` and write one difference in your field notes.
 
 - [ ] **9. Call Claude from TypeScript once** (short)  
-  With the credentials you set up in step 2 (`ant auth login`, or `ANTHROPIC_API_KEY`), run the Claude target on the 16 example letters. It makes 16 small calls, which cost a few cents.
+  With the `ANTHROPIC_API_KEY` from step 2 exported in this shell (or after `ant auth login`, which the TypeScript client also reads), run the Claude target on the 16 example letters. It makes 16 small calls, which cost a few cents.
 
   ```bash
   cd ~/code/FDE/toolkit-ts
@@ -99,7 +99,8 @@ This week's module reads the TypeScript Claude client, then adds a method that o
 
 ### Wrap-up
 
-- [ ] **11. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes. Then, for [spaced review](how-this-course-teaches.md#2-spaced-review), answer one question from [week 1](week-01.md#self-check) without looking.
+- [ ] **11. Review the week:** answer the [self-check](#self-check), write this week's field note, tick the boxes. Then, for [spaced review](how-this-course-teaches.md#2-spaced-review), answer one question from [week 1](week-01.md#self-check) without looking.  
+  **Done when:** you got at least 4 of 5 self-check questions right, or reread the parts you missed.
 
 ### Optional: interview rep
 

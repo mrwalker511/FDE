@@ -27,7 +27,7 @@ The fields you'll use:
 |---|---|---|
 | MSH-9.2 | Trigger event | `A01` |
 | MSH-10 | Message control ID, unique per message | `MSG001` |
-| EVN-2 | When the event happened | `202701040830` |
+| EVN-2 | Recorded date/time: when the event was recorded. This problem uses it as the event time; real feeds may also send EVN-6, when the event actually occurred | `202701040830` |
 | PID-3.1 | Patient identifier (first repetition) | `KV100234` |
 | PV1-3.1 | Unit the patient is in | `4W` |
 

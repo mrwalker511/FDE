@@ -13,7 +13,7 @@ Do these seven steps once, before Monday, Dec 28, 2026. Tick each box when its *
   brew install git uv
   ```
 
-  Install Node.js 26, the current LTS release, from the [official download page](https://nodejs.org/en/download); npm comes with it.
+  Install Node.js 26, the newest LTS release, from the [official download page](https://nodejs.org/en/download); npm comes with it.
 
   Then install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and open it once. On Windows or Linux, follow the install page for each tool.  
   **Done when:** all of these print a version or a hello message, with no errors, and `node --version` starts with `v26`:

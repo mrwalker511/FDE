@@ -1,6 +1,6 @@
 # FDE toolkit
 
-*[Course home](../course/README.md) · Used in weeks 3 to 11 · Start with the [quickstart](#quickstart)*
+*[Course home](../course/README.md) · Used in weeks 2 to 11 and 16 · Start with the [quickstart](#quickstart)*
 
 A starter kit to copy at the start of every customer engagement, so evals, MCP servers and
 deploys don't start from scratch. Everything here is tested, runs without an API key, and uses
@@ -21,7 +21,7 @@ You need [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer.
 
 ```bash
 cd toolkit
-make install      # uv sync
+make install      # uv sync --frozen
 make check        # ruff, mypy --strict, pytest with an 80% coverage floor
 make eval         # the denial-letter eval, which fails below 80%
 ```
@@ -97,8 +97,8 @@ print(a.tpr, a.tnr)   # 0.5 1.0  (failures caught, passes passed)
 ```
 
 Use labels you didn't look at while writing the judge prompt. The
-[AI evals FAQ](https://hamel.dev/blog/posts/evals-faq/) explains why, and suggests growing
-toward 100 or more labels per failure mode.
+[AI evals FAQ](https://hamel.dev/blog/posts/evals-faq/) explains why, and suggests planning
+for 100 to 200 labels per failure mode.
 
 ## Calling Claude
 
@@ -119,8 +119,8 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 - Server-side refusal fallbacks are on by default, so a declined request is retried on a
   fallback model in the same call. Pass `fallbacks=False` on Claude Platform on AWS, Bedrock,
   Vertex or Foundry, which don't support them.
-- The default model, Claude Opus 5.6, needs 30-day data retention. Under zero data retention,
-  set `FDEKIT_MODEL=claude-opus-5-5`.
+- The default model, Claude Opus 5.6, needs 30-day data retention unless your organization
+  qualifies to use it under zero data retention. If it doesn't, set `FDEKIT_MODEL=claude-opus-5-5`.
 - For PHI, the customer needs a signed BAA and a HIPAA-enabled organization, and the BAA is the
   source of truth for covered features. Fallbacks are a beta that Anthropic's
   [eligibility table](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)
@@ -188,7 +188,7 @@ The GitHub Actions workflow runs on any change under `toolkit/`:
 3. **Docker image:** builds the image, then calls `server/discover` and `validate_npi` over HTTP
    and fails unless both return the expected result.
 
-## How it maps to the 12-week plan
+## How it maps to the course
 
 | Week | Project | What to reuse |
 |---|---|---|
