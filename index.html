@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FDE decision map</title>
+<meta name="claude:search" content="An interactive decision map for forward-deployed engineers that starts when someone brings a project and walks through qualifying, diagnosing, build or buy, data and compliance gates, pilot scoping, evals, go or no-go, production, handoff and expansion. Click an option and the next set of decisions appears, with what to ask and why. Looks like a ruled planning sheet with a stage rail, a path trail and a full map view. Also called a decision tree, playbook or engagement flowchart.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c8371e">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--soft:light-dark(#5b5550,#a59e96);--panel:light-dark(#ffffff,#211e1b);--line:light-dark(#cfcac3,#38332e);--acc:light-dark(#c8371e,#ff6a4d);--accbg:light-dark(#f7e3de,#3a1f19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{padding:22px 0 10px}
+header h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 6px;font-weight:700}
+header p{margin:0;color:var(--soft);max-width:68ch}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:transparent;border-radius:6px;font-weight:500}
+.btn:hover{background:var(--panel)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.rail{display:flex;gap:4px;overflow-x:auto;padding:14px 0 12px;scroll-snap-type:x proximity}
+.rail button{flex:none;scroll-snap-align:start;min-height:44px;padding:6px 12px;border:1px solid var(--line);background:var(--panel);border-radius:6px;font-size:14px;color:var(--soft)}
+.rail button.done{color:var(--ink);border-color:var(--ink)}
+.rail button.now{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start;padding-bottom:28px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,3vw,32px)}
+.stage{font-size:14px;color:var(--acc);font-weight:700;margin:0 0 4px}
+.card h2{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 10px}
+.lead{font-size:18px;margin:0 0 18px;max-width:62ch}
+.miss{display:inline-block;font-size:13px;background:var(--accbg);color:var(--acc);padding:2px 9px;border-radius:99px;margin-bottom:10px;font-weight:500}
+h3{font-size:15px;margin:20px 0 8px;color:var(--soft);font-weight:500}
+.ask{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ask li{padding:9px 0 9px 28px;border-bottom:1px solid var(--line);position:relative}
+.ask li::before{content:"";position:absolute;left:4px;top:15px;width:11px;height:11px;border:1.5px solid var(--ink);border-radius:2px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.opt{text-align:left;border:1.5px solid var(--ink);background:var(--bg);border-radius:8px;padding:14px 16px;min-height:44px;display:flex;flex-direction:column;gap:6px;transition:transform .12s}
+.opt:hover{border-color:var(--acc);transform:translateY(-2px)}
+.opt b{font-size:17px;line-height:1.25}
+.opt span{font-size:14px;color:var(--soft)}
+.opt em{font-style:normal;font-size:13px;color:var(--acc);font-weight:700}
+.src{font-size:14px;color:var(--soft);margin-top:18px}
+.src a{margin-right:10px}
+aside{display:flex;flex-direction:column;gap:20px}
+.trail{list-style:none;margin:0;padding:0;counter-reset:s}
+.trail li{counter-increment:s;padding:7px 0 7px 32px;position:relative;border-left:2px solid var(--line);margin-left:10px;font-size:15px}
+.trail li::before{content:counter(s);position:absolute;left:-12px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--panel);border:1.5px solid var(--ink);font-size:12px;display:grid;place-items:center}
+.trail li.cur::before{background:var(--acc);border-color:var(--acc);color:#fff}
+.trail button{background:none;border:0;padding:0;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.trail small{display:block;color:var(--soft);font-size:13px}
+.side h3{margin-top:0}
+.map{padding-bottom:40px}
+.map h2{font-size:28px;margin:10px 0 4px}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin-top:14px}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+.col h4{margin:0 0 6px;font-size:14px;color:var(--acc)}
+.col button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:8px 0;font-size:15px;min-height:40px}
+.col button.seen{font-weight:700}
+.col button:hover{color:var(--acc)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.note{font-size:13px;color:var(--soft)}
+@media print{.tools,.rail,aside,.toast,#node{display:none!important}.map{display:block!important}body{background:#fff;color:#000}.col{break-inside:avoid;border:1px solid #999}}
+#printout{display:none}@media print{#printout{display:block;font-size:12px}#printout h4{margin:14px 0 2px;font-size:14px}#printout p{margin:2px 0}.map{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>FDE decision map</h1>
+<p>Someone brings you a project. Click the option that fits, and the next set of decisions opens. Each step says what to ask, what your options are, and why.</p>
+<div class="tools">
+<button class="btn" id="back">Back</button>
+<button class="btn" id="restart">Start over</button>
+<button class="btn" id="showmap">Full map</button>
+<button class="btn" id="copy">Copy as text</button>
+<button class="btn" id="print">Print full map</button>
+</div>
+</header>
+<nav class="rail" id="rail" aria-label="Stages"></nav>
+<main class="grid">
+<section class="card" id="node" aria-live="polite"></section>
+<aside>
+<div class="card side"><h3>Your path</h3><ol class="trail" id="trail"></ol></div>
+<div class="card side"><h3>How to use it</h3><p class="note">Run it live with the person in front of you, or after the meeting to decide your next move. "Often missed" marks the steps people skip most. Every step has a way back to qualifying or a clean exit, because a good FDE stops bad projects early.</p></div>
+</aside>
+</main>
+<section class="map" id="map" hidden>
+<h2>Every decision, by stage</h2>
+<p class="note">Bold items are on your current path. Click any one to jump there.</p>
+<div class="cols" id="cols"></div>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+<section id="printout" class="wrap"></section>
+
+<script>
+{
+const STAGES=["Intake","Qualify","Diagnose","Approach","Data and security","Pilot scope","Prototype","Decide","Production","Handoff","Expand","Exits"];
+const HHS="https://www.hhs.gov/hipaa/for-professionals/";
+const N=[
+{id:"start",s:0,t:"Someone brings you a project",d:"Before you think about solutions, figure out what kind of ask this is. The type of ask decides your first move.",
+q:["Who is asking, and what is their role?","What triggered this now?","Is this a request, a complaint, or an idea?","Is anything broken right now?"],
+o:[["A clear request from a customer stakeholder","qualify","Go straight to qualifying it."],
+["It's vague: \"we should do something with AI\"","vague","Turn the idea into a real problem first."],
+["It's urgent: an outage, an escalation, an exec ask","fire","Triage before you plan."],
+["It came from my own company (sales, product, leadership)","internal","Internal asks need a different first check."]]},
+
+{id:"vague",s:0,t:"Turn a vague idea into a problem",d:"\"Do something with AI\" is not a project. Your job is to find the painful workflow underneath it.",
+q:["What task takes the most time or causes the most errors today?","Walk me through the last time it happened, step by step.","What would you stop doing if this worked?","Who does this work every day?"],
+o:[["They name a concrete, painful workflow","qualify","Now you have something to qualify."],
+["They want a demo to show leadership","demo","Find out what the demo is for."],
+["They can't name a real pain","park","No pain means no project yet."]],miss:1},
+
+{id:"demo",s:0,t:"A demo with no workflow behind it",d:"Demos are fine when they drive a decision. They waste weeks when they are theater.",
+q:["Who is the audience?","What decision will the demo drive?","What happens the day after a great demo?","Can you build it on their real data shape, not toy data?"],
+o:[["It feeds a real decision with a named owner","qualify","Treat it as a small pilot and qualify it."],
+["It's theater with no next step","park","Offer a short discovery session instead."]]},
+
+{id:"fire",s:0,t:"Triage the urgent ask",d:"Urgent and important are different. Sort out which kind of fire this is in the first conversation.",
+q:["Is something broken in production, or is someone upset?","How many users, how much data, how much revenue is affected?","Who is the incident owner on their side?"],
+o:[["Production is broken","incident","Stabilize first, plan later."],
+["Someone is upset, but nothing is broken","qualify","Acknowledge fast, then qualify like any other ask."],
+["An exec wants something by a fixed date","deadline","Negotiate scope, not quality."]]},
+
+{id:"deadline",s:0,t:"Hard deadline from an exec",d:"A fixed date is a constraint you can work with, as long as scope can move.",
+q:["What is the smallest thing that would satisfy them on that date?","What gets cut if we hit the date?","What happens if the date slips by a week?","Is the date tied to a real event (board meeting, launch, contract)?"],
+o:[["Scope can shrink to fit the date","scope","Scope a timeboxed pilot to the date."],
+["Scope and date are both fixed, and it can't be done","escalate","Say so early, with options."]],miss:1},
+
+{id:"internal",s:0,t:"Request from your own company",d:"Internal asks often hide a promise someone already made to a customer.",
+q:["Is there a named customer and a dated commitment?","Did sales already promise something? Get it in writing.","Is this a product gap or a one-off for one customer?"],
+o:[["Sales promised something that doesn't exist","promise","Separate what was said from what is needed."],
+["Product wants feedback from the field","feedback","Turn field patterns into evidence."],
+["It's tied to a live customer engagement","qualify","Qualify it like a customer ask."]]},
+
+{id:"promise",s:0,t:"Something was promised that doesn't exist",d:"Find out what the customer actually needs. It is often smaller than what was promised.",
+q:["What exactly was said, and where is it written down?","What does the customer need underneath the promise?","Who made the promise, and do they know the gap?"],
+o:[["A config or workaround meets the real need","approach","Pick the lightest way to deliver."],
+["It needs real product work","gap","Write it up for product."],
+["It can't be done safely or legally","no","Say no with an alternative."]],miss:1},
+
+{id:"feedback",s:0,t:"Turn field patterns into product input",d:"One loud customer is an anecdote. The same pain across several customers is evidence.",
+q:["How many customers hit this?","What do they do today instead?","What does the workaround cost them in time or money?"],
+o:[["Several customers hit the same pain","gap","Write a product gap brief."],
+["Only one customer, so far","park","Log it and watch for repeats."]]},
+
+{id:"qualify",s:1,t:"Qualify the ask",d:"Six answers decide whether this is worth your time. Missing ones are the reason most pilots stall.",
+q:["Problem: what is the pain, in their words, with a recent example?","Owner: who owns the outcome and can say yes?","Users: who will use it daily, and have you talked to one?","Success: what number moves, from what to what?","Money: is there budget or a funded priority?","Timing: why now, and what is the deadline?"],
+o:[["All six are answered","diagnose","Check whether it's really an AI problem."],
+["No owner, or no success number","owner","Find both before building anything."],
+["No budget or priority","budget","Bring in the commercial owner."],
+["The users want something different from the buyer","misaligned","Watch the real work first."]]},
+
+{id:"owner",s:1,t:"Find an owner and a number",d:"A project without an owner dies after the pilot. A project without a number can't prove it worked.",
+q:["\"If this worked perfectly, whose job gets easier?\"","\"What would they measure to know it worked?\"","Propose a metric yourself and ask them to correct it.","Ask who would be upset if it was turned off."],
+o:[["Owner and metric found","diagnose","Move on to diagnosis."],
+["Nobody will own it","park","Park it until someone will."]],miss:1},
+
+{id:"budget",s:1,t:"No budget or priority",d:"Don't price or promise work yourself. Bring in whoever owns the commercial relationship.",
+q:["Is this already covered by the contract or success plan?","Is it on someone's goals this quarter?","Is it expansion, a paid pilot, or in scope? Ask the account owner."],
+o:[["Covered, or approved","diagnose","Proceed."],
+["Not approved","park","Write down what would need to change."]]},
+
+{id:"misaligned",s:1,t:"Buyer and users want different things",d:"The buyer describes the work as they imagine it. Users show you how it really happens.",
+q:["Shadow two or three real users for a full session.","Where does the buyer's picture differ from what users do?","What would users stop using if you built the buyer's version?"],
+o:[["The real pain is different but solvable","diagnose","Reframe the problem with the owner, then diagnose."],
+["It's a political conflict between teams","escalate","Don't pick a side alone."]],miss:1},
+
+{id:"diagnose",s:2,t:"Is this actually an AI problem?",d:"The best FDEs often solve the problem without a model. Check this before anything else.",
+q:["Is the input unstructured: free text, documents, images, speech?","Could a person write the rules down?","Is some error acceptable if a human reviews the output?","Is there enough example data to test against?"],
+o:[["Inputs are structured and the rules are known","notai","Use deterministic tools."],
+["The real cause is process or data quality","process","Fix the root cause first."],
+["Unstructured input, fuzzy judgment, review is possible","aifit","AI is a good fit. Pick the pattern."],
+["It must be right every time with no human review","stakes","High stakes changes the design."]],miss:1},
+
+{id:"notai",s:2,t:"Use deterministic tools",d:"A SQL query, a report, a rules engine, a script, or a workflow tool is cheaper, testable and explainable, and it doesn't drift.",
+q:["Can a query or report answer this?","Can a rules engine or workflow tool automate it?","Is there one fuzzy step inside an otherwise rule-based flow?"],
+o:[["Yes, deterministic tools work","approach","Decide build, buy or configure."],
+["Mostly rules, with one fuzzy step","aifit","Use AI only for that step."]]},
+
+{id:"process",s:2,t:"Fix the process or data first",d:"AI on top of bad data or broken handoffs scales the mess.",
+q:["Is the problem missing data, bad handoffs, unclear ownership, or a broken upstream system?","Who owns the upstream system?","Would training or a checklist solve most of it?"],
+o:[["I can fix or configure it","approach","Choose how to deliver the fix."],
+["Another team owns the root cause","escalate","Bring them in with evidence."],
+["It's training or change management","advise","Recommend it and step back."]]},
+
+{id:"stakes",s:2,t:"It must be right every time",d:"Few systems, human or machine, are right every time. Design for review, or don't automate the decision.",
+q:["What happens on a wrong answer: money, safety, clinical, legal?","Could AI draft and a qualified person decide?","Is this a regulated decision, such as clinical, credit, hiring or insurance?","Which laws or rules apply? Ask compliance and legal."],
+o:[["A human can review before anything happens","aifit","Design with a human in the loop."],
+["It must be fully automatic, or it's regulated and unclear","escalate","Get legal and compliance in before building."],
+["The risk outweighs the benefit","no","Say no with a safer alternative."]],src:[["NIST AI Risk Management Framework","https://www.nist.gov/itl/ai-risk-management-framework"]]},
+
+{id:"aifit",s:2,t:"AI fits. Pick the pattern",d:"The pattern decides your data needs, your eval and your risks. Start with the simplest one that works.",
+q:["What does a good output look like?","Does it only read, or does it also act on other systems?","Who sees the output before it matters?"],
+o:[["Answer questions from documents","rag","Retrieval-augmented generation."],
+["Pull fields from documents, or sort them","extract","Extraction and classification."],
+["Take actions across systems","agent","An agent with tools."],
+["Draft text for a person to edit","draft","Drafting with a human editor."]],src:[["Anthropic: Building effective agents","https://www.anthropic.com/research/building-effective-agents"]]},
+
+{id:"rag",s:2,t:"Answer questions from documents (RAG)",d:"Retrieval grounds answers in their documents. Permissions are the part people forget.",
+q:["Where do the documents live, and how often do they change?","Who is allowed to see which documents? Retrieval must respect that.","How will answers cite their sources?","What should it say when the answer isn't in the documents?"],
+o:[["Next: decide how to deliver it","approach","Build, buy or configure."]],src:[["OWASP Top 10 for LLM apps","https://genai.owasp.org/llm-top-10/"]]},
+
+{id:"extract",s:2,t:"Extraction and classification",d:"You can measure this one precisely, which makes it a great first project.",
+q:["Is there a fixed schema for the output?","Do labeled examples exist to measure accuracy?","Can low-confidence results go to a person automatically?","What does the downstream system expect?"],
+o:[["Next: decide how to deliver it","approach","Build, buy or configure."]]},
+
+{id:"agent",s:2,t:"An agent with tools",d:"Agents add cost and new ways to fail. Use one only when a fixed workflow can't do the job.",
+q:["Which systems does it touch, and is that read or write?","What is the worst action it could take?","Can every write wait for a person to approve it?","Would a fixed sequence of steps do the job instead?"],
+o:[["Next: decide how to deliver it","approach","Build, buy or configure."]],src:[["Anthropic: Building effective agents","https://www.anthropic.com/research/building-effective-agents"],["OWASP Top 10 for LLM apps","https://genai.owasp.org/llm-top-10/"]]},
+
+{id:"draft",s:2,t:"Drafting with a person who edits",d:"Value comes from time saved after editing, not from how good the draft looks.",
+q:["Who edits, and how long does the task take today?","How will you measure acceptance rate or how much they change?","What must never appear in a draft?"],
+o:[["Next: decide how to deliver it","approach","Build, buy or configure."]]},
+
+{id:"approach",s:3,t:"Build, buy, or configure?",d:"Custom code is the most expensive option to maintain. Pick it last, not first.",
+q:["Does our product already do this with configuration?","Does a mature vendor or open-source tool do it?","Is it core to the customer's advantage?","Who maintains it after you leave?"],
+o:[["Our product does it with configuration","configure","Fastest and supported."],
+["An existing tool or vendor does it","buy","Recommend it honestly."],
+["It needs custom code","build","Build the thinnest version."],
+["It needs a change to our product","gap","Write it up for product."]]},
+
+{id:"configure",s:3,t:"Configure the existing product",d:"Configuration is supported, and it survives upgrades.",
+q:["Document every setting you change, and why.","Avoid hacks that break on the next upgrade.","Which data does it need access to?"],
+o:[["Next: check data access and security","access","Every option goes through this gate."]]},
+
+{id:"buy",s:3,t:"Recommend an existing tool",d:"Recommending the right tool, even someone else's, builds more trust than forcing a fit.",
+q:["Has it passed their security review?","Where is data stored, and what does it cost at scale?","How hard is it to leave later?","What integration work is still needed?"],
+o:[["Next: check data access and security","access","Integrations still touch their data."]]},
+
+{id:"build",s:3,t:"Custom build",d:"Build only what you can hand off. Code nobody can maintain becomes your on-call forever.",
+q:["Whose repository does it live in?","What languages and cloud can their team maintain?","What is the thinnest version that proves the value?"],
+o:[["Next: check data access and security","access","Before you touch any data."]],miss:1},
+
+{id:"gap",s:3,t:"Write it up as a product gap",d:"A short, evidence-based brief gets prioritized. A complaint doesn't.",
+q:["Who has the problem, and how often?","What do they do today instead?","What does the gap cost them, or us?","What exactly are you asking product to do?"],
+o:[["A workaround can cover it in the meantime","configure","Configure the workaround."],
+["The customer can wait for the product change","endproduct","Hand it to product and follow up."]]},
+
+{id:"access",s:4,t:"Data access, security and compliance gate",d:"Most delays happen here. Start the paperwork on day one, not after the prototype.",
+q:["What data does it touch? Does it include health, personal, payment or other regulated data?","Is a BAA in place with every vendor that handles protected health information, including the model provider?","Does login go through their single sign-on (SAML or OIDC)?","Are service accounts limited to only what they need?","Where is data stored, and may it be sent to a model provider?"],
+o:[["No sensitive data, and access is granted","scope","Scope the pilot."],
+["Health or other regulated data is involved","phi","Extra rules apply."],
+["Access is blocked or slow","blocked","Narrow the ask and find a path."],
+["A security review is required","secreview","Prepare the packet."]],src:[["HHS: Business associate agreements",HHS+"covered-entities/sample-business-associate-agreement-provisions/index.html"]],miss:1},
+
+{id:"phi",s:4,t:"Health or regulated data",d:"Protected health information under HIPAA carries specific legal duties. Get them right before real data flows.",
+q:["Is a BAA signed with every vendor in the chain?","Are you using only the minimum necessary data for the task?","Can the prototype use de-identified or synthetic data?","Is every access to the data logged?"],
+o:[["BAAs signed and data scope minimized","scope","Scope the pilot."],
+["No BAA yet","synthetic","Build on synthetic data while paperwork runs."]],
+src:[["HHS: Minimum necessary",HHS+"privacy/guidance/minimum-necessary-requirement/index.html"],["HHS: De-identification",HHS+"special-topics/de-identification/index.html"]]},
+
+{id:"synthetic",s:4,t:"Prototype on synthetic or de-identified data",d:"This keeps momentum without touching real patient data. Real data will still surprise you, so plan for it.",
+q:["Does the synthetic data match real formats and edge cases?","If de-identifying, which method: Safe Harbor or Expert Determination?","When BAAs land, plan a validation pass on real data."],
+o:[["Next: scope the pilot","scope","Scope it now, validate on real data later."]],src:[["HHS: De-identification",HHS+"special-topics/de-identification/index.html"]]},
+
+{id:"blocked",s:4,t:"Access is blocked",d:"Vague access requests sit in queues. A narrow, written request gets approved.",
+q:["Who approves access, by name?","What exact access do you need? Write it down narrowly.","Can you start from a sample export or a sandbox?"],
+o:[["A sandbox or sample is available","scope","Start there."],
+["Blocked with no owner or no date","escalate","Escalate with the exact ask."]]},
+
+{id:"secreview",s:4,t:"Security review",d:"A ready packet turns a months-long review into weeks.",
+q:["Architecture and data flow diagram","Where data is stored, and for how long","Encryption in transit and at rest","Authentication model and access controls","Sub-processors and compliance reports (for example SOC 2)"],
+o:[["Passed","scope","Scope the pilot."],
+["Changes requested","approach","Adjust the design and come back."],
+["Rejected","no","Close it out cleanly."]]},
+
+{id:"scope",s:5,t:"Scope the pilot",d:"Write a one-page pilot charter and get the owner to agree to it. This page prevents most arguments later.",
+q:["One workflow, one user group, a fixed timebox.","Baseline: today's number, measured before you build.","Target: the number that counts as success.","Kill criteria: the result that means stop.","Exit plan: if it works, who pays for it and who runs it?"],
+o:[["Baseline exists","prototype","Build the prototype and eval set."],
+["No baseline data","baseline","Measure today first."],
+["Scope keeps growing","creep","Trade, don't add."]],miss:1},
+
+{id:"baseline",s:5,t:"Measure the baseline first",d:"Without a before number, no after number means anything.",
+q:["Time a sample of real tasks done the current way, or pull it from logs.","Record error rates and cost per task too.","Have the owner agree the baseline is fair."],
+o:[["Baseline recorded","prototype","Now build."]],miss:1},
+
+{id:"creep",s:5,t:"Scope keeps growing",d:"Every added feature delays the proof. Park new asks where the owner can see them.",
+q:["Keep a visible \"phase 2\" list.","When something comes in, ask what goes out.","Remind them of the pilot charter they agreed to."],
+o:[["Owner agrees to a phase 2 list","prototype","Build the agreed scope."],
+["Owner insists on everything now","escalate","Escalate with the trade-offs."]]},
+
+{id:"prototype",s:6,t:"Prototype and build an eval set",d:"An eval set is a fixed collection of test cases with known good answers. It is how you prove quality instead of guessing.",
+q:["Build the thinnest end-to-end version on real or realistic data.","Collect representative cases, including edge cases and known hard ones.","Write the expected output or a grading rubric for each case.","Run the evals before you show anyone."],
+o:[["Meets the target on evals","uat","Test with real users."],
+["Close, but below target","iterate","Read the failures."],
+["Far off target","nogo","Stop or pivot."]]},
+
+{id:"iterate",s:6,t:"Close, but below target",d:"Read the failures yourself. Patterns appear fast.",
+q:["Group failures: retrieval misses, wrong format, missing context, unclear ground truth.","Fix the biggest group first.","Try prompt and context changes before fine-tuning or a bigger model.","Add each fixed failure to the eval set so it can't come back."],
+o:[["Improved to target","uat","Test with users."],
+["Stuck after several rounds","nogo","Decide whether to pivot."]]},
+
+{id:"uat",s:6,t:"Test with real users",d:"Users decide if it saves time. If they double-check everything, the time savings are not real.",
+q:["Put it in front of a few real users on real tasks.","Measure the pilot metric against the baseline.","Watch how much they trust and re-check the output.","Collect every complaint, word for word."],
+o:[["The metric moved, and users want it","gonogo","Take the result to the owner."],
+["The metric moved, but users don't trust it","trust","Build trust into the product."],
+["The metric didn't move","nogo","Stop or pivot."]]},
+
+{id:"trust",s:6,t:"Users don't trust it",d:"Trust comes from seeing why, and from an easy way to correct mistakes.",
+q:["Show sources and confidence with each output.","Let users flag errors in one click.","Explain plainly what it does and doesn't do.","Train users with their own real examples."],
+o:[["Test again","uat","Measure again with users."]],miss:1},
+
+{id:"nogo",s:7,t:"No-go, or pivot?",d:"Stopping a project that isn't working is a result, not a failure.",
+q:["Was the approach wrong, the data wrong, or the problem wrong?","What did you learn that's worth keeping?","Would a smaller version of the problem work?"],
+o:[["Pivot to a different approach","diagnose","Go back to diagnosis with what you learned."],
+["Stop and write it up","endstop","Close it cleanly."]]},
+
+{id:"gonogo",s:7,t:"Go or no-go with the owner",d:"The owner decides. Your job is to make the decision easy with clear numbers.",
+q:["Baseline versus pilot result, side by side.","Cost per task at full scale.","Risks found, and how they're handled.","What production needs: people, time, money."],
+o:[["Go to production","harden","Harden it."],
+["Extend the pilot","scope","Rescope with a new target."],
+["No-go","endstop","Close it cleanly."]]},
+
+{id:"harden",s:8,t:"Harden for production",d:"A pilot proves value. Production proves it keeps working when you're not watching.",
+q:["Single sign-on and least-privilege access","Secrets kept in a vault, never in code","Timeouts, retries, and a fallback when the model is down","Guardrails against prompt injection and data leaks","Cost limits and alerts","Infrastructure as code, and CI that runs the eval set on every change","A rollback plan and data retention rules"],
+o:[["All checked, and we deploy it","launch","Launch in stages."],
+["Their IT team deploys it in their environment","custdeploy","Plan the deployment with them."]],src:[["OWASP Top 10 for LLM apps","https://genai.owasp.org/llm-top-10/"]]},
+
+{id:"custdeploy",s:8,t:"Deploy in the customer's environment",d:"Their cloud, their network rules, their change process. Plan for weeks of lead time.",
+q:["Which change approvals does their process need?","Write a runbook their team can follow without you.","Pair with their engineer for the first deployment."],
+o:[["Deployed","launch","Launch in stages."]]},
+
+{id:"launch",s:8,t:"Launch and observe",d:"Roll out to a small group first, and watch real numbers before everyone gets it.",
+q:["Staged rollout behind a feature flag.","Track latency, errors and cost per task.","Score a sample of live outputs against your eval rubric.","Alerts go to a named owner."],
+o:[["Stable, and the metric holds","handoff","Prepare the handoff."],
+["Quality drops over time","drift","Find what changed."],
+["Something breaks","incident","Stabilize first."]]},
+
+{id:"drift",s:8,t:"Quality is dropping",d:"Models, data and documents change under you. Drift is expected, so build the habit of catching it.",
+q:["Did the input data change?","Did the model version change? Pin versions.","Did the source documents go stale?","Add failing live cases to the eval set."],
+o:[["Fixed, back to monitoring","launch","Keep watching."]],miss:1},
+
+{id:"incident",s:8,t:"Production incident",d:"Stop the damage first. Root cause comes after.",
+q:["Is any customer data at risk?","Can you roll back or switch the feature off?","Who needs to know right now?"],
+o:[["Data may have been exposed","breach","Follow the incident response plan."],
+["It's a functional break only","postmortem","Stabilize, then learn."]]},
+
+{id:"breach",s:8,t:"Possible data exposure",d:"Don't investigate alone. Follow the customer's and your company's incident response plans.",
+q:["Bring in security and the incident lead immediately.","Preserve logs. Don't delete or change evidence.","For health data, HIPAA breach notification rules may apply, with legal deadlines.","Let legal and compliance own notifications."],
+o:[["Contained","postmortem","Run the postmortem."]],src:[["HHS: Breach notification rule",HHS+"breach-notification/index.html"]]},
+
+{id:"postmortem",s:8,t:"Stabilize, then learn",d:"A blameless postmortem finds what let the problem through, not who to blame.",
+q:["Roll back, or switch it off with the feature flag.","Write the timeline and the root cause.","Ask why monitoring didn't catch it sooner.","Turn action items into tasks with owners."],
+o:[["Action items need real work","qualify","Treat the fix as a new project."],
+["It was a one-off, and it's fixed","enddone","Close it."]],src:[["Google SRE: Postmortem culture","https://sre.google/resources/book-update/postmortem-culture/"]]},
+
+{id:"handoff",s:9,t:"Hand off",d:"You're done when their team can change it without you.",
+q:["Who owns it day to day?","Docs: architecture, runbook, eval set and how to run it, known limits, escalation path.","Train the owning team.","Have them make a real change while you watch."],
+o:[["The owning team is ready","expand","Measure impact and look for what's next."],
+["Nobody can own it","nohandoff","Solve ownership before you leave."]]},
+
+{id:"nohandoff",s:9,t:"Nobody can own it",d:"Orphaned code breaks quietly and becomes your problem forever.",
+q:["Could it become part of the product?","Could it become a managed service?","Who should have owned it, and why can't they?"],
+o:[["The product can absorb it","gap","Write the product brief."],
+["Ownership needs a decision above you","escalate","Escalate before you hand off."]],miss:1},
+
+{id:"expand",s:10,t:"Measure impact and expand",d:"Report the result in the owner's numbers, then find the next workflow.",
+q:["Report hours saved, errors cut, or revenue, against the baseline.","Write a short case study, with their permission.","Feed what you learned back to product.","Ask the owner which workflow hurts next."],
+o:[["A new workflow is identified","qualify","Start the loop again."],
+["Done for now","enddone","Close it."]]},
+
+{id:"park",s:11,t:"Park it, politely",d:"Parking isn't refusing. It's saying what would need to be true to start.",
+q:["Thank them, and say what's missing (owner, metric, budget, pain).","Write down what would restart it.","Set a date to check back."],
+o:[["Start a new project","start","Back to the beginning."]]},
+
+{id:"no",s:11,t:"Say no, with a reason and an alternative",d:"A clear no, early, builds more trust than a slow yes that fails.",
+q:["Be specific about why: risk, cost, legality, or fit.","Offer what you can do instead.","Write the decision down so it isn't reopened by accident."],
+o:[["Start a new project","start","Back to the beginning."]]},
+
+{id:"escalate",s:11,t:"Escalate",d:"Escalating is a skill, not a failure. Bring a decision, not a problem.",
+q:["Who decides: your manager, the account owner, product, security or legal?","Bring one page: the decision needed, the options, your recommendation, the deadline.","Tell the customer what you're doing and when they'll hear back."],
+o:[["Unblocked","qualify","Re-check the qualification with the new facts."],
+["The decision is no","no","Close it cleanly."]]},
+
+{id:"advise",s:11,t:"Advise, then step back",d:"Sometimes the most valuable output is a clear recommendation, not code.",
+q:["Write a short recommendation with the evidence.","Name who should own the change.","Offer to check back after it's done."],
+o:[["Start a new project","start","Back to the beginning."]]},
+
+{id:"endproduct",s:11,t:"Handed to product",d:"Follow up on a schedule so the customer doesn't feel forgotten.",
+q:["Share the brief with the customer, if appropriate.","Set a follow-up date with product.","Keep the customer updated."],
+o:[["Start a new project","start","Back to the beginning."]]},
+
+{id:"endstop",s:11,t:"Stopped, with a write-up",d:"A clean stop with honest data protects the relationship and your credibility.",
+q:["What was tried, and what the numbers showed.","Why it stopped.","What would make it worth trying again."],
+o:[["Start a new project","start","Back to the beginning."]]},
+
+{id:"enddone",s:11,t:"Done",d:"Close the loop with the owner and celebrate the win.",
+q:["Confirm the owner agrees it's done.","Archive docs where their team can find them.","Note what you'd do differently next time."],
+o:[["Start a new project","start","Back to the beginning."]]}
+];
+const M=Object.fromEntries(N.map(n=>[n.id,n]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=i=>document.getElementById(i);
+let trail=["start"];
+const cur=()=>trail[trail.length-1];
+
+function render(){
+  const n=M[cur()];
+  const seenStages=new Set(trail.map(i=>M[i].s));
+  $("rail").innerHTML=STAGES.map((s,i)=>`<button data-stage="${i}" class="${i===n.s?"now":seenStages.has(i)?"done":""}">${esc(s)}</button>`).join("");
+  $("node").innerHTML=`<p class="stage">Stage ${n.s+1} of ${STAGES.length}: ${esc(STAGES[n.s])}</p>
+  ${n.miss?'<span class="miss">Often missed</span>':""}
+  <h2>${esc(n.t)}</h2><p class="lead">${esc(n.d)}</p>
+  <h3>Ask or check</h3><ul class="ask">${n.q.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+  <h3>What happens next</h3><div class="opts">${n.o.map(o=>`<button class="opt" data-go="${o[1]}"><b>${esc(o[0])}</b><span>${esc(o[2])}</span><em>Next: ${esc(M[o[1]].t)}</em></button>`).join("")}</div>
+  ${n.src?`<p class="src">Sources: ${n.src.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join("")}</p>`:""}`;
+  $("trail").innerHTML=trail.map((id,i)=>`<li class="${i===trail.length-1?"cur":""}"><button data-jump="${i}">${esc(M[id].t)}</button><small>${esc(STAGES[M[id].s])}</small></li>`).join("");
+  const onPath=new Set(trail);
+  $("cols").innerHTML=STAGES.map((s,i)=>`<div class="col"><h4>${esc(s)}</h4>${N.filter(x=>x.s===i).map(x=>`<button class="${onPath.has(x.id)?"seen":""}" data-go="${x.id}">${esc(x.t)}</button>`).join("")}</div>`).join("");
+  $("back").disabled=trail.length<2;
+  if(location.hash.slice(1)!==n.id) history.replaceState(null,"","#"+n.id);
+  try{localStorage.setItem("fde-trail",JSON.stringify(trail))}catch(e){}
+}
+function go(id){
+  if(!M[id])return;
+  const at=trail.indexOf(id);
+  if(at>=0) trail=trail.slice(0,at+1); else trail.push(id);
+  render();
+  $("node").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]"); if(g){go(g.dataset.go);return}
+  const j=e.target.closest("[data-jump]"); if(j){trail=trail.slice(0,+j.dataset.jump+1);render();return}
+  const st=e.target.closest("[data-stage]"); if(st){$("map").hidden=false; $("map").scrollIntoView({block:"start"});}
+});
+$("back").onclick=()=>{if(trail.length>1){trail.pop();render()}};
+$("restart").onclick=()=>{trail=["start"];render()};
+$("showmap").onclick=()=>{const m=$("map");m.hidden=!m.hidden;$("showmap").textContent=m.hidden?"Full map":"Hide map";if(!m.hidden)m.scrollIntoView({block:"start"})};
+$("copy").onclick=async()=>{
+  const txt="FDE DECISION MAP\n\n"+STAGES.map((s,i)=>`== ${s} ==\n`+N.filter(x=>x.s===i).map(n=>`\n${n.t}\n${n.d}\nAsk or check:\n${n.q.map(x=>"  - "+x).join("\n")}\nOptions:\n${n.o.map(o=>`  > ${o[0]}: ${o[2]} (next: ${M[o[1]].t})`).join("\n")}\n`).join("")).join("\n");
+  const t=$("toast");
+  try{await navigator.clipboard.writeText(txt);t.textContent="Copied the whole map as text"}catch(err){t.textContent="Copy needs the app opened from a web address"}
+  t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200);
+};
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h&&h!==cur()&&M[h])go(h)});
+function start(d){
+  if(d&&Array.isArray(d.trail)&&d.trail.every(i=>M[i])&&d.trail.length) trail=d.trail;
+  const h=location.hash.slice(1);
+  if(h&&M[h]&&h!==cur()) { if(trail.includes(h)) trail=trail.slice(0,trail.indexOf(h)+1); else trail=h==="start"?["start"]:["start",h]; }
+  render();
+}
+let saved={};try{saved={trail:JSON.parse(localStorage.getItem("fde-trail")||"null")}}catch(e){}
+start(saved);
+$("print").onclick=()=>{
+  $("printout").innerHTML="<h2>FDE decision map</h2>"+STAGES.map((s,i)=>`<h3>${esc(s)}</h3>`+N.filter(x=>x.s===i).map(n=>`<h4>${esc(n.t)}</h4><p>${esc(n.d)}</p><p><b>Ask or check:</b> ${n.q.map(esc).join("; ")}</p><p><b>Options:</b> ${n.o.map(o=>esc(o[0])+" &rarr; "+esc(M[o[1]].t)).join(" | ")}</p>`).join("")).join("");
+  window.print();
+};
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+}
+</script>
+</body>
+</html>
