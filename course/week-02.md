@@ -183,6 +183,17 @@ This week's module reads the TypeScript Claude client, then adds a method that o
 - [ ] **16.** [Coding problem 1](../interview-prep/coding/01_lru_cache/README.md), all stages, timed and recorded: `uv run --with pytest pytest 01_lru_cache`. Story bank: a time you stayed calm when something went wrong.  
   **Done when:** all stages pass and the story is written.
 
+### Bash track
+
+- [ ] **Module B2: pipes, redirection and the text tools** (medium)  
+  Read [module B2](bash/b2-pipes-redirection.md), try its commands, then do its exercise in `toolkit-bash`. The [Bash track](bash/README.md) runs at its own pace: it can move a week or two later, and you can skip a module whose self-check and exercise you can already do without reading it.
+
+  ```bash
+  cd ~/code/FDE/toolkit-bash && ./run-tests.sh 02_triage
+  ```
+
+  **Done when:** `./run-tests.sh 02_triage` prints `5 passed, 0 failed` and you've answered the module's self-check.
+
 ## Lesson: what makes a starter kit production-grade
 
 *Background for the steps above. Read it in step 1.*

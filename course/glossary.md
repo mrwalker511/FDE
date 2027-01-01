@@ -9,6 +9,7 @@ The terms this course uses, in plain words, with the week that teaches each one.
 | **835** | The X12 claim payment and remittance advice a payer sends after it decides a claim: what it paid, and why it adjusted the rest. | [Week 14](week-14.md) |
 | **837** | The X12 claim a provider sends to a payer. | [Week 14](week-14.md) |
 | **Agent** | A system where the model decides which tools to call, in a loop, until it's done. Compare *workflow*. | [Week 5](week-05.md), [week 10](week-10.md) |
+| **Atomic write** | Writing a file under a temporary name in the same folder, then renaming it into place, so readers see the old version or the new one, never half of one. | [B7](bash/b7-production-scripts.md) |
 | **Audience (token)** | The `aud` claim: which service a token was issued for. A server must refuse tokens issued for anyone else. | [Week 17](week-17.md) |
 | **Audit log** | An append-only record of who read which data, when. Required for trust in clinical systems. | [Week 8](week-08.md), [week 17](week-17.md) |
 | **Axial coding** | Grouping open-coding notes into named failure categories with counts. | [Week 3](week-03.md) |
@@ -34,6 +35,7 @@ The terms this course uses, in plain words, with the week that teaches each one.
 | **Eval (evaluation)** | A repeatable test of an AI system's outputs, with a score you can compare over time. | [Weeks 3 and 4](week-03.md) |
 | **Eval gate** | An eval run in CI that blocks a change when the score drops below a threshold. | [Week 11](week-11.md) |
 | **Excessive agency** | Giving a model more functions, permissions or autonomy than it needs (OWASP LLM06). | [Week 10](week-10.md) |
+| **Exit status** | The number from 0 to 255 a command ends with: 0 means success, anything else failure. It's how CI, `make` and `&&` decide whether a step worked. | [B4](bash/b4-tests-loops-exit-status.md) |
 | **FDE** | Forward deployed engineer: an engineer who works inside a customer's environment to ship a system that solves their problem. | [Week 1](week-01.md) |
 | **FHIR** | HL7's standard for exchanging health data as typed records called resources. | [Week 6](week-06.md) |
 | **Field notes** | Your weekly three lines: what broke, what was really needed, what's reusable. | [Week 1](week-01.md) |
@@ -43,6 +45,7 @@ The terms this course uses, in plain words, with the week that teaches each one.
 | **Held-out set** | Another name for the *test set*. | [Week 3](week-03.md) |
 | **Hill-climbing** | Improving one change at a time and keeping only changes that raise the dev score. | [Week 4](week-04.md) |
 | **Hybrid search** | Running keyword and vector search together and fusing their rankings. | [Week 15](week-15.md) |
+| **Idempotent** | Safe to run twice: running it again gives the same end state, with no errors or duplicates. | [B7](bash/b7-production-scripts.md) |
 | **Infrastructure as code** | Cloud resources described in reviewable files, such as Terraform, instead of console clicks or scripts. | [Week 16](week-16.md) |
 | **Ingress (Cloud Run)** | The setting for which network traffic can reach a service at all. It's checked before IAM. | [Week 16](week-16.md) |
 | **Layered settings** | Config built from several sources, each overriding the one before: defaults, files, environment variables, then code. | [Week 2](week-02.md) |
@@ -61,6 +64,8 @@ The terms this course uses, in plain words, with the week that teaches each one.
 | **Parse, don't validate** | Turn outside data into a typed value at the boundary, instead of checking it and carrying on with an unchecked value. | [TS3](typescript/ts3-boundary-and-evals.md) |
 | **Percentile (p50, p95)** | The value that a given share of requests come in at or under. p95 shows the slow tail that an average hides. | [Week 18](week-18.md) |
 | **PHI** | Protected health information: health data tied to an identifiable person, covered by HIPAA. | [Week 6](week-06.md) |
+| **Pipeline (shell)** | Commands joined with `\|`, each one's output feeding the next one's input. Its exit status is the last command's, unless `pipefail` is set. | [B2](bash/b2-pipes-redirection.md) |
+| **POSIX** | The standard that defines a portable shell (`sh`) and its utilities. Bash, zsh, dash and BusyBox all follow it, with extras of their own. | [B8](bash/b8-processes-portability.md) |
 | **Practice engagement** | The course's role-played engagement with Kestrel Valley Health, a fictional health system: one step a week, from first call to readout. | [Week 1](week-01.md) |
 | **Precision** | Of the items a system listed, the share that are correct. | [Week 7](week-07.md) |
 | **Prompt injection** | Input crafted to make a model do something it shouldn't (OWASP LLM01). | [Week 10](week-10.md) |
@@ -82,13 +87,18 @@ The terms this course uses, in plain words, with the week that teaches each one.
 | **Scoping doc** | A one-page agreement on the workflow, users, definition of done, eval and risks. | [Week 6](week-06.md), the [template](../toolkit/templates/engagement/scoping.md) |
 | **Semantic layer** | Documented views and a data dictionary that make a database readable by a model and a person. | [Week 9](week-09.md) |
 | **Service account** | An identity for a program, not a person. Each Cloud Run service should have its own, with only the roles it needs. | [Week 16](week-16.md) |
+| **Shebang** | The first line of a script, like `#!/usr/bin/env bash`, which says which program runs it. | [B3](bash/b3-variables-quoting.md) |
+| **ShellCheck** | A linter for shell scripts that finds bugs such as unquoted variables before you run them. Each warning has a code and a wiki page. | [B7](bash/b7-production-scripts.md) |
+| **Signal** | A message the system sends a process, such as TERM (please stop) or INT (Ctrl-C). A script can catch most signals with `trap`; KILL can't be caught. | [B8](bash/b8-processes-portability.md) |
 | **SLI** | Service level indicator: the share of good events, such as requests that succeeded fast enough. | [Week 18](week-18.md) |
 | **Slip rule** | What to drop when you fall behind the planned dates: polish first, then eval size, never the eval itself. | [Course home](README.md#how-each-week-runs) |
 | **SLO** | Service level objective: the target for an SLI, such as 95% of requests under 8 seconds. | [Week 18](week-18.md) |
 | **Spaced review** | Coming back to earlier material after a gap. The wrap-up step asks one question each from earlier weeks. | [How this course teaches](how-this-course-teaches.md) |
 | **Span** | One step inside a trace, with a start, an end, a status, attributes and a parent. | [Week 18](week-18.md) |
 | **SSO** | Single sign-on: signing in once with a company's identity provider, which every app then trusts. | [Week 17](week-17.md) |
+| **Standard streams** | Every program's three open channels: standard input (0), standard output (1) for results, and standard error (2) for errors and progress. | [B2](bash/b2-pipes-redirection.md) |
 | **Starter kit** | Your own copy of the course toolkit, `fde-starter`, which every project starts from and which grows as you reuse code. | [Week 2](week-02.md) |
+| **Strict mode** | `set -euo pipefail` at the top of a script: stop on a failed command, treat unset variables as errors, and fail a pipeline if any part fails. Useful, with exceptions to know. | [B7](bash/b7-production-scripts.md) |
 | **Structural typing** | Checking a value by its shape, not its declared name. TypeScript works this way, like Python's `Protocol`. | [TS1](typescript/ts1-for-python-developers.md) |
 | **Structured logs** | Logs written as one JSON object per line, so they can be searched and filtered. | [Week 2](week-02.md) |
 | **Synthea** | An open-source generator of synthetic patients with FHIR export. | [Week 6](week-06.md) |
@@ -99,10 +109,12 @@ The terms this course uses, in plain words, with the week that teaches each one.
 | **Tool (MCP)** | A function an MCP server offers that the model can decide to call. | [Week 5](week-05.md) |
 | **TPR** | True positive rate: of the outputs you marked as failing, the share a judge also failed. | [Week 4](week-04.md) |
 | **Trace** | The record of one run: the input, the output, and anything in between, such as tool calls, cost and latency. In tracing tools, one request made of spans. | [Week 3](week-03.md), [week 18](week-18.md) |
+| **Trap** | A Bash command, `trap`, that runs code when the script exits or gets a signal, used to clean up temporary files. | [B7](bash/b7-production-scripts.md) |
 | **Type stripping** | How Node runs a `.ts` file: it deletes the types and runs the rest, without checking them. `tsc --noEmit` does the checking. | [TS1](typescript/ts1-for-python-developers.md) |
 | **`unknown`** | The TypeScript type for a value you haven't checked yet. Unlike `any`, you can't use it until you narrow it. | [TS1](typescript/ts1-for-python-developers.md) |
 | **Window frame** | Which rows around the current one a window function can see. The default with `ORDER BY` is `RANGE`, which groups ties. | [Week 13](week-13.md) |
 | **Window function** | A SQL function computed over related rows without collapsing them, written with `OVER (PARTITION BY ... ORDER BY ...)`. | [Week 13](week-13.md) |
+| **Word splitting** | What Bash does to an unquoted `$variable`: splits its value into separate words on spaces, then expands wildcards. Double quotes turn it off. | [B3](bash/b3-variables-quoting.md) |
 | **Worked example** | A fully solved example studied before solving a similar problem yourself. Every lesson has one. | [How this course teaches](how-this-course-teaches.md) |
 | **Workflow** | A system where your code fixes the steps and calls the model at set points. Compare *agent*. | [Week 5](week-05.md) |
 | **X12** | The family of standards for health care transactions such as claims (837) and payments (835), required under HIPAA. | [Week 14](week-14.md) |

@@ -85,6 +85,17 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
 - [ ] **10.** [Coding problem 2: the paginated client](../interview-prep/coding/02_paginated_client/README.md). Story bank: your negotiation story. Or, for TypeScript, [drill 1](../interview-prep/coding-ts/01_parse_events/README.md) stages 3 and 4.
 
+### Bash track
+
+- [ ] **Module B3: variables, quoting and expansion** (medium)  
+  Read [module B3](bash/b3-variables-quoting.md), try its commands, then do its exercise in `toolkit-bash`. The [Bash track](bash/README.md) runs at its own pace: it can move a week or two later, and you can skip a module whose self-check and exercise you can already do without reading it.
+
+  ```bash
+  cd ~/code/FDE/toolkit-bash && ./run-tests.sh 03_names
+  ```
+
+  **Done when:** `./run-tests.sh 03_names` prints `12 passed, 0 failed` and you've answered the module's self-check.
+
 ## Lesson: look at the data first
 
 *Background for the steps above. Read it in step 1.*

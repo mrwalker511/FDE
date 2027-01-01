@@ -27,6 +27,9 @@ Every test in this repo runs without an API key, so you can start before your AP
 | make | Any | `make --version` |
 | Node.js | 26, the newest LTS line (24.12 or newer works) | `node --version` |
 | npm | The one that comes with Node | `npm --version` |
+| Bash | 5 or newer, for the Bash track (macOS's `/bin/bash` is 3.2; install Bash 5 with Homebrew) | `bash --version` |
+| ShellCheck | Any recent, for the Bash track | `shellcheck --version` |
+| jq | 1.6 or newer, for the Bash track | `jq --version` |
 
 On Windows, `make` isn't installed by default. Each target in `toolkit/Makefile` is one or two `uv run` commands you can type instead.
 
@@ -50,7 +53,8 @@ You'll add Postgres (in Docker) and Synthea in week 6, DuckDB in week 9, and Ter
 - **`make check` fails in the toolkit:** run `uv --version` and `uv python list` first. Most failures are a missing Python version, which `uv python install 3.13` fixes.
 - **`docker run hello-world` fails:** open Docker Desktop and wait until it says it's running, then try again.
 - **`npm ci` fails:** check `node --version` is 24.12 or newer, and that you ran it in a folder with a `package-lock.json` (`toolkit-ts` or `interview-prep/coding-ts`).
-- **An exercise's tests fail before you've started:** that's expected. Each stub raises `NotImplementedError` until you write the code; `make exercises` in `toolkit/` runs the reference answers to show the tests themselves pass.
+- **`run-tests.sh` says it needs Bash 5:** on a Mac, run `brew install bash`, open a new terminal, and check that `bash --version` says 5 or newer. If it still says 3.2, Homebrew's folder isn't first on your `PATH`: follow the lines `brew` printed when it was installed.
+- **An exercise's tests fail before you've started:** that's expected. Each stub raises `NotImplementedError` until you write the code (in the Bash track, each stub prints "not written yet"); `make exercises` in `toolkit/`, or `./run-tests.sh --solutions` in `toolkit-bash/`, runs the reference answers to show the tests themselves pass.
 
 ## GitHub's automatic checks
 
@@ -63,7 +67,7 @@ Model calls and cloud services cost money. Before week 2, decide on a monthly bu
 ## How a week page is laid out
 
 1. **Goal and pace:** what you'll finish. There's no time limit; take as long as the week needs.
-2. **Steps:** numbered, in order, grouped into parts 1 to 3, the TypeScript track (in most weeks), the practice engagement, the wrap-up, and an optional interview rep. Each step is tagged short, medium or long, so you can plan, and has a **Done when** line.
+2. **Steps:** numbered, in order, grouped into parts 1 to 3, the TypeScript track (in most weeks), the practice engagement, the wrap-up, an optional interview rep, and in nine weeks a Bash track step at the end. Each step is tagged short, medium or long, so you can plan, and has a **Done when** line.
 3. **Lesson:** the background for the week, with a worked example. Step 1 always says to read it.
 4. **Self-check:** five questions with answers you reveal after trying. The wrap-up step uses it, plus one question each from earlier weeks, for [spaced review](how-this-course-teaches.md#2-spaced-review).
 
