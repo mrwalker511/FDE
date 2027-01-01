@@ -56,17 +56,6 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
 - [ ] **11.** [Decomposition drill A or B](../interview-prep/system-design/decomposition.md), then [role-play 2: the bad week](../interview-prep/role-plays/scenarios.md#2-the-bad-week). Story bank: your project 5 story. Or redo a TypeScript drill from scratch, one you did at least three weeks ago, timed.
 
-### Bash track
-
-- [ ] **Module B8: processes, parallel jobs and portability** (medium)  
-  Read [module B8](bash/b8-processes-portability.md), try its commands, then do its exercise in `toolkit-bash`. The [Bash track](bash/README.md) runs at its own pace: it can move a week or two later, and you can skip a module whose self-check and exercise you can already do without reading it.
-
-  ```bash
-  cd ~/code/FDE/toolkit-bash && ./run-tests.sh 08_batch
-  ```
-
-  **Done when:** `./run-tests.sh 08_batch` prints `7 passed, 0 failed` and you've answered the module's self-check.
-
 ## Lesson: a loop, a limit, and guardrails the model can't talk its way past
 
 *Background for the steps above. Read it in step 1.*

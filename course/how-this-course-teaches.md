@@ -28,7 +28,7 @@ The main source is the U.S. Department of Education's practice guide [Organizing
 
 **Evidence:** "interleave worked example solutions with problem-solving exercises" is the guide's second recommendation (**moderate evidence**).
 
-**Where it is in the course:** every lesson has at least one worked example, and the steps right after it ask you to do the same thing on your own project. The toolkits work the same way: [`toolkit/`](../toolkit/README.md), [`toolkit-ts/`](../toolkit-ts/README.md) and [`toolkit-bash/`](../toolkit-bash/README.md) are worked examples to read before you build your own version, and to compare against after.
+**Where it is in the course:** every lesson has at least one worked example, and the steps right after it ask you to do the same thing on your own project. The toolkits work the same way: [`toolkit/`](../toolkit/README.md) and [`toolkit-ts/`](../toolkit-ts/README.md) are worked examples to read before you build your own version, and to compare against after.
 
 ## 4. Deep explanatory questions
 
@@ -44,7 +44,7 @@ The main source is the U.S. Department of Education's practice guide [Organizing
 
 **Evidence, with a caution:** this is the idea behind "deliberate practice", a term from Ericsson, Krampe and Tesch-Römer (1993, Psychological Review). A later meta-analysis found that the amount of deliberate practice explained 26% of the variance in performance for games, 4% in education and less than 1% in professions ([Macnamara, Hambrick and Oswald, 2014, Psychological Science](https://pubmed.ncbi.nlm.nih.gov/24986855/)). So practice hours alone don't make an expert, and a 2019 replication of the original violin study found practice explained about 26% of the variance in skill, against about 48% in the original ([Macnamara and Maitra, 2019, Royal Society Open Science](https://pmc.ncbi.nlm.nih.gov/articles/PMC6731745)). The course uses practice for what it does well, building specific skills with feedback, and leans on real projects and real customers for the rest.
 
-**Where it is in the course:** coding drills and the [Bash track's](bash/README.md) exercises come with tests that fail until your code is right, every project has an eval that says exactly which cases fail, and the interview role-plays have scoring cards.
+**Where it is in the course:** coding drills come with tests that fail until your code is right, every project has an eval that says exactly which cases fail, and the interview role-plays have scoring cards.
 
 ## What the course avoids
 

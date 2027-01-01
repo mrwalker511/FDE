@@ -1,6 +1,6 @@
 # Forward Deployed Engineer: the 18-week course
 
-A hands-on course for becoming a forward deployed engineer (FDE): an engineer who works with a customer, finds their real problem, and ships an AI system that solves it. Over the first 12 weeks you build six projects on synthetic healthcare data, in Python with a TypeScript track alongside, and finish with four public repos, three write-ups and a mock interview loop. Weeks 13 to 18 then go deeper on six skills FDE teams expect: SQL, healthcare data standards, retrieval, cloud infrastructure, auth and security, and observability. A Bash track runs alongside, from your first command to tested shell scripts you'd run on a customer's machine. Go at your own pace: there are no time limits, and the order of the steps matters more than the calendar.
+A hands-on course for becoming a forward deployed engineer (FDE): an engineer who works with a customer, finds their real problem, and ships an AI system that solves it. Over the first 12 weeks you build six projects on synthetic healthcare data, in Python with a TypeScript track alongside, and finish with four public repos, three write-ups and a mock interview loop. Weeks 13 to 18 then go deeper on six skills FDE teams expect: SQL, healthcare data standards, retrieval, cloud infrastructure, auth and security, and observability. Go at your own pace: there are no time limits, and the order of the steps matters more than the calendar.
 
 ## Start here
 
@@ -10,10 +10,8 @@ Do these six steps once, before Monday, Dec 28, 2026. Tick each box when its **D
   You need Git, [uv](https://docs.astral.sh/uv/) (runs Python and installs packages), Docker, make, and Node.js 26 with npm (runs TypeScript and installs its packages). On a Mac:
 
   ```bash
-  brew install git uv bash shellcheck jq
+  brew install git uv
   ```
-
-  The last three are for the [Bash track](course/bash/README.md): Bash 5 (macOS keeps an old Bash 3.2), [ShellCheck](https://www.shellcheck.net/) and jq. Open a new terminal after installing them. On Debian or Ubuntu, Bash 5 is already there: `sudo apt-get install shellcheck jq`.
 
   Install Node.js 26, the newest LTS release, from the [official download page](https://nodejs.org/en/download); npm comes with it.
 
@@ -22,10 +20,7 @@ Do these six steps once, before Monday, Dec 28, 2026. Tick each box when its **D
 
   ```bash
   git --version && uv --version && node --version && npm --version && docker run --rm hello-world
-  bash --version | head -n 1 && shellcheck --version | sed -n 2p && jq --version
   ```
-
-  The `bash` line should say version 5 or newer.
 
   If you use a Node version manager such as nvm, `nvm install 26` works too; each TypeScript folder has a `.nvmrc` that says `26`.
 
@@ -36,7 +31,7 @@ Do these six steps once, before Monday, Dec 28, 2026. Tick each box when its **D
   git clone https://github.com/mrwalker511/FDE.git && cd FDE
   ```
 
-  **Done when:** `ls` shows `course`, `docs`, `projects`, `toolkit`, `toolkit-ts`, `toolkit-bash`, `discovery` and `interview-prep`.
+  **Done when:** `ls` shows `course`, `docs`, `projects`, `toolkit`, `toolkit-ts`, `discovery` and `interview-prep`.
 
 - [ ] **3. Check that the Python toolkit runs** (short)
 
@@ -107,12 +102,11 @@ You don't need to read these folders front to back. Each week's steps link to th
 
 | Folder | What it is |
 |---|---|
-| [course/](course/README.md) | Setup details, the 18 weekly pages, the [TypeScript track](course/typescript/README.md), the [Bash track](course/bash/README.md), [how the course teaches](course/how-this-course-teaches.md), and a [glossary](course/glossary.md) of every term |
+| [course/](course/README.md) | Setup details, the 18 weekly pages, the [TypeScript track](course/typescript/README.md), [how the course teaches](course/how-this-course-teaches.md), and a [glossary](course/glossary.md) of every term |
 | [docs/](docs/3-month-plan.md) | The [syllabus](docs/3-month-plan.md) (all 18 weeks on one page) and the long-term [FDE plan](docs/fde-plan.md) (skills map and self-assessment) |
 | [projects/](projects/README.md) | The full spec for each of the seven practice projects |
 | [toolkit/](toolkit/README.md) | Tested Python starter code you copy into your own starter kit: eval harness, Claude client, MCP server, Docker, a deploy script and Terraform module, and the [exercises](toolkit/exercises/README.md) for weeks 2 to 4 |
 | [toolkit-ts/](toolkit-ts/README.md) | The same in TypeScript, plus a small demo front end, token checks for the MCP server, and tracing |
-| [toolkit-bash/](toolkit-bash/README.md) | The Bash track's exercises and tests, a safe download script, a preflight check for customer machines, and a template for production scripts |
 | [discovery/](discovery/README.md) | Guides, templates and the Kestrel Valley Health practice engagement for the customer half of the job |
 | [interview-prep/](interview-prep/README.md) | Interview practice, one exercise a week, with [Python](interview-prep/coding/README.md) and [TypeScript](interview-prep/coding-ts/README.md) coding drills |
 
@@ -122,7 +116,7 @@ You don't need to read these folders front to back. Each week's steps link to th
 ### Who it's for
 
 - You work with customers or stakeholders and want to move into an FDE role.
-- You can read and write Python and SQL, and you use Git. You don't need experience shipping AI systems, or any TypeScript: the track starts from Python. If the terminal is new to you, do the Bash track's [first module](course/bash/b1-terminal-files-help.md) before week 1.
+- You can read and write Python and SQL, and you're comfortable in a terminal and with Git. You don't need experience shipping AI systems, or any TypeScript: the track starts from Python.
 
 Everything runs from this repo and public tools: the data is synthetic or public, and the customer work is a role-played engagement with a fictional health system. The projects use healthcare data, and the course teaches the healthcare terms as they come up, so no healthcare background is needed.
 
@@ -136,7 +130,6 @@ Everything runs from this repo and public tools: the data is synthetic or public
 6. **Tell the story:** an exec readout, public write-ups with numbers, and a two-minute interview story per project.
 7. **Work in TypeScript too:** a typed Claude client, an eval gate that agrees with the Python one, an MCP server and a review screen a clinician can use.
 8. **Go deeper where FDE teams look:** window functions and query plans, X12 and FHIR, measured retrieval, Terraform with least privilege, token checks and audit logs, and traces with cost per request.
-9. **Script a customer's machine safely:** Bash that quotes correctly, fails loudly, cleans up, retries, runs in parallel, works on Linux and macOS, passes ShellCheck and has tests.
 
 ### Pace
 

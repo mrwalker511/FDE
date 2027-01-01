@@ -57,17 +57,6 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
 - [ ] **10.** [Coding problem 4: the chunker](../interview-prep/coding/04_chunker/README.md), then [role-play 4: the skeptical nurse](../interview-prep/role-plays/scenarios.md#4-the-skeptical-nurse). Story bank: first draft of your work deployment story. Or, for TypeScript, [drill 3: the paginated client](../interview-prep/coding-ts/03_paginated_client/README.md).
 
-### Bash track
-
-- [ ] **Module B6: grep, sed, awk and jq** (medium)  
-  Read [module B6](bash/b6-data-tools.md), try its commands, then do its exercise in `toolkit-bash`. The [Bash track](bash/README.md) runs at its own pace: it can move a week or two later, and you can skip a module whose self-check and exercise you can already do without reading it.
-
-  ```bash
-  cd ~/code/FDE/toolkit-bash && ./run-tests.sh 06_report
-  ```
-
-  **Done when:** `./run-tests.sh 06_report` prints `10 passed, 0 failed` and you've answered the module's self-check.
-
 ## Lesson: make the model show its sources, then check them
 
 *Background for the steps above. Read it in step 1.*

@@ -57,17 +57,6 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
 - [ ] **8.** Redo [coding problem 6](../interview-prep/coding/06_claims_sql/README.md) from scratch, timed at 45 minutes, without looking at your first answer.
 
-### Bash track
-
-- [ ] **Module B9: the capstone preflight** (long)  
-  Read [module B9](bash/b9-capstone-preflight.md), try its commands, then do its exercise in `toolkit-bash`. It has its own steps, including one practice engagement step with Priya. The [Bash track](bash/README.md) runs at its own pace: it can move a week or two later, and you can skip a module whose self-check and exercise you can already do without reading it.
-
-  ```bash
-  cd ~/code/FDE/toolkit-bash && ./run-tests.sh 09_preflight
-  ```
-
-  **Done when:** `./run-tests.sh 09_preflight` prints `13 passed, 0 failed` and every **Done when** on the module page is true.
-
 ## Lesson: window functions and query plans
 
 *Background for the steps above. Read it in step 1.*
