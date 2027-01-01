@@ -68,17 +68,6 @@ Do the steps in order. Tick a box when its **Done when** line is true. Commands 
 
 - [ ] **9.** [Design drill 1: payer policy retrieval](../interview-prep/system-design/01-payer-policy-rag.md). Story bank: your C-level leader story. Or, for TypeScript, [drill 2: the cache](../interview-prep/coding-ts/02_cache/README.md).
 
-### Bash track
-
-- [ ] **Module B5: functions, arguments and scripts others can use** (medium)  
-  Read [module B5](bash/b5-functions-arguments.md), try its commands, then do its exercise in `toolkit-bash`. The [Bash track](bash/README.md) runs at its own pace: it can move a week or two later, and you can skip a module whose self-check and exercise you can already do without reading it.
-
-  ```bash
-  cd ~/code/FDE/toolkit-bash && ./run-tests.sh 05_envcheck
-  ```
-
-  **Done when:** `./run-tests.sh 05_envcheck` prints `9 passed, 0 failed` and you've answered the module's self-check.
-
 ## Lesson: FHIR in one hour, and why ground truth is a scoping decision
 
 *Background for the steps above. Read it in step 1.*

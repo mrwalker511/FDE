@@ -115,17 +115,6 @@ Every week has one step of a practice engagement with [Kestrel Valley Health](..
   Then write version 1 of your [two-minute story](../interview-prep/behavioral/story-bank.md#your-two-minute-story).  
   **Done when:** stages 1 and 2 pass and the story is written.
 
-### Bash track
-
-- [ ] **Module B1: the terminal, files and help** (short to medium)  
-  Read [module B1](bash/b1-terminal-files-help.md), try its commands, then do its exercise in `toolkit-bash`. It starts from zero, so if the terminal is new to you, do it before the rest of this week. The [Bash track](bash/README.md) runs at its own pace: it can move a week or two later, and you can skip a module whose self-check and exercise you can already do without reading it.
-
-  ```bash
-  cd ~/code/FDE/toolkit-bash && ./run-tests.sh 01_explore
-  ```
-
-  **Done when:** `./run-tests.sh 01_explore` prints `7 passed, 0 failed` and you've answered the module's self-check.
-
 ## Lesson: what the job is, and how to read code you didn't just write
 
 *Background for the steps above. Read it in step 1.*

@@ -11,7 +11,6 @@ This syllabus condenses [the FDE plan](fde-plan.md) and the seven [practice proj
 - **Dates:** week 1 starts Monday, Dec 28, 2026 and week 12 ends Sunday, Mar 21, 2027. That lines up with the plan's 90-day goal of Mar 24. The depth unit, weeks 13 to 18, runs from Monday, Mar 22 to Sunday, May 2, 2027.
 - **Pace, not a time budget:** there are no hour caps. Each step is tagged short, medium or long so you can plan, and the dates are a plan you can move. Weeks 4, 5, 8 and 11 have the most steps. The [interview prep](../interview-prep/schedule.md) adds one optional exercise a week.
 - **TypeScript alongside Python:** six [TypeScript modules](../course/typescript/README.md) sit inside weeks 1, 2, 4, 5, 8 and 11, each pairing with that week's Python work: a typed Claude client, project 2's eval in TypeScript, project 3's tool in TypeScript, and a review screen for project 4 that ships in week 11. [Four TypeScript drills](../interview-prep/coding-ts/README.md) fill the weeks between.
-- **A Bash track alongside both:** nine [Bash modules](../course/bash/README.md), one each in weeks 1, 2, 3, 4, 6, 7, 9, 10 and 13, take you from your first command to production shell scripts, each with a tested exercise. It ends with a capstone in week 13: a preflight check for customer machines, with tests and ShellCheck in your starter kit's CI.
 - **Start from what exists, and write the core pieces once:** the course [toolkit](../toolkit/README.md) has an eval harness, a Claude client, an MCP server and deploy pieces. In week 2 you copy it into your own starter kit and add settings and logging; in weeks 3 and 4 you write the case loader, a label check and judge alignment yourself from tests, then use the kit's versions and spend the rest of the effort on labeling and reading outputs.
 - **Two tracks:** the projects are the builds. The practice engagement with [Kestrel Valley Health](../discovery/mock-customer/README.md) is the customer half, one role-played step a week: discovery and a signed scope in weeks 1 to 4, the pilot's eval plan, security review, rollback plan and readout in weeks 5 to 12, and one depth interview a week after that. If you have a real deployment at work, you can run the same steps there instead.
 - **The eval step is never cut.** Every project still ends with a baseline, a final score and a README table, because evals are the plan's definition of done.
@@ -68,7 +67,7 @@ Five projects stay in a smaller form, the production project shrinks to one week
 
 ## Week by week
 
-Each week has three or four project tasks, a TypeScript module in six of them, a Bash module in nine weeks, and one practice engagement step. The checklists are on the lesson pages linked below; tick the boxes there.
+Each week has three or four project tasks, a TypeScript module in six of them, and one practice engagement step. The checklists are on the lesson pages linked below; tick the boxes there.
 
 ```mermaid
 gantt
@@ -102,19 +101,19 @@ gantt
 
 ### Week 1, Dec 28: baseline and a tour of the toolkit
 
-Self-assessment with evidence, the toolkit's baseline from a fresh copy, a "how the toolkit works" note, and the first field note. TypeScript: setup, module TS1 and drill 1. Engagement: the Kestrel brief, your hypothesis and the first three session notes. Bash: module B1, the terminal, files and help. Lesson and checklist: [week 1](../course/week-01.md).
+Self-assessment with evidence, the toolkit's baseline from a fresh copy, a "how the toolkit works" note, and the first field note. TypeScript: setup, module TS1 and drill 1. Engagement: the Kestrel brief, your hypothesis and the first three session notes. Lesson and checklist: [week 1](../course/week-01.md).
 
 ### Week 2, Jan 4: your own starter kit, installable by someone else
 
-A first Claude call with cost visible, your own copy of the toolkit with settings and logs written from tests, a check on every push, a clean install and `new-engagement.sh` that work for a teammate, a 10-line example, and a tagged release. TypeScript: the typed Claude client and `completeJson`. Engagement: the observed session with Marcus, map 1 and the risk log. Bash: module B2, pipes and the text tools. Lesson and checklist: [week 2](../course/week-02.md).
+A first Claude call with cost visible, your own copy of the toolkit with settings and logs written from tests, a check on every push, a clean install and `new-engagement.sh` that work for a teammate, a 10-line example, and a tagged release. TypeScript: the typed Claude client and `completeJson`. Engagement: the observed session with Marcus, map 1 and the risk log. Lesson and checklist: [week 2](../course/week-02.md).
 
 ### Week 3, Jan 11: denial letters and error analysis
 
-100 labeled synthetic letters with 30 held out, failure categories from reading outputs, and a case loader you wrote from its tests. TypeScript: drill 1 as the interview rep. Engagement: the last two interviews, the slice, and a scope Dana has agreed. Bash: module B3, variables and quoting. Lesson and checklist: [week 3](../course/week-03.md).
+100 labeled synthetic letters with 30 held out, failure categories from reading outputs, and a case loader you wrote from its tests. TypeScript: drill 1 as the interview rep. Engagement: the last two interviews, the slice, and a scope Dana has agreed. Lesson and checklist: [week 3](../course/week-03.md).
 
 ### Week 4, Jan 18: the classifier's evals, proven
 
-A label check and judge alignment written from tests, a binary judge, the judge's true positive and true negative rates, a held-out baseline and final score, a release, and write-up 1. TypeScript: the same checks in TypeScript, agreeing with Python case by case. Engagement: compare with the worked example and score yourself. Bash: module B4, tests, loops and exit status. Lesson and checklist: [week 4](../course/week-04.md).
+A label check and judge alignment written from tests, a binary judge, the judge's true positive and true negative rates, a held-out baseline and final score, a release, and write-up 1. TypeScript: the same checks in TypeScript, agreeing with Python case by case. Engagement: compare with the worked example and score yourself. Lesson and checklist: [week 4](../course/week-04.md).
 
 ### Week 5, Jan 25: provider lookup MCP server
 
@@ -122,11 +121,11 @@ Three tools tested against recorded responses, 18 of 20 eval questions passing, 
 
 ### Week 6, Feb 1: patient summaries, scope and data
 
-A scoping doc for the clinic, 300 Synthea patients in Postgres, and SQL ground truth on 100 held-out patients. Engagement: observed session 2 with Rosa and map 2. Bash: module B5, functions and options. Lesson and checklist: [week 6](../course/week-06.md).
+A scoping doc for the clinic, 300 Synthea patients in Postgres, and SQL ground truth on 100 held-out patients. Engagement: observed session 2 with Rosa and map 2. Lesson and checklist: [week 6](../course/week-06.md).
 
 ### Week 7, Feb 8: summaries v1 and the baseline
 
-A cited summary writer, recall, precision and citation checks against SQL, and the baseline. Engagement: the first weekly status note to Dana. Bash: module B6, grep, sed, awk and jq. Lesson and checklist: [week 7](../course/week-07.md).
+A cited summary writer, recall, precision and citation checks against SQL, and the baseline. Engagement: the first weekly status note to Dana. Lesson and checklist: [week 7](../course/week-07.md).
 
 ### Week 8, Feb 15: trust and access control
 
@@ -134,11 +133,11 @@ A cited summary writer, recall, precision and citation checks against SQL, and t
 
 ### Week 9, Feb 22: claims agent, data and baseline
 
-DE-SynPUF in DuckDB with a data dictionary, 30 gold questions and 10 refusal cases, and a one-shot baseline. Engagement: the pilot's rollout and rollback plan. Bash: module B7, production scripts. Lesson and checklist: [week 9](../course/week-09.md).
+DE-SynPUF in DuckDB with a data dictionary, 30 gold questions and 10 refusal cases, and a one-shot baseline. Engagement: the pilot's rollout and rollback plan. Lesson and checklist: [week 9](../course/week-09.md).
 
 ### Week 10, Mar 1: claims agent, done
 
-An agent loop with a step limit, at least 85% matching result sets, injection and refusal tests, and write-up 3. Engagement: observed session 3 with Kevin and map 3. Bash: module B8, processes and portability. Lesson and checklist: [week 10](../course/week-10.md).
+An agent loop with a step limit, at least 85% matching result sets, injection and refusal tests, and write-up 3. Engagement: observed session 3 with Kevin and map 3. Lesson and checklist: [week 10](../course/week-10.md).
 
 ### Week 11, Mar 8: deploy the patient summaries
 
@@ -152,7 +151,7 @@ Four finished READMEs, three write-ups, the re-scored self-assessment and scorec
 
 Each week takes one skill further, with a lesson that cites its sources, a tested coding problem, and a build on a project you already have.
 
-- **Week 13, Mar 22: SQL in depth.** Coding problem 7, query plans for the claims agent's slowest questions, one proven speed-up, and three window-function gold questions. Bash: module B9, the preflight capstone. Lesson and checklist: [week 13](../course/week-13.md).
+- **Week 13, Mar 22: SQL in depth.** Coding problem 7, query plans for the claims agent's slowest questions, one proven speed-up, and three window-function gold questions. Lesson and checklist: [week 13](../course/week-13.md).
 - **Week 14, Mar 29: healthcare data standards.** Coding problem 8 (an 835 parser that checks balancing), five FHIR searches, a standards map for the capstone, and synthetic remittances loaded into the claims agent. Lesson and checklist: [week 14](../course/week-14.md).
 - **Week 15, Apr 5: retrieval you can measure.** Coding problem 9, a policy library for Kestrel Valley Health, 30 hand-labeled questions, and hybrid search with contextual chunks, measured on a held-out set. Lesson and checklist: [week 15](../course/week-15.md).
 - **Week 16, Apr 12: cloud and infrastructure as code.** The week 11 deploy as Terraform with its own service account, pinned secrets and named callers, tested offline, then applied and torn down. Lesson and checklist: [week 16](../course/week-16.md).
@@ -167,7 +166,6 @@ The same shape every week, and three checkpoints to catch a slip before it compo
 
 - **Parts 1 to 3:** the lesson, then the smaller tasks, then the week's hardest milestone, such as a baseline or a deploy.
 - **TypeScript track, in six weeks:** that week's module and its build.
-- **Bash track, in nine weeks:** one module and its tested exercise, at its own pace.
 - **Wrap-up:** the self-check, one spaced-review question each from earlier weeks, one field notes entry (what broke, what the customer really needed, what could be reused), tick the boxes, and glance at the scorecard.
 - **Checkpoints on Jan 24, Feb 21, Mar 21 and May 2:** re-score your two focus areas with evidence, and use the slip rule if you're behind the dates.
 - **Every discovery call:** the three Mom Test rules. Ask about their life, not your idea; ask for past specifics, not future opinions; listen more than you talk.
