@@ -115,6 +115,17 @@ This week's module checks data at the boundary and runs project 2's eval in Type
 
 - [ ] **17.** [Coding problem 5](../interview-prep/coding/05_debug_tally/README.md), then [design drill 3: evals for clinical summaries](../interview-prep/system-design/03-evals-clinical-summaries.md), cold. Story bank: your project 2 story.
 
+### Bash track
+
+- [ ] **Module B4: tests, branches, loops and exit status** (medium)  
+  Read [module B4](bash/b4-tests-loops-exit-status.md), try its commands, then do its exercise in `toolkit-bash`. The [Bash track](bash/README.md) runs at its own pace: it can move a week or two later, and you can skip a module whose self-check and exercise you can already do without reading it.
+
+  ```bash
+  cd ~/code/FDE/toolkit-bash && ./run-tests.sh 04_gate
+  ```
+
+  **Done when:** `./run-tests.sh 04_gate` prints `12 passed, 0 failed` and you've answered the module's self-check.
+
 ## Lesson: binary checks, judges you can trust, and numbers that hold up
 
 *Background for the steps above. Read it in step 1.*
